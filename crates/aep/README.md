@@ -63,7 +63,7 @@ After Effects, one change per file, compared byte by byte. No source code or for
 documentation of another `.aep` reader or writer was used, and no Adobe asset is used. The test fixtures are such generated files
 (own test data): a few combined projects, one composition per case (`tests/fixtures/CASES.md`;
 the generator is in `tests/fixtures/tools/`). They are not in this repository but in
-[DanielPierre2023/add-effect-corpus](https://github.com/DanielPierre2023/add-effect-corpus), with their
+[storytold/effectcraft-corpus](https://github.com/storytold/effectcraft-corpus), with their
 attribution, the generation notes and the inspection of their embedded content.
 `cargo xtask aep-corpus` fetches them at the commit pinned in `tests/fixtures/corpus.lock`, checks
 every file against the SHA-256 listed there and only then installs them in `corpus/aep` (ignored by

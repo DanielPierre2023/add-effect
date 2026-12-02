@@ -379,7 +379,7 @@ mod tests {
     /// `RUST_LOG` picks what start-up prints to stderr (#234).
     #[test]
     fn rust_log_filters_by_level_and_target() {
-        let f = parse_filter("info, wgpu=warn,wgpu_core=debug, add-effect , bogus=loud");
+        let f = parse_filter("info, wgpu=warn,wgpu_core=debug, add_effect , bogus=loud");
         assert_eq!(level_for(&f, "eframe::native"), LevelFilter::Info);
         assert_eq!(level_for(&f, "wgpu_hal::metal"), LevelFilter::Warn);
         assert_eq!(level_for(&f, "wgpu_core::device"), LevelFilter::Debug, "the longest matching target wins");

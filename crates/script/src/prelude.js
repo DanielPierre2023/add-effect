@@ -185,7 +185,8 @@ BridgeTalk.appLocale = "en_US";
 BridgeTalk.appInstance = "";
 BridgeTalk.appStatus = "idle";
 BridgeTalk.onReceive = null;
-BridgeTalk.__isSelf = function (spec) { return String(spec === undefined || spec === null ? "" : spec).split("-")[0].toLowerCase() === "add-effect"; };
+// The name itself has a hyphen, so a specifier is this app when it is the name or the name plus "-<version>".
+BridgeTalk.__isSelf = function (spec) { var s = String(spec === undefined || spec === null ? "" : spec).toLowerCase(); return s === "add-effect" || s.indexOf("add-effect-") === 0; };
 BridgeTalk.isRunning = function (spec) { return BridgeTalk.__isSelf(spec); };
 BridgeTalk.launch = function (spec) { return BridgeTalk.__isSelf(spec); };
 BridgeTalk.getSpecifier = function (name) { return BridgeTalk.__isSelf(name) ? BridgeTalk.appSpecifier : null; };
