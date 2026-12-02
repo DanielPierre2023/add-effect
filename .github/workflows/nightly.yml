@@ -1,4 +1,4 @@
-name: EffectCraft unsigned nightly
+name: ADD Effect unsigned nightly
 
 # Enabled for supervised manual runs by the reviewed manual actors only; no schedule yet.
 # A later explicit opt-in may add a cadence (and turn on nightly-dispatch.yml with it).
@@ -12,7 +12,7 @@ jobs:
   unsigned:
     # Actual context guards only; no inherited/platform secrets.
     if: >-
-      github.repository == 'storytold/effectcraft' &&
+      github.repository == 'DanielPierre2023/add-effect' &&
       github.ref == 'refs/heads/main' && github.ref_type == 'branch' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     # Maximum for the reusable workflow. Its compiler narrows to contents/actions read;
@@ -25,7 +25,7 @@ jobs:
     uses: storytold/craft-common-actions/.github/workflows/nightly-unsigned.yml@be00e5ccd18b68e950c8a08532f2230e7c3d0cba
     with:
       tooling-revision: be00e5ccd18b68e950c8a08532f2230e7c3d0cba
-      app-name: effectcraft
+      app-name: add-effect
       manual-actors: '["bflatastic","dylanmtaylor","echelon","FredApps","skylartaylor"]'
       craft-fonts-ref: b076417b5880bd4154bd22f00695b1d28c6bea83
       # One producer run builds every listed platform for one all-or-nothing release. The pin is the

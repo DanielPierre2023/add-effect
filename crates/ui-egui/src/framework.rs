@@ -1,13 +1,13 @@
-//! The craft-ui runtime, hosted from EffectCraft's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
-//! The desktop app calls [`install`] once, [`EffectcraftApp::before_input`] in `raw_input_hook`,
-//! [`EffectcraftApp::close_path`] last in `logic`, and [`before_ui`] first in `ui`; the browser build and tests
-//! install with [`install_headless`]. The framework dialogs run on [`EffectcraftApp::framework_dialogs`] after
-//! EffectCraft's own UI.
+//! The craft-ui runtime, hosted from ADD Effect's own eframe `App` (craft-libs docs/craft-framework.md, section 2.2).
+//! The desktop app calls [`install`] once, [`AddEffectApp::before_input`] in `raw_input_hook`,
+//! [`AddEffectApp::close_path`] last in `logic`, and [`before_ui`] first in `ui`; the browser build and tests
+//! install with [`install_headless`]. The framework dialogs run on [`AddEffectApp::framework_dialogs`] after
+//! ADD Effect's own UI.
 //!
-//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of EffectCraft's own egui
-//! widgets has the keyboard. [`return_window_keys`] puts the window's Escape back into egui's input for EffectCraft's
+//! The runtime takes Escape, Tab and the clipboard events for the whole window unless one of ADD Effect's own egui
+//! widgets has the keyboard. [`return_window_keys`] puts the window's Escape back into egui's input for ADD Effect's
 //! own handlers (the window's plain Enter stays in egui's input); the Composition viewer is declared to the runtime with [`host_canvas`], which keeps
-//! the edit chords and the clipboard events in egui's input for EffectCraft's shortcuts.
+//! the edit chords and the clipboard events in egui's input for ADD Effect's shortcuts.
 
 use std::sync::{Arc, OnceLock};
 
@@ -24,7 +24,7 @@ use craft_ui::shell::embed::{self, CloseDecision};
 use craft_window::system::WindowSystem;
 use egui::ViewportId;
 
-use crate::EffectcraftApp;
+use crate::AddEffectApp;
 
 /// Each pass of the root window, first in `App::ui`: hands the runtime the native window it answers the hit test of
 /// (Windows) and fits the window to its monitor once.
@@ -34,7 +34,7 @@ pub use craft_ui::shell::embed::before_ui;
 /// The scripts of the interface languages, for the font stack.
 static SCRIPTS: I18nScripts = I18nScripts;
 
-/// The runtime's first font stack: egui's bundled faces and no installed system fonts. EffectCraft's own definitions
+/// The runtime's first font stack: egui's bundled faces and no installed system fonts. ADD Effect's own definitions
 /// ([`crate::theme::install`]) replace it before anything is drawn.
 fn ui_fonts() -> UiFonts<'static> {
     UiFonts::new(&SCRIPTS).system_fonts(SystemFonts::Off)
@@ -45,7 +45,7 @@ fn install_with(ctx: &egui::Context, shell: ShellInfo, windows: Arc<dyn WindowSy
     embed::install(ctx, spec, &ui_fonts()).map(drop).map_err(|error| format!("the UI runtime could not be installed: {error}"))
 }
 
-/// Installs the runtime on the desktop window's context, once, before the first pass. EffectCraft keeps the system
+/// Installs the runtime on the desktop window's context, once, before the first pass. ADD Effect keeps the system
 /// title bar, so the window gets no frame decision.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn install(ctx: &egui::Context) -> Result<(), String> {
@@ -60,16 +60,16 @@ pub fn install_headless(ctx: &egui::Context) {
     }
 }
 
-/// Who EffectCraft is to the framework's dialogs (the update dialogs show its name and icon).
+/// Who ADD Effect is to the framework's dialogs (the update dialogs show its name and icon).
 pub(crate) fn host() -> Arc<Host> {
     Arc::new(
-        Host::builder(AppInfo { id: "effectcraft", name: "EffectCraft", version: env!("CARGO_PKG_VERSION") })
-            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png"))
+        Host::builder(AppInfo { id: "add-effect", name: "ADD Effect", version: env!("CARGO_PKG_VERSION") })
+            .icon_png(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.addindividualsolutions.add-effect.png"))
             .build(),
     )
 }
 
-/// EffectCraft's own shortcut table keeps the keys the framework binds by default: Cmd+Q is `app.quit`, and F6 is
+/// ADD Effect's own shortcut table keeps the keys the framework binds by default: Cmd+Q is `app.quit`, and F6 is
 /// free for the user to bind there, so the framework's quit and pane moves are unbound. Overrides are keyed by command
 /// id, which the command sets give.
 fn command_overrides() -> Arc<Overrides> {
@@ -85,18 +85,18 @@ fn command_overrides() -> Arc<Overrides> {
         .clone()
 }
 
-impl EffectcraftApp {
+impl AddEffectApp {
     /// The framework's part of `App::raw_input_hook`, once per frame before the first pass: takes what the runtime
     /// gathered since the last frame and gives the coming passes the root values (theme mode and interface scale).
     pub fn before_input(&mut self, ctx: &egui::Context) {
         embed::before_input(ctx, |output| self.frame_input(ctx, output));
     }
 
-    /// The root values of this frame. EffectCraft registers no commands with the runtime (its own shortcut table runs
+    /// The root values of this frame. ADD Effect registers no commands with the runtime (its own shortcut table runs
     /// every key, [`command_overrides`]) and lets it toggle no chrome. The one output it acts on is the clipboard
     /// chords of a window with no canvas ([`clipboard_events`]). The
     /// interface scale is Settings > Appearance > UI Scale; the runtime writes it to the context. While one of
-    /// EffectCraft's own dialogs or a command's file dialog is up, the runtime blocks the panels floated into windows
+    /// ADD Effect's own dialogs or a command's file dialog is up, the runtime blocks the panels floated into windows
     /// of their own.
     pub(crate) fn frame_input(&mut self, ctx: &egui::Context, output: FrameOutput) -> FrameInput {
         self.forwarded.clips.extend(clipboard_events(&output));
@@ -107,7 +107,7 @@ impl EffectcraftApp {
         FrameInput::new(root).commands(CommandInput::new().overrides(command_overrides())).host(Arc::clone(&self.framework_host)).app_modal(app_modal)
     }
 
-    /// The framework's part of `App::logic`, after EffectCraft's own: the root window's close path
+    /// The framework's part of `App::logic`, after ADD Effect's own: the root window's close path
     /// ([`crate::panels::unsaved::close_decision`]).
     pub fn close_path(&mut self, ctx: &egui::Context) {
         embed::logic(ctx, || crate::panels::unsaved::close_decision(self));
@@ -146,7 +146,7 @@ pub(crate) fn viewer_id() -> egui::Id {
 
 /// Declares the Composition viewer, drawn in this pass, as the window's document canvas. With nothing focused it
 /// is the window's key target: the edit chords and the clipboard events stay in
-/// egui's input for EffectCraft's shortcuts. The focused viewer keeps its focus at Escape, which EffectCraft's own
+/// egui's input for ADD Effect's shortcuts. The focused viewer keeps its focus at Escape, which ADD Effect's own
 /// handlers read from egui.
 pub(crate) fn host_canvas(ctx: &egui::Context) {
     const KEYS: KeyUse = KeyUse::CANVAS.with_edits(EditSet::ALL);
@@ -154,7 +154,7 @@ pub(crate) fn host_canvas(ctx: &egui::Context) {
 }
 
 /// The widget other than the Composition viewer that has the keyboard. The viewer as the focused Tab stop leaves the
-/// keys to EffectCraft, as with nothing focused.
+/// keys to ADD Effect, as with nothing focused.
 pub(crate) fn focused_widget(ctx: &egui::Context) -> Option<egui::Id> {
     ctx.memory(|m| m.focused()).filter(|id| *id != viewer_id())
 }
@@ -165,9 +165,9 @@ pub(crate) fn widget_has_keyboard(ctx: &egui::Context) -> bool {
 }
 
 /// Puts the window's Escape (the key the runtime routes to no component while nothing has framework focus) back into
-/// egui's input as a key press, first in the pass, so EffectCraft's dialogs, popups, tools and shortcuts read it from
+/// egui's input as a key press, first in the pass, so ADD Effect's dialogs, popups, tools and shortcuts read it from
 /// egui as they read every other key. The window's plain Enter is its Submit and also stays in egui's input, where
-/// EffectCraft reads it.
+/// ADD Effect reads it.
 pub(crate) fn return_window_keys(ctx: &egui::Context) {
     if take_window_intent(ctx, Intent::Cancel) {
         let held = escape_mods(ctx).unwrap_or_default();
@@ -214,7 +214,7 @@ mod tests {
     fn clipboard_chords_of_a_window_with_no_canvas_queue_once() {
         let mut output = FrameOutput::default();
         output.fired = vec![fired("edit.copy", None), fired("edit.paste", None), fired("edit.undo", None), fired("edit.paste", Some("x"))];
-        let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
         let ctx = egui::Context::default();
         app.frame_input(&ctx, output);
         assert_eq!(app.forwarded.clips, [egui::Event::Copy, egui::Event::Paste("x".into())]);

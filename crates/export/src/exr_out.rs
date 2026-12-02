@@ -13,7 +13,7 @@
 use std::io::{Seek, Write};
 
 use craft_exr::decode::{Compression, Result, SampleDepth};
-use effectcraft_project::render_queue::{ExrBitDepth, ExrCompression};
+use add_effect_project::render_queue::{ExrBitDepth, ExrCompression};
 
 /// The `craft-exr` compression for an Output Module setting.
 pub fn compression(c: ExrCompression) -> Compression {

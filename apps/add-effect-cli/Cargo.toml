@@ -1,0 +1,28 @@
+[package]
+name = "add-effect-cli"
+description = "ADD Effect headless CLI: render frames and sequences, run commands, MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "add-effect-cli"
+path = "src/main.rs"
+
+[dependencies]
+add-effect-engine = { workspace = true }
+add-effect-host = { workspace = true }
+add-effect-automation = { workspace = true }
+add-effect-ui-egui = { workspace = true }
+add-effect-render = { workspace = true }
+add-effect-gpu = { workspace = true }
+add-effect-time = { workspace = true }
+add-effect-track = { workspace = true }
+add-effect-segment = { workspace = true }
+add-effect-sam2 = { workspace = true }
+serde_json = { workspace = true }
+image = { workspace = true }
+cpu-time = "1"

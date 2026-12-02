@@ -57,7 +57,7 @@ fn vectorcraft_with_preview(carried: Option<&[u8]>, preview: Option<Image>, vers
 
 fn pixels(doc: &Doc) -> Vec<[f32; 4]> {
     let (w, h) = doc.pixel_size();
-    effectcraft_svg::rasterize(doc, w, h, 1.0).data
+    add_effect_svg::rasterize(doc, w, h, 1.0).data
 }
 
 #[test]

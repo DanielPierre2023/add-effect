@@ -12,25 +12,25 @@
 //!
 //! Automation ids: `viewer.textRange.<uid>` (the Start / End property's uid).
 
-use effectcraft_engine::geom::Mat3;
-use effectcraft_engine::project::{Layer, LayerSource, PropGroup};
-use effectcraft_engine::render::EvalCtx;
-use effectcraft_engine::render::text::{range_bars, range_value_of, source_text};
-use effectcraft_engine::text::kurbo::Point;
-use effectcraft_engine::text::layout_doc;
+use add_effect_engine::geom::Mat3;
+use add_effect_engine::project::{Layer, LayerSource, PropGroup};
+use add_effect_engine::render::EvalCtx;
+use add_effect_engine::render::text::{range_bars, range_value_of, source_text};
+use add_effect_engine::text::kurbo::Point;
+use add_effect_engine::text::layout_doc;
 use egui::{Color32, Pos2, Rect, Sense, Stroke, Vec2};
 use serde_json::json;
 
 use super::fx_widgets as fw;
 use super::gradient_handles::selected_in;
-use crate::EffectcraftApp;
+use crate::AddEffectApp;
 use crate::state::Tool;
 
 /// Draw the selected Range Selectors' bars and, with the Selection tool, drag them. `l2c` is the
 /// viewer's layer→comp matrix. Called after the viewer's own gestures, so a bar takes the press
 /// before the layer would move.
 pub fn viewer_hook(
-    app: &mut EffectcraftApp,
+    app: &mut AddEffectApp,
     ui: &mut egui::Ui,
     painter: &egui::Painter,
     map: &super::viewer::ViewerMap,

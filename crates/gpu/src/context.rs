@@ -3,8 +3,8 @@
 use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, Mutex, Weak};
 
-use effectcraft_effects::Buf;
-use effectcraft_raster::Image;
+use add_effect_effects::Buf;
+use add_effect_raster::Image;
 
 /// Compute entry points in `kernels.wgsl` (one pipeline each).
 const ENTRIES: &[&str] = &[
@@ -811,7 +811,7 @@ pub(crate) fn buffer_init(device: &wgpu::Device, queue: &wgpu::Queue, label: Opt
 /// The descriptor for a device the compositor owns: `MemoryUsage` so freed textures give their
 /// allocator blocks back instead of a few long-lived objects pinning large ones.
 pub(crate) fn device_descriptor(required_limits: wgpu::Limits) -> wgpu::DeviceDescriptor<'static> {
-    wgpu::DeviceDescriptor { label: Some("effectcraft gpu"), required_limits, memory_hints: wgpu::MemoryHints::MemoryUsage, ..Default::default() }
+    wgpu::DeviceDescriptor { label: Some("add-effect gpu"), required_limits, memory_hints: wgpu::MemoryHints::MemoryUsage, ..Default::default() }
 }
 
 impl GpuContext {
@@ -865,10 +865,10 @@ impl GpuContext {
         if let Some(why) = &adv3d_unsupported {
             log::info!("gpu {name}: Advanced 3D renders on the CPU ({why})");
         }
-        let module = kernel_module(&device, "effectcraft kernels", &[])?;
+        let module = kernel_module(&device, "add-effect kernels", &[])?;
         let bgl = init_resource(&device, "kernels bind-group layout", || {
             device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-                label: Some("effectcraft kernels"),
+                label: Some("add-effect kernels"),
                 entries: &[
                     wgpu::BindGroupLayoutEntry {
                         binding: 0,
@@ -894,7 +894,7 @@ impl GpuContext {
         })?;
         let layout = init_resource(&device, "kernels pipeline layout", || {
             device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
-                label: Some("effectcraft kernels"),
+                label: Some("add-effect kernels"),
                 bind_group_layouts: &[Some(&bgl)],
                 immediate_size: 0,
             })
@@ -907,13 +907,13 @@ impl GpuContext {
         };
         let bgl_ext = init_resource(&device, "extended kernels bind-group layout", || {
             device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-                label: Some("effectcraft kernels (ext)"),
+                label: Some("add-effect kernels (ext)"),
                 entries: &[storage(0), storage(1), storage(2), storage(3)],
             })
         })?;
         let layout_ext = init_resource(&device, "extended kernels pipeline layout", || {
             device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
-                label: Some("effectcraft kernels (ext)"),
+                label: Some("add-effect kernels (ext)"),
                 bind_group_layouts: &[Some(&bgl), Some(&bgl_ext)],
                 immediate_size: 0,
             })
@@ -922,7 +922,7 @@ impl GpuContext {
         // doesn't build is left out (its 3D runs render on the CPU), and effect kernels are built
         // on first use (`GpuContext::pipeline`); one that doesn't build leaves its effects to the
         // CPU (see `Enc::take_missing`).
-        let sky = kernel_module(&device, "effectcraft sky", &[include_str!("shaders/sky.wgsl")])?;
+        let sky = kernel_module(&device, "add-effect sky", &[include_str!("shaders/sky.wgsl")])?;
         let mut pipelines = ENTRIES
             .iter()
             .map(|e| (e, &module))
@@ -930,7 +930,7 @@ impl GpuContext {
             .map(|(e, module)| Ok((*e, build_pipeline(&device, module, &layout, e)?)))
             .collect::<Result<HashMap<_, _>, String>>()?;
         let mut unavailable = vec![];
-        let classic3d = kernel_module(&device, "effectcraft classic3d", &[include_str!("shaders/classic3d.wgsl")]);
+        let classic3d = kernel_module(&device, "add-effect classic3d", &[include_str!("shaders/classic3d.wgsl")]);
         for e in EXT_ENTRIES {
             match classic3d.as_ref().map_err(Clone::clone).and_then(|m| build_pipeline(&device, m, &layout_ext, e)) {
                 Ok(p) => {
@@ -945,7 +945,7 @@ impl GpuContext {
         #[cfg(test)]
         {
             // The numerical probe (tests) calls `fx_stylize.wgsl` helpers.
-            let probe = kernel_module(&device, "effectcraft math probe", &[include_str!("shaders/fx_stylize.wgsl"), crate::tests::MATH_PROBE_SHADER])?;
+            let probe = kernel_module(&device, "add-effect math probe", &[include_str!("shaders/fx_stylize.wgsl"), crate::tests::MATH_PROBE_SHADER])?;
             pipelines.insert("math_probe", build_pipeline(&device, &probe, &layout, "math_probe")?);
         }
         let effect_pipelines =
@@ -953,19 +953,19 @@ impl GpuContext {
         let modules = std::iter::once(std::sync::OnceLock::from(Ok(module))).chain(FAMILIES.iter().skip(1).map(|_| std::sync::OnceLock::new())).collect();
         let dmodule = init_resource(&device, "display shader module", || {
             device.create_shader_module(wgpu::ShaderModuleDescriptor {
-                label: Some("effectcraft display"),
+                label: Some("add-effect display"),
                 source: wgpu::ShaderSource::Wgsl(include_str!("shaders/display.wgsl").into()),
             })
         })?;
         let display_bgl = init_resource(&device, "display bind-group layout", || {
             device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-                label: Some("effectcraft display"),
+                label: Some("add-effect display"),
                 entries: &[tex_entry(1), storage_tex_entry(3, wgpu::TextureFormat::Rgba8Unorm)],
             })
         })?;
         let dlayout = init_resource(&device, "display pipeline layout", || {
             device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
-                label: Some("effectcraft display"),
+                label: Some("add-effect display"),
                 bind_group_layouts: &[Some(&display_bgl)],
                 immediate_size: 0,
             })
@@ -1056,7 +1056,7 @@ impl GpuContext {
         self.yuv
             .get_or_init(|| {
                 crate::yuv::YuvPipe::new(&self.device).inspect_err(|e| {
-                    log::warn!(target: "effectcraft_gpu", "yuv420 kernel unavailable: {e}");
+                    log::warn!(target: "add_effect_gpu", "yuv420 kernel unavailable: {e}");
                 })
             })
             .as_ref()
@@ -1141,7 +1141,7 @@ impl GpuContext {
     /// The memory budget (the memory cap: a conservative share of the device, see `memcap`),
     /// the allocator's peak, one frame's share of it and what the upload cache may still add.
     /// `None` where any is unknown: no allocator report (Metal, WebGPU, GL) or the cap is off.
-    pub fn frame_memory(&self) -> Option<effectcraft_render::FrameMemory> {
+    pub fn frame_memory(&self) -> Option<add_effect_render::FrameMemory> {
         let budget = self.memcap.cap();
         let now = self.allocated_bytes();
         self.memcap.note(now);
@@ -1153,7 +1153,7 @@ impl GpuContext {
         // The upload cache may still fill up to its budget.
         let uploads = self.uploads.lock().map(|u| u.bytes).unwrap_or(0);
         let reserve = self.upload_budget().saturating_sub(uploads) as u64;
-        (budget > 0 && peak > 0 && frame > 0).then_some(effectcraft_render::FrameMemory { budget, peak, frame, reserve })
+        (budget > 0 && peak > 0 && frame > 0).then_some(add_effect_render::FrameMemory { budget, peak, frame, reserve })
     }
 
     /// Bytes held by wgpu's device allocator (`0` on backends that do not report).
@@ -1686,9 +1686,9 @@ impl GpuContext {
     }
 
     /// Bytes of uploaded layer textures the context keeps (by default 3/8 of the card's memory
-    /// when known, 1536 MiB otherwise; a positive `EFFECTCRAFT_GPU_MEMCAP_MB` can only lower that
+    /// when known, 1536 MiB otherwise; a positive `ADD_EFFECT_GPU_MEMCAP_MB` can only lower that
     /// default: to at most the larger of half the cap and 1536 MiB, so a smaller default, like the
-    /// 768 MiB of a 2 GiB card, stays; a positive `EFFECTCRAFT_GPU_UPLOAD_MB` sets it and is not
+    /// 768 MiB of a 2 GiB card, stays; a positive `ADD_EFFECT_GPU_UPLOAD_MB` sets it and is not
     /// lowered by the cap; see `memcap`). An application
     /// can raise it (static layers of a big frame upload once) or lower it (a small GPU); the
     /// least recently used textures go first.
@@ -1882,7 +1882,7 @@ impl GpuContext {
             }
             if u.bytes > budget && !self.upload_full_warned.swap(true, std::sync::atomic::Ordering::Relaxed) {
                 log::warn!(
-                    target: "effectcraft_gpu",
+                    target: "add_effect_gpu",
                     "GPU upload cache full ({} MB): evicting layer textures, which upload again when next used; a frame whose static layers exceed it re-uploads them every frame",
                     budget >> 20
                 );
@@ -2021,7 +2021,7 @@ impl<'g> Enc<'g> {
             .enc
             .get_or_insert_with(|| {
                 let id = g.pool.lock().map(|mut p| p.open()).unwrap_or(0);
-                (g.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("effectcraft") }), id)
+                (g.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("add-effect") }), id)
             })
             .0
     }

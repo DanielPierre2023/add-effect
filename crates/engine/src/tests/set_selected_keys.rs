@@ -1,6 +1,6 @@
 //! `prop.set` with the CTI on one of several selected keys moves all the selected keys by the same change.
 
-use effectcraft_project::LayerId;
+use add_effect_project::LayerId;
 use serde_json::json;
 
 use crate::{KeyRef, Session};

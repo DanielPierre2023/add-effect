@@ -2,9 +2,9 @@ use std::io::Cursor;
 use std::sync::Arc;
 
 use craft_media::avi::{AudioSpec, AviWriter, MuxOptions, StreamSpec, VideoSpec};
-use effectcraft_media::{MediaPool, probe, probe_bytes};
-use effectcraft_project::FootageKind;
-use effectcraft_time::{FrameRate, Tick};
+use add_effect_media::{MediaPool, probe, probe_bytes};
+use add_effect_project::FootageKind;
+use add_effect_time::{FrameRate, Tick};
 use image::{ExtendedColorType, codecs::jpeg::JpegEncoder};
 
 const SIDE: u32 = 16;

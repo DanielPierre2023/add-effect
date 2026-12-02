@@ -1,4 +1,4 @@
-//! The EffectCraft document model.
+//! The ADD Effect document model.
 //!
 //! `Project` → items (folders, compositions, footage, solids) → `Comp` → `Layer` → property tree
 //! ([`props`]). Compositions, and each layer within them ([`Layers`]), sit behind `Arc` so undo
@@ -21,14 +21,14 @@ pub mod tracking;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-pub use effectcraft_color::ColorSpace;
-use effectcraft_color::{BlendMode, Label};
-use effectcraft_time::{FrameRate, Tick};
+pub use add_effect_color::ColorSpace;
+use add_effect_color::{BlendMode, Label};
+use add_effect_time::{FrameRate, Tick};
 pub use props::{Expression, FeatherFalloff, GroupKind, MaskMode, MaskMotionBlur, Node, ParamUi, PropGroup, Property, Uid, parse_path};
 use serde::{Deserialize, Serialize};
 
-pub use effectcraft_keyframe as keyframe;
-pub use effectcraft_keyframe::{Keyframe, Value};
+pub use add_effect_keyframe as keyframe;
+pub use add_effect_keyframe::{Keyframe, Value};
 
 mod comp;
 mod dirty;

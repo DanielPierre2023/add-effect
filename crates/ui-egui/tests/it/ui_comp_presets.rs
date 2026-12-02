@@ -1,29 +1,29 @@
 //! Composition Settings: saving, picking and deleting your own presets (egui_kittest).
 
-use effectcraft_engine::Session;
-use effectcraft_ui_egui::{Dialog, EffectcraftApp};
+use add_effect_engine::Session;
+use add_effect_ui_egui::{Dialog, AddEffectApp};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
 use egui_kittest::Harness;
 use serde_json::json;
 
-fn harness() -> Harness<'static, EffectcraftApp> {
+fn harness() -> Harness<'static, AddEffectApp> {
     let mut s = Session::default();
     s.execute("comp.new", json!({"name": "Edit", "width": 2560, "height": 1440, "frameRate": 60, "duration": 4})).unwrap();
     let mut h = Harness::builder()
         .with_size(egui::vec2(1600.0, 1000.0))
         .with_step_dt(1.0 / 60.0)
-        .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-        .build_eframe(|_| EffectcraftApp::new(s));
+        .with_context_setup(add_effect_ui_egui::framework::install_headless)
+        .build_eframe(|_| AddEffectApp::new(s));
     h.run_steps(3);
     h
 }
 
-fn center(h: &Harness<'_, EffectcraftApp>, id: &str) -> Pos2 {
+fn center(h: &Harness<'_, AddEffectApp>, id: &str) -> Pos2 {
     let e = h.state().auto.find(id).unwrap_or_else(|| panic!("no {id}"));
     pos2(e.rect[0] + e.rect[2] / 2.0, e.rect[1] + e.rect[3] / 2.0)
 }
 
-fn click(h: &mut Harness<'_, EffectcraftApp>, id: &str) {
+fn click(h: &mut Harness<'_, AddEffectApp>, id: &str) {
     let p = center(h, id);
     h.input_mut().events.push(Event::PointerMoved(p));
     h.input_mut().events.push(Event::PointerButton { pos: p, button: PointerButton::Primary, pressed: true, modifiers: Modifiers::NONE });
@@ -33,20 +33,20 @@ fn click(h: &mut Harness<'_, EffectcraftApp>, id: &str) {
     h.run_steps(3);
 }
 
-fn key(h: &mut Harness<'_, EffectcraftApp>, key: Key) {
+fn key(h: &mut Harness<'_, AddEffectApp>, key: Key) {
     h.input_mut().events.push(Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers: Modifiers::NONE });
     h.input_mut().events.push(Event::Key { key, physical_key: None, pressed: false, repeat: false, modifiers: Modifiers::NONE });
     h.run_steps(3);
 }
 
-fn open_settings(h: &mut Harness<'_, EffectcraftApp>) {
+fn open_settings(h: &mut Harness<'_, AddEffectApp>) {
     let ctx = h.ctx.clone();
-    effectcraft_ui_egui::menus::invoke(h.state_mut(), &ctx, "comp.settings", json!({})).unwrap();
+    add_effect_ui_egui::menus::invoke(h.state_mut(), &ctx, "comp.settings", json!({})).unwrap();
     h.run_steps(3);
     assert_eq!(h.state().dialog, Some(Dialog::CompSettings));
 }
 
-fn preset_names(h: &Harness<'_, EffectcraftApp>) -> Vec<String> {
+fn preset_names(h: &Harness<'_, AddEffectApp>) -> Vec<String> {
     h.state().session.prefs.comp_presets.iter().map(|q| q.name.clone()).collect()
 }
 
@@ -97,7 +97,7 @@ fn composition_settings_buttons_stay_put_between_tabs() {
         h.ctx.set_zoom_factor(zoom);
         h.run_steps(3);
         open_settings(&mut h);
-        let rects = |h: &Harness<'_, EffectcraftApp>| {
+        let rects = |h: &Harness<'_, AddEffectApp>| {
             ["dialog.comp.ok", "dialog.comp.cancel", "dialog.comp.name"].map(|id| h.state().auto.find(id).unwrap_or_else(|| panic!("no {id}")).rect)
         };
         let basic = rects(&h);
@@ -122,8 +122,8 @@ fn composition_settings_buttons_fit_every_language() {
             .with_size(egui::vec2(1600.0, 1000.0))
             .with_step_dt(1.0 / 60.0)
             .allow_missing_glyphs()
-            .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-            .build_eframe(|_| EffectcraftApp::new(s));
+            .with_context_setup(add_effect_ui_egui::framework::install_headless)
+            .build_eframe(|_| AddEffectApp::new(s));
         h.run_steps(3);
         open_settings(&mut h);
         let mut oks = vec![];
@@ -145,7 +145,7 @@ fn composition_settings_buttons_fit_every_language() {
     }
 }
 
-fn rect_of(h: &Harness<'_, EffectcraftApp>, id: &str) -> egui::Rect {
+fn rect_of(h: &Harness<'_, AddEffectApp>, id: &str) -> egui::Rect {
     let r = h.state().auto.find(id).unwrap_or_else(|| panic!("no {id}")).rect;
     egui::Rect::from_min_size(pos2(r[0], r[1]), egui::vec2(r[2], r[3]))
 }
@@ -159,8 +159,8 @@ fn composition_settings_view_stays_put_when_it_scrolls() {
     let mut h = Harness::builder()
         .with_size(egui::vec2(1600.0, 520.0))
         .with_step_dt(1.0 / 60.0)
-        .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-        .build_eframe(|_| EffectcraftApp::new(s));
+        .with_context_setup(add_effect_ui_egui::framework::install_headless)
+        .build_eframe(|_| AddEffectApp::new(s));
     h.run_steps(3);
     open_settings(&mut h);
     let (view, ok) = (rect_of(&h, "dialog.comp.view"), rect_of(&h, "dialog.comp.ok"));
@@ -195,8 +195,8 @@ fn composition_settings_refits_when_the_language_changes() {
         .with_max_steps(30)
         // `run` checks accessibility after settling; that is not what this test is about.
         .with_accessibility_check(false)
-        .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-        .build_eframe(|_| EffectcraftApp::new(s));
+        .with_context_setup(add_effect_ui_egui::framework::install_headless)
+        .build_eframe(|_| AddEffectApp::new(s));
     h.run_steps(3);
     open_settings(&mut h);
     click(&mut h, "dialog.comp.tab.advanced");
@@ -219,8 +219,8 @@ fn new_composition_dialog_ok_leaves_the_home_screen() {
     let mut h = Harness::builder()
         .with_size(egui::vec2(1600.0, 1000.0))
         .with_step_dt(1.0 / 60.0)
-        .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-        .build_eframe(|_| EffectcraftApp::new(Session::default()));
+        .with_context_setup(add_effect_ui_egui::framework::install_headless)
+        .build_eframe(|_| AddEffectApp::new(Session::default()));
     h.run_steps(3);
     h.state_mut().ui.start_screen = true;
     h.state_mut().dialog = Some(Dialog::NewComp);

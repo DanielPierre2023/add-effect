@@ -1,11 +1,11 @@
 //! GPU colour-correction family effects vs the CPU effects (the oracle): direct on a buffer at
 //! full and half resolution, as adjustment, and composited at 8 and 32 bpc.
 
-use effectcraft_color::Label;
-use effectcraft_keyframe::{Keyframe, Value};
-use effectcraft_project::{BitDepth, Comp, ItemKind, LayerSource, build};
-use effectcraft_render::RenderOpts;
-use effectcraft_time::{FrameRate, Tick};
+use add_effect_color::Label;
+use add_effect_keyframe::{Keyframe, Value};
+use add_effect_project::{BitDepth, Comp, ItemKind, LayerSource, build};
+use add_effect_render::RenderOpts;
+use add_effect_time::{FrameRate, Tick};
 
 use crate::tests::{Scene, c, check, compare_at, effect_case, n, opts, set};
 
@@ -67,7 +67,7 @@ fn colour_replacement() {
     effect_case("ec.color.photofilter", &[]);
     effect_case(
         "ec.color.photofilter",
-        &[("filter", e(effectcraft_effects::PHOTO_FILTER_CUSTOM)), ("color", c(0.2, 0.7, 0.4)), ("density", n(60.0)), ("preserveLuminosity", off())],
+        &[("filter", e(add_effect_effects::PHOTO_FILTER_CUSTOM)), ("color", c(0.2, 0.7, 0.4)), ("density", n(60.0)), ("preserveLuminosity", off())],
     );
     effect_case("ec.color.changetocolor", &[("from", c(0.8, 0.4, 0.3)), ("to", c(0.2, 0.5, 0.9)), ("toleranceGroup/hue", n(15.0))]);
     effect_case(
@@ -207,10 +207,10 @@ fn gradient_ramp_matches_the_cpu() {
 #[test]
 fn levels_ic_is_finite_at_the_ends_of_its_ranges() {
     let Some(g) = crate::tests::gpu() else { return };
-    let spec = effectcraft_effects::find("ec.color.levelsic").unwrap();
+    let spec = add_effect_effects::find("ec.color.levelsic").unwrap();
     let size = [16.0, 8.0];
     let mut params =
-        effectcraft_effects::Params { values: spec.params.iter().map(|ps| (ps.id.to_string(), effectcraft_effects::default_value(ps, size))).collect() };
+        add_effect_effects::Params { values: spec.params.iter().map(|ps| (ps.id.to_string(), add_effect_effects::default_value(ps, size))).collect() };
     for (k, v) in [
         ("rgb/rgbInWhite", n(0.2)),
         ("rgb/rgbGamma", n(0.0)),
@@ -225,9 +225,9 @@ fn levels_ic_is_finite_at_the_ends_of_its_ranges() {
     for p in &mut img.data {
         *p = p.map(|v| v * 3.0);
     }
-    let buf = effectcraft_effects::Buf { img, offset: [0.0, 0.0], scale: 1.0 };
-    let ctx = effectcraft_effects::EffectCtx { params: &params, time: 0.0, layer_size: size, seed: 1, adjustment: false, env: Default::default() };
-    let out = effectcraft_render::Accelerator::effects(g, &[effectcraft_render::FxStep { spec, ctx }], &buf, None)
+    let buf = add_effect_effects::Buf { img, offset: [0.0, 0.0], scale: 1.0 };
+    let ctx = add_effect_effects::EffectCtx { params: &params, time: 0.0, layer_size: size, seed: 1, adjustment: false, env: Default::default() };
+    let out = add_effect_render::Accelerator::effects(g, &[add_effect_render::FxStep { spec, ctx }], &buf, None)
         .expect("the GPU runs Levels (Individual Controls)");
     assert!(out.img.data.iter().flatten().all(|v| v.is_finite()), "{:?}", out.img.data.iter().find(|p| p.iter().any(|v| !v.is_finite())));
 }

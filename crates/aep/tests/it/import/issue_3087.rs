@@ -2,10 +2,10 @@
 //! files; the values are made up, the layouts are docs/aep-format.md's). The Photoshop layers and
 //! placeholders of the issue are tested in `synthetic.rs` and `placeholders.rs`.
 
-use effectcraft_aep::import::{ImportOptions, ImportResult, LossCategory, import};
-use effectcraft_aep::{Body, Chunk, parse, write};
-use effectcraft_keyframe::Value;
-use effectcraft_project::Project;
+use add_effect_aep::import::{ImportOptions, ImportResult, LossCategory, import};
+use add_effect_aep::{Body, Chunk, parse, write};
+use add_effect_keyframe::Value;
+use add_effect_project::Project;
 
 const SYNTHETIC: &[u8] = include_bytes!("../../fixtures/synthetic.aep");
 

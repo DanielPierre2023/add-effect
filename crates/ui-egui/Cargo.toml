@@ -1,6 +1,6 @@
 [package]
-name = "effectcraft-ui-egui"
-description = "The EffectCraft egui frontend (swappable): docking panels, composition viewer, timeline, effect controls, control channel"
+name = "add-effect-ui-egui"
+description = "The ADD Effect egui frontend (swappable): docking panels, composition viewer, timeline, effect controls, control channel"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -17,16 +17,16 @@ craft-host = { workspace = true }
 craft-keymap = { workspace = true, features = ["egui"] }
 craft-theme = { workspace = true }
 craft-window = { workspace = true }
-effectcraft-time = { workspace = true }
-effectcraft-geom = { workspace = true }
-effectcraft-color = { workspace = true }
-effectcraft-keyframe = { workspace = true }
-effectcraft-project = { workspace = true }
-effectcraft-path = { workspace = true }
-effectcraft-text = { workspace = true }
-effectcraft-render = { workspace = true }
-effectcraft-engine = { workspace = true }
-effectcraft-gpu = { workspace = true }
+add-effect-time = { workspace = true }
+add-effect-geom = { workspace = true }
+add-effect-color = { workspace = true }
+add-effect-keyframe = { workspace = true }
+add-effect-project = { workspace = true }
+add-effect-path = { workspace = true }
+add-effect-text = { workspace = true }
+add-effect-render = { workspace = true }
+add-effect-engine = { workspace = true }
+add-effect-gpu = { workspace = true }
 egui = { workspace = true }
 egui_extras = { workspace = true }
 eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard"] }
@@ -60,15 +60,15 @@ test-support = []
 
 [dev-dependencies]
 # This crate's own integration tests build it with `test-support` (see `[features]`).
-effectcraft-ui-egui = { workspace = true, features = ["test-support"] }
+add-effect-ui-egui = { workspace = true, features = ["test-support"] }
 # Fonts for kittest: the workspace `egui` features are what test roots resolve, but stating them
 # here documents the requirement (kittest's own dev-dependencies do not propagate to consumers).
 egui = { workspace = true, features = ["default_fonts", "monochrome_emoji_fonts"] }
 egui_kittest = { workspace = true, features = ["eframe", "wgpu"] }
 pollster = "1"
-effectcraft-segment = { workspace = true }
-effectcraft-host = { workspace = true }
-effectcraft-media = { workspace = true }
+add-effect-segment = { workspace = true }
+add-effect-host = { workspace = true }
+add-effect-media = { workspace = true }
 exr = { workspace = true }
 tempfile = { workspace = true }
 

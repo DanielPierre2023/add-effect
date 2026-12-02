@@ -1,6 +1,6 @@
 [package]
-name = "effectcraft-aep"
-description = "After Effects projects: the .aep (RIFX 'Egg!') / .aepx container as a lossless chunk tree with a typed view, import into an EffectCraft project and export back to .aep with every chunk built in code; each reports everything it does not carry over"
+name = "add-effect-aep"
+description = "After Effects projects: the .aep (RIFX 'Egg!') / .aepx container as a lossless chunk tree with a typed view, import into an ADD Effect project and export back to .aep with every chunk built in code; each reports everything it does not carry over"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -12,11 +12,11 @@ workspace = true
 [dependencies]
 craft-mime = { workspace = true }
 craft-aep = { workspace = true }
-effectcraft-time = { workspace = true }
-effectcraft-color = { workspace = true }
-effectcraft-keyframe = { workspace = true }
-effectcraft-project = { workspace = true }
-effectcraft-effects = { workspace = true }
+add-effect-time = { workspace = true }
+add-effect-color = { workspace = true }
+add-effect-keyframe = { workspace = true }
+add-effect-project = { workspace = true }
+add-effect-effects = { workspace = true }
 log = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }

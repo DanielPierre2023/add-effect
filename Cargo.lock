@@ -2459,15 +2459,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft"
+name = "add-effect"
 version = "0.25.1"
 dependencies = [
  "chrono",
  "cpal",
  "craft-update",
- "effectcraft-engine",
- "effectcraft-host",
- "effectcraft-ui-egui",
+ "add-effect-engine",
+ "add-effect-host",
+ "add-effect-ui-egui",
  "eframe",
  "egui",
  "fmv-macos-events",
@@ -2490,16 +2490,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-aep"
+name = "add-effect-aep"
 version = "0.25.1"
 dependencies = [
  "craft-aep",
  "craft-mime",
- "effectcraft-color",
- "effectcraft-effects",
- "effectcraft-keyframe",
- "effectcraft-project",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-effects",
+ "add-effect-keyframe",
+ "add-effect-project",
+ "add-effect-time",
  "log",
  "serde",
  "serde_json",
@@ -2507,15 +2507,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-automation"
+name = "add-effect-automation"
 version = "0.25.1"
 dependencies = [
  "craft-jsonrpc",
  "craft-mime",
- "effectcraft-engine",
- "effectcraft-host",
- "effectcraft-model",
- "effectcraft-script",
+ "add-effect-engine",
+ "add-effect-host",
+ "add-effect-model",
+ "add-effect-script",
  "image",
  "serde_json",
  "tempfile",
@@ -2523,26 +2523,26 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-cli"
+name = "add-effect-cli"
 version = "0.25.1"
 dependencies = [
  "cpu-time",
- "effectcraft-automation",
- "effectcraft-engine",
- "effectcraft-gpu",
- "effectcraft-host",
- "effectcraft-render",
- "effectcraft-sam2",
- "effectcraft-segment",
- "effectcraft-time",
- "effectcraft-track",
- "effectcraft-ui-egui",
+ "add-effect-automation",
+ "add-effect-engine",
+ "add-effect-gpu",
+ "add-effect-host",
+ "add-effect-render",
+ "add-effect-sam2",
+ "add-effect-segment",
+ "add-effect-time",
+ "add-effect-track",
+ "add-effect-ui-egui",
  "image",
  "serde_json",
 ]
 
 [[package]]
-name = "effectcraft-color"
+name = "add-effect-color"
 version = "0.25.1"
 dependencies = [
  "proptest",
@@ -2550,18 +2550,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-effects"
+name = "add-effect-effects"
 version = "0.25.1"
 dependencies = [
  "chrono",
  "craft-cms",
- "effectcraft-color",
- "effectcraft-geom",
- "effectcraft-keyframe",
- "effectcraft-project",
- "effectcraft-raster",
- "effectcraft-segment",
- "effectcraft-track",
+ "add-effect-color",
+ "add-effect-geom",
+ "add-effect-keyframe",
+ "add-effect-project",
+ "add-effect-raster",
+ "add-effect-segment",
+ "add-effect-track",
  "log",
  "rayon",
  "serde",
@@ -2569,33 +2569,33 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-engine"
+name = "add-effect-engine"
 version = "0.25.1"
 dependencies = [
  "chrono",
  "craft-doc",
  "craft-docpath",
- "effectcraft-aep",
- "effectcraft-color",
- "effectcraft-effects",
- "effectcraft-geom",
- "effectcraft-interchange",
- "effectcraft-keyframe",
- "effectcraft-lottie",
- "effectcraft-media",
- "effectcraft-model",
- "effectcraft-path",
- "effectcraft-pdf",
- "effectcraft-project",
- "effectcraft-psd",
- "effectcraft-raster",
- "effectcraft-render",
- "effectcraft-sam2",
- "effectcraft-segment",
- "effectcraft-svg",
- "effectcraft-text",
- "effectcraft-time",
- "effectcraft-track",
+ "add-effect-aep",
+ "add-effect-color",
+ "add-effect-effects",
+ "add-effect-geom",
+ "add-effect-interchange",
+ "add-effect-keyframe",
+ "add-effect-lottie",
+ "add-effect-media",
+ "add-effect-model",
+ "add-effect-path",
+ "add-effect-pdf",
+ "add-effect-project",
+ "add-effect-psd",
+ "add-effect-raster",
+ "add-effect-render",
+ "add-effect-sam2",
+ "add-effect-segment",
+ "add-effect-svg",
+ "add-effect-text",
+ "add-effect-time",
+ "add-effect-track",
  "exr",
  "image",
  "kurbo",
@@ -2612,7 +2612,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-export"
+name = "add-effect-export"
 version = "0.25.1"
 dependencies = [
  "craft-audio",
@@ -2621,14 +2621,14 @@ dependencies = [
  "craft-media",
  "craft-tga",
  "craft-video",
- "effectcraft-color",
- "effectcraft-effects",
- "effectcraft-keyframe",
- "effectcraft-media",
- "effectcraft-project",
- "effectcraft-raster",
- "effectcraft-render",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-effects",
+ "add-effect-keyframe",
+ "add-effect-media",
+ "add-effect-project",
+ "add-effect-raster",
+ "add-effect-render",
+ "add-effect-time",
  "exr",
  "gif",
  "image",
@@ -2640,24 +2640,24 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-expr"
+name = "add-effect-expr"
 version = "0.25.1"
 dependencies = [
  "boa_engine",
- "effectcraft-color",
- "effectcraft-effects",
- "effectcraft-geom",
- "effectcraft-keyframe",
- "effectcraft-path",
- "effectcraft-project",
- "effectcraft-render",
- "effectcraft-text",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-effects",
+ "add-effect-geom",
+ "add-effect-keyframe",
+ "add-effect-path",
+ "add-effect-project",
+ "add-effect-render",
+ "add-effect-text",
+ "add-effect-time",
  "serde_json",
 ]
 
 [[package]]
-name = "effectcraft-geom"
+name = "add-effect-geom"
 version = "0.25.1"
 dependencies = [
  "proptest",
@@ -2665,19 +2665,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-gpu"
+name = "add-effect-gpu"
 version = "0.25.1"
 dependencies = [
  "bytemuck",
- "effectcraft-color",
- "effectcraft-effects",
- "effectcraft-geom",
- "effectcraft-keyframe",
- "effectcraft-project",
- "effectcraft-raster",
- "effectcraft-render",
- "effectcraft-text",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-effects",
+ "add-effect-geom",
+ "add-effect-keyframe",
+ "add-effect-project",
+ "add-effect-raster",
+ "add-effect-render",
+ "add-effect-text",
+ "add-effect-time",
  "js-sys",
  "log",
  "pollster 1.0.1",
@@ -2689,35 +2689,35 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-helper-host"
+name = "add-effect-helper-host"
 version = "0.25.1"
 dependencies = [
  "bytemuck",
- "effectcraft-effects",
+ "add-effect-effects",
  "log",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "effectcraft-host"
+name = "add-effect-host"
 version = "0.25.1"
 dependencies = [
  "craft-vectorcraft-format",
- "effectcraft-engine",
- "effectcraft-export",
- "effectcraft-expr",
- "effectcraft-helper-host",
- "effectcraft-interchange",
- "effectcraft-media",
- "effectcraft-pdf",
- "effectcraft-plugin",
- "effectcraft-project",
- "effectcraft-psd",
- "effectcraft-raster",
- "effectcraft-script",
- "effectcraft-svg",
- "effectcraft-time",
+ "add-effect-engine",
+ "add-effect-export",
+ "add-effect-expr",
+ "add-effect-helper-host",
+ "add-effect-interchange",
+ "add-effect-media",
+ "add-effect-pdf",
+ "add-effect-plugin",
+ "add-effect-project",
+ "add-effect-psd",
+ "add-effect-raster",
+ "add-effect-script",
+ "add-effect-svg",
+ "add-effect-time",
  "exr",
  "gif",
  "image",
@@ -2728,14 +2728,14 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-interchange"
+name = "add-effect-interchange"
 version = "0.25.1"
 dependencies = [
  "craft-timeline",
- "effectcraft-color",
- "effectcraft-keyframe",
- "effectcraft-project",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-keyframe",
+ "add-effect-project",
+ "add-effect-time",
  "filmcraft-color",
  "filmcraft-geom",
  "filmcraft-interchange",
@@ -2748,38 +2748,38 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-keyframe"
+name = "add-effect-keyframe"
 version = "0.25.1"
 dependencies = [
- "effectcraft-color",
- "effectcraft-geom",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-geom",
+ "add-effect-time",
  "proptest",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "effectcraft-lottie"
+name = "add-effect-lottie"
 version = "0.25.1"
 dependencies = [
  "craft-docpath",
  "craft-lottie",
- "effectcraft-color",
- "effectcraft-effects",
- "effectcraft-keyframe",
- "effectcraft-path",
- "effectcraft-project",
- "effectcraft-render",
- "effectcraft-text",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-effects",
+ "add-effect-keyframe",
+ "add-effect-path",
+ "add-effect-project",
+ "add-effect-render",
+ "add-effect-text",
+ "add-effect-time",
  "kurbo",
  "serde_json",
  "thiserror 2.0.21",
 ]
 
 [[package]]
-name = "effectcraft-media"
+name = "add-effect-media"
 version = "0.25.1"
 dependencies = [
  "craft-audio",
@@ -2795,16 +2795,16 @@ dependencies = [
  "craft-time",
  "craft-video",
  "craft-webp",
- "effectcraft-color",
- "effectcraft-effects",
- "effectcraft-model",
- "effectcraft-pdf",
- "effectcraft-project",
- "effectcraft-psd",
- "effectcraft-raster",
- "effectcraft-render",
- "effectcraft-svg",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-effects",
+ "add-effect-model",
+ "add-effect-pdf",
+ "add-effect-project",
+ "add-effect-psd",
+ "add-effect-raster",
+ "add-effect-render",
+ "add-effect-svg",
+ "add-effect-time",
  "exr",
  "filmcraft-codecs",
  "filmcraft-color",
@@ -2822,11 +2822,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-model"
+name = "add-effect-model"
 version = "0.25.1"
 dependencies = [
  "craft-mesh",
- "effectcraft-geom",
+ "add-effect-geom",
  "image",
  "log",
  "serde",
@@ -2834,12 +2834,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-path"
+name = "add-effect-path"
 version = "0.25.1"
 dependencies = [
- "effectcraft-geom",
- "effectcraft-keyframe",
- "effectcraft-raster",
+ "add-effect-geom",
+ "add-effect-keyframe",
+ "add-effect-raster",
  "kurbo",
  "linesweeper",
  "log",
@@ -2847,16 +2847,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-pdf"
+name = "add-effect-pdf"
 version = "0.25.1"
 dependencies = [
  "craft-doc",
  "craft-pdf",
  "craft-ps",
  "craft-vectorcraft-format",
- "effectcraft-raster",
- "effectcraft-svg",
- "effectcraft-text",
+ "add-effect-raster",
+ "add-effect-svg",
+ "add-effect-text",
  "flate2",
  "image",
  "kurbo",
@@ -2868,33 +2868,33 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-plugin"
+name = "add-effect-plugin"
 version = "0.25.1"
 dependencies = [
- "effectcraft-effects",
- "effectcraft-keyframe",
- "effectcraft-project",
- "effectcraft-raster",
+ "add-effect-effects",
+ "add-effect-keyframe",
+ "add-effect-project",
+ "add-effect-raster",
  "serde_json",
  "wasmi",
 ]
 
 [[package]]
-name = "effectcraft-project"
+name = "add-effect-project"
 version = "0.25.1"
 dependencies = [
  "craft-ecproj-format",
- "effectcraft-color",
- "effectcraft-geom",
- "effectcraft-keyframe",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-geom",
+ "add-effect-keyframe",
+ "add-effect-time",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
 ]
 
 [[package]]
-name = "effectcraft-psd"
+name = "add-effect-psd"
 version = "0.25.1"
 dependencies = [
  "craft-codepage",
@@ -2903,30 +2903,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-raster"
+name = "add-effect-raster"
 version = "0.25.1"
 dependencies = [
  "craft-exr 0.1.0 (git+https://github.com/storytold/craft-libs?rev=8fa4db64a9bb943520259ea95331a303ba788f21)",
- "effectcraft-color",
- "effectcraft-geom",
+ "add-effect-color",
+ "add-effect-geom",
  "rayon",
  "tempfile",
 ]
 
 [[package]]
-name = "effectcraft-render"
+name = "add-effect-render"
 version = "0.25.1"
 dependencies = [
- "effectcraft-color",
- "effectcraft-effects",
- "effectcraft-geom",
- "effectcraft-keyframe",
- "effectcraft-model",
- "effectcraft-path",
- "effectcraft-project",
- "effectcraft-raster",
- "effectcraft-text",
- "effectcraft-time",
+ "add-effect-color",
+ "add-effect-effects",
+ "add-effect-geom",
+ "add-effect-keyframe",
+ "add-effect-model",
+ "add-effect-path",
+ "add-effect-project",
+ "add-effect-raster",
+ "add-effect-text",
+ "add-effect-time",
  "half",
  "kurbo",
  "log",
@@ -2938,13 +2938,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-sam2"
+name = "add-effect-sam2"
 version = "0.25.1"
 dependencies = [
  "bytemuck",
  "candle-core",
  "candle-nn",
- "effectcraft-segment",
+ "add-effect-segment",
  "half",
  "log",
  "pollster 1.0.1",
@@ -2953,25 +2953,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-script"
+name = "add-effect-script"
 version = "0.25.1"
 dependencies = [
  "boa_engine",
- "effectcraft-engine",
- "effectcraft-expr",
- "effectcraft-keyframe",
- "effectcraft-path",
- "effectcraft-project",
- "effectcraft-psd",
- "effectcraft-render",
- "effectcraft-time",
+ "add-effect-engine",
+ "add-effect-expr",
+ "add-effect-keyframe",
+ "add-effect-path",
+ "add-effect-project",
+ "add-effect-psd",
+ "add-effect-render",
+ "add-effect-time",
  "serde_json",
  "socket2",
  "web-time",
 ]
 
 [[package]]
-name = "effectcraft-segment"
+name = "add-effect-segment"
 version = "0.25.1"
 dependencies = [
  "miniz_oxide 0.9.1",
@@ -2980,13 +2980,13 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-svg"
+name = "add-effect-svg"
 version = "0.25.1"
 dependencies = [
  "craft-svg",
- "effectcraft-geom",
- "effectcraft-path",
- "effectcraft-raster",
+ "add-effect-geom",
+ "add-effect-path",
+ "add-effect-raster",
  "kurbo",
  "log",
  "rayon",
@@ -2994,10 +2994,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-text"
+name = "add-effect-text"
 version = "0.25.1"
 dependencies = [
- "effectcraft-keyframe",
+ "add-effect-keyframe",
  "harfrust 0.12.0",
  "kurbo",
  "skrifa 0.44.0",
@@ -3006,7 +3006,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-time"
+name = "add-effect-time"
 version = "0.25.1"
 dependencies = [
  "proptest",
@@ -3014,12 +3014,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-track"
+name = "add-effect-track"
 version = "0.25.1"
 dependencies = [
  "craft-mime",
- "effectcraft-raster",
- "effectcraft-segment",
+ "add-effect-raster",
+ "add-effect-segment",
  "rayon",
  "serde",
  "serde_json",
@@ -3027,7 +3027,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-ui-egui"
+name = "add-effect-ui-egui"
 version = "0.25.1"
 dependencies = [
  "bytemuck",
@@ -3040,20 +3040,20 @@ dependencies = [
  "craft-ui",
  "craft-update",
  "craft-window",
- "effectcraft-color",
- "effectcraft-engine",
- "effectcraft-geom",
- "effectcraft-gpu",
- "effectcraft-host",
- "effectcraft-keyframe",
- "effectcraft-media",
- "effectcraft-path",
- "effectcraft-project",
- "effectcraft-render",
- "effectcraft-segment",
- "effectcraft-text",
- "effectcraft-time",
- "effectcraft-ui-egui",
+ "add-effect-color",
+ "add-effect-engine",
+ "add-effect-geom",
+ "add-effect-gpu",
+ "add-effect-host",
+ "add-effect-keyframe",
+ "add-effect-media",
+ "add-effect-path",
+ "add-effect-project",
+ "add-effect-render",
+ "add-effect-segment",
+ "add-effect-text",
+ "add-effect-time",
+ "add-effect-ui-egui",
  "eframe",
  "egui",
  "egui_extras",
@@ -3074,16 +3074,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "effectcraft-web"
+name = "add-effect-web"
 version = "0.25.1"
 dependencies = [
- "effectcraft-engine",
- "effectcraft-export",
- "effectcraft-expr",
- "effectcraft-gpu",
- "effectcraft-host",
- "effectcraft-media",
- "effectcraft-ui-egui",
+ "add-effect-engine",
+ "add-effect-export",
+ "add-effect-expr",
+ "add-effect-gpu",
+ "add-effect-host",
+ "add-effect-media",
+ "add-effect-ui-egui",
  "eframe",
  "egui",
  "js-sys",

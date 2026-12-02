@@ -6,9 +6,9 @@
 
 use std::io::{Seek, SeekFrom, Write};
 
-use effectcraft_project::Comp;
-use effectcraft_project::render_queue::Channels;
-use effectcraft_time::{TICKS_PER_SECOND, Tick};
+use add_effect_project::Comp;
+use add_effect_project::render_queue::Channels;
+use add_effect_time::{TICKS_PER_SECOND, Tick};
 
 use crate::encode::VideoEncoder;
 use crate::encode::mix;
@@ -72,8 +72,8 @@ pub(crate) async fn webm_av1(job: &Cx<'_>, comp: &Comp, w: u32, h: u32, st: &mut
     let mut info = vec![];
     el_uint(&mut info, 0x2AD7B1, 1_000_000);
     el_float(&mut info, 0x4489, duration_ms);
-    el_str(&mut info, 0x4D80, "EffectCraft");
-    el_str(&mut info, 0x5741, "EffectCraft");
+    el_str(&mut info, 0x4D80, "ADD Effect");
+    el_str(&mut info, 0x5741, "ADD Effect");
     el(&mut head, INFO, &info);
     let mut tracks = vec![];
     let mut v = vec![];

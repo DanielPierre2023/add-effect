@@ -2,11 +2,11 @@
 //! S17 (538-578, 595, 596).
 
 use crate::import::helpers::comp;
-use effectcraft_aep::import::{ImportResult, LossCategory};
-use effectcraft_keyframe::Value;
-use effectcraft_keyframe::text_doc::{Composer, Direction, Justify, Kerning, TextDoc};
-use effectcraft_project::{Layer, Project, PropGroup};
-use effectcraft_time::{TICKS_PER_SECOND, Tick};
+use add_effect_aep::import::{ImportResult, LossCategory};
+use add_effect_keyframe::Value;
+use add_effect_keyframe::text_doc::{Composer, Direction, Justify, Kerning, TextDoc};
+use add_effect_project::{Layer, Project, PropGroup};
+use add_effect_time::{TICKS_PER_SECOND, Tick};
 
 fn text_layer<'p>(p: &'p Project, r: &ImportResult) -> &'p Layer {
     let (_, c) = comp(p, r, "C");
@@ -195,7 +195,7 @@ fn paragraph_settings_arrive() {
 }
 
 #[test]
-fn settings_without_an_effectcraft_field_are_reported() {
+fn settings_without_an_add_effect_field_are_reported() {
     for (name, what) in [
         ("548-text-linejoin-round.aep", None),
         ("552-text-nobreak-on.aep", Some("No Break")),

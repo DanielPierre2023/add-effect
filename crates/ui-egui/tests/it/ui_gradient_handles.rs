@@ -4,10 +4,10 @@
 //! point in one undo step and doesn't move the layer. Uses only APIs that existed before the
 //! handles, so it runs (and fails) on the code without them.
 
-use effectcraft_engine::Session;
-use effectcraft_engine::project::{LayerId, PropGroup};
-use effectcraft_ui_egui::EffectcraftApp;
-use effectcraft_ui_egui::panels::viewer::comp_to_screen;
+use add_effect_engine::Session;
+use add_effect_engine::project::{LayerId, PropGroup};
+use add_effect_ui_egui::AddEffectApp;
+use add_effect_ui_egui::panels::viewer::comp_to_screen;
 use egui::{Event, Modifiers, PointerButton, Pos2, pos2, vec2};
 use egui_kittest::Harness;
 use serde_json::json;
@@ -52,31 +52,31 @@ fn setup(in_group: bool, prep: impl FnOnce(&mut Session, u64, u64)) -> (Session,
     (s, ids)
 }
 
-fn harness(s: Session) -> Harness<'static, EffectcraftApp> {
+fn harness(s: Session) -> Harness<'static, AddEffectApp> {
     let mut h = Harness::builder()
         .with_size(vec2(1600.0, 1000.0))
-        .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-        .build_eframe(|_| EffectcraftApp::new(s));
+        .with_context_setup(add_effect_ui_egui::framework::install_headless)
+        .build_eframe(|_| AddEffectApp::new(s));
     h.run_steps(4);
     h
 }
 
-fn handle(h: &Harness<'_, EffectcraftApp>, uid: u64) -> Option<Pos2> {
+fn handle(h: &Harness<'_, AddEffectApp>, uid: u64) -> Option<Pos2> {
     h.state().auto.find(&format!("viewer.gradientPoint.{uid}")).map(|e| pos2(e.rect[0] + e.rect[2] / 2.0, e.rect[1] + e.rect[3] / 2.0))
 }
 
-fn point(h: &Harness<'_, EffectcraftApp>, ids: &Ids, uid: u64) -> [f64; 2] {
+fn point(h: &Harness<'_, AddEffectApp>, ids: &Ids, uid: u64) -> [f64; 2] {
     h.state().session.active_comp().unwrap().layer(LayerId(ids.layer)).unwrap().props.find(uid).unwrap().value.as_vec2()
 }
 
 /// Screen pixels per comp pixel.
-fn zoom(h: &Harness<'_, EffectcraftApp>) -> f32 {
+fn zoom(h: &Harness<'_, AddEffectApp>) -> f32 {
     let a = comp_to_screen(&h.ctx, [0.0, 0.0]).unwrap();
     let b = comp_to_screen(&h.ctx, [100.0, 0.0]).unwrap();
     (b.x - a.x) / 100.0
 }
 
-fn drag(h: &mut Harness<'_, EffectcraftApp>, from: Pos2, to: Pos2) {
+fn drag(h: &mut Harness<'_, AddEffectApp>, from: Pos2, to: Pos2) {
     h.event(Event::PointerMoved(from));
     h.step();
     h.event(Event::PointerButton { pos: from, button: PointerButton::Primary, pressed: true, modifiers: Modifiers::NONE });

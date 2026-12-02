@@ -6,7 +6,7 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError, Weak};
 
-use effectcraft_raster::Image;
+use add_effect_raster::Image;
 
 use crate::context::GpuImage;
 

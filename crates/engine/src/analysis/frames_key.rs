@@ -21,14 +21,14 @@
 use std::collections::HashSet;
 use std::fmt::Write as _;
 
-use effectcraft_color::ColorSpace;
-use effectcraft_keyframe::{Ease, FeatherPoint, Gradient, Interp, Keyframe, ShapePath, Value};
-use effectcraft_project::{
+use add_effect_color::ColorSpace;
+use add_effect_keyframe::{Ease, FeatherPoint, Gradient, Interp, Keyframe, ShapePath, Value};
+use add_effect_project::{
     AlphaMode, CineonSettings, CineonUnits, Comp, Expression, FeatherFalloff, FieldOrder, Footage, FootageKind, GroupKind, ItemId, ItemKind, Layer,
     LayerSource, LightKind, Marker, MaskMode, MaskMotionBlur, Node, PrimitiveKind, Project, PropGroup, Property, Solid, SourceLayer, Switches, TrackMatte, Uid,
     essential, styles::GlobalLight,
 };
-use effectcraft_time::{FrameRate, Tick};
+use add_effect_time::{FrameRate, Tick};
 
 pub(crate) mod legacy;
 

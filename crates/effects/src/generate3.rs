@@ -8,10 +8,10 @@
 
 use std::f64::consts::PI;
 
-use effectcraft_color::{hsl_to_rgb, luminance, rgb_to_hsl};
-use effectcraft_keyframe::Value;
-use effectcraft_project::ParamUi;
-use effectcraft_raster::{Image, Px};
+use add_effect_color::{hsl_to_rgb, luminance, rgb_to_hsl};
+use add_effect_keyframe::Value;
+use add_effect_project::ParamUi;
+use add_effect_raster::{Image, Px};
 use rayon::prelude::*;
 
 use crate::util::{Plane, gauss_plane, hash1, layer_or_self, morph_frac, poly_length, premul, smoothstep, unpremul};

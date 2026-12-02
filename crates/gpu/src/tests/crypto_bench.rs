@@ -1,13 +1,13 @@
 //! #3334: what Cryptomatte costs on the GPU at 1920 × 1080 with three ranks (six ID and coverage
 //! planes), at full and half resolution: the first frame and the same frame again. Ignored; run
-//! with `cargo test -p effectcraft-gpu --release crypto_bench -- --ignored --nocapture`.
+//! with `cargo test -p add-effect-gpu --release crypto_bench -- --ignored --nocapture`.
 
 use std::sync::Arc;
 
-use effectcraft_effects::EffectEnv;
-use effectcraft_keyframe::Value;
-use effectcraft_raster::channels3d::{crypto_float, crypto_hash};
-use effectcraft_raster::{AuxChannels, Image};
+use add_effect_effects::EffectEnv;
+use add_effect_keyframe::Value;
+use add_effect_raster::channels3d::{crypto_float, crypto_hash};
+use add_effect_raster::{AuxChannels, Image};
 
 use crate::tests::fx_depth::AuxHost;
 use crate::tests::gpu;
@@ -45,18 +45,18 @@ fn aux_1080p() -> AuxChannels {
 fn crypto_bench() {
     let Some(g) = gpu() else { return };
     let host = AuxHost(Arc::new(aux_1080p()));
-    let spec = effectcraft_effects::find("ec.3d.cryptomatte").unwrap();
+    let spec = add_effect_effects::find("ec.3d.cryptomatte").unwrap();
     let size = [1920.0, 1080.0];
     for (label, display, matte_only) in [("Matte", 1u32, false), ("Matte Only", 1, true), ("Colors", 0, false)] {
         let mut params =
-            effectcraft_effects::Params { values: spec.params.iter().map(|ps| (ps.id.to_string(), effectcraft_effects::default_value(ps, size))).collect() };
+            add_effect_effects::Params { values: spec.params.iter().map(|ps| (ps.id.to_string(), add_effect_effects::default_value(ps, size))).collect() };
         params.values.insert("selection".into(), Value::Str("chair, lamp".into()));
         params.values.insert("display".into(), Value::Enum(display));
         params.values.insert("matteOnly".into(), Value::Bool(matte_only));
         for scale in [1.0, 0.5] {
             let (w, h) = ((size[0] * scale) as u32, (size[1] * scale) as u32);
-            let buf = effectcraft_effects::Buf { img: Image::filled(w, h, [0.5, 0.4, 0.3, 1.0]), offset: [0.0; 2], scale };
-            let ctx = || effectcraft_effects::EffectCtx {
+            let buf = add_effect_effects::Buf { img: Image::filled(w, h, [0.5, 0.4, 0.3, 1.0]), offset: [0.0; 2], scale };
+            let ctx = || add_effect_effects::EffectCtx {
                 params: &params,
                 time: 0.0,
                 layer_size: size,

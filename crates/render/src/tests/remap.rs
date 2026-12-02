@@ -1,10 +1,10 @@
 //! Time remapping and separated Position dimensions.
 
-use effectcraft_color::Label;
-use effectcraft_keyframe::{Keyframe, Value};
-use effectcraft_project::build::{self, Ids};
-use effectcraft_project::{Comp, ItemKind, LayerSource, Node, Project, Solid};
-use effectcraft_time::{FrameRate, Tick};
+use add_effect_color::Label;
+use add_effect_keyframe::{Keyframe, Value};
+use add_effect_project::build::{self, Ids};
+use add_effect_project::{Comp, ItemKind, LayerSource, Node, Project, Solid};
+use add_effect_time::{FrameRate, Tick};
 
 use crate::render_frame;
 

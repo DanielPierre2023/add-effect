@@ -8,7 +8,7 @@ version = "0.25.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/storytold/effectcraft"
+repository = "https://github.com/DanielPierre2023/add-effect"
 
 [workspace.dependencies]
 craft-timeline = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false }
@@ -34,37 +34,37 @@ craft-vectorcraft-format = { version = "0.1.0", git = "https://github.com/storyt
 # craft-update: app-specific pretend versions apply to startup and manual checks.
 craft-update = { git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["ui"] }
 # internal
-effectcraft-time = { path = "crates/time" }
-effectcraft-geom = { path = "crates/geom" }
-effectcraft-color = { path = "crates/color" }
-effectcraft-raster = { path = "crates/raster" }
-effectcraft-path = { path = "crates/path" }
-effectcraft-keyframe = { path = "crates/keyframe" }
-effectcraft-project = { path = "crates/project" }
-effectcraft-text = { path = "crates/text" }
-effectcraft-effects = { path = "crates/effects" }
-effectcraft-track = { path = "crates/track" }
-effectcraft-segment = { path = "crates/segment" }
-effectcraft-sam2 = { path = "crates/sam2" }
-effectcraft-model = { path = "crates/model" }
-effectcraft-render = { path = "crates/render" }
-effectcraft-gpu = { path = "crates/gpu" }
-effectcraft-media = { path = "crates/media" }
-effectcraft-export = { path = "crates/export" }
-effectcraft-expr = { path = "crates/expr" }
-effectcraft-lottie = { path = "crates/lottie" }
-effectcraft-interchange = { path = "crates/interchange" }
-effectcraft-pdf = { path = "crates/pdf" }
-effectcraft-psd = { path = "crates/psd" }
-effectcraft-aep = { path = "crates/aep" }
-effectcraft-svg = { path = "crates/svg" }
-effectcraft-engine = { path = "crates/engine" }
-effectcraft-host = { path = "crates/host" }
-effectcraft-ui-egui = { path = "crates/ui-egui" }
-effectcraft-automation = { path = "crates/automation" }
-effectcraft-script = { path = "crates/script" }
-effectcraft-plugin = { path = "crates/plugin" }
-effectcraft-helper-host = { path = "crates/helper-host" }
+add-effect-time = { path = "crates/time" }
+add-effect-geom = { path = "crates/geom" }
+add-effect-color = { path = "crates/color" }
+add-effect-raster = { path = "crates/raster" }
+add-effect-path = { path = "crates/path" }
+add-effect-keyframe = { path = "crates/keyframe" }
+add-effect-project = { path = "crates/project" }
+add-effect-text = { path = "crates/text" }
+add-effect-effects = { path = "crates/effects" }
+add-effect-track = { path = "crates/track" }
+add-effect-segment = { path = "crates/segment" }
+add-effect-sam2 = { path = "crates/sam2" }
+add-effect-model = { path = "crates/model" }
+add-effect-render = { path = "crates/render" }
+add-effect-gpu = { path = "crates/gpu" }
+add-effect-media = { path = "crates/media" }
+add-effect-export = { path = "crates/export" }
+add-effect-expr = { path = "crates/expr" }
+add-effect-lottie = { path = "crates/lottie" }
+add-effect-interchange = { path = "crates/interchange" }
+add-effect-pdf = { path = "crates/pdf" }
+add-effect-psd = { path = "crates/psd" }
+add-effect-aep = { path = "crates/aep" }
+add-effect-svg = { path = "crates/svg" }
+add-effect-engine = { path = "crates/engine" }
+add-effect-host = { path = "crates/host" }
+add-effect-ui-egui = { path = "crates/ui-egui" }
+add-effect-automation = { path = "crates/automation" }
+add-effect-script = { path = "crates/script" }
+add-effect-plugin = { path = "crates/plugin" }
+add-effect-helper-host = { path = "crates/helper-host" }
 
 # foundation
 thiserror = "2"
@@ -182,28 +182,28 @@ inherits = "dev"
 debug = true
 
 # Pixel hot loops: keep debug builds interactive.
-[profile.dev.package.effectcraft-raster]
+[profile.dev.package.add-effect-raster]
 opt-level = 3
 
-[profile.dev.package.effectcraft-render]
+[profile.dev.package.add-effect-render]
 opt-level = 3
 
-[profile.dev.package.effectcraft-gpu]
+[profile.dev.package.add-effect-gpu]
 opt-level = 3
 
-[profile.dev.package.effectcraft-effects]
+[profile.dev.package.add-effect-effects]
 opt-level = 3
 
-[profile.dev.package.effectcraft-track]
+[profile.dev.package.add-effect-track]
 opt-level = 3
 
-[profile.dev.package.effectcraft-path]
+[profile.dev.package.add-effect-path]
 opt-level = 3
 
-[profile.dev.package.effectcraft-media]
+[profile.dev.package.add-effect-media]
 opt-level = 3
 
-[profile.dev.package.effectcraft-export]
+[profile.dev.package.add-effect-export]
 opt-level = 3
 
 # craft-libs codec hot loops.
