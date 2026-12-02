@@ -26,7 +26,9 @@ merges them, then moves it forward.
 | "ArtCraft Launcher" | "ADD Launcher" |
 | Manufacturer / vendor / developer Learning Machines LLC | ADD Individual Solutions Ltd |
 
-"a ADD" in English text becomes "an ADD". The WiX UpgradeCode and the `AddEffectApp` component GUID
+"a ADD" in English text becomes "an ADD". The new name has a hyphen, so code that splits on `-`
+must not cut it: scripting's BridgeTalk treats `add-effect` and `add-effect-<version>` as this app
+(`crates/script/src/prelude.js`). The WiX UpgradeCode and the `AddEffectApp` component GUID
 are ADD Effect's own and must never take upstream's values. The display name has a space: quote it
 in shell scripts.
 
@@ -34,19 +36,24 @@ in shell scripts.
 
 Projects, user files, plug-ins, scripts and the shared craft-libs crates depend on these:
 
-- the project formats (`.ecproj` and its XML copy `.ecprojx`; `craft-ecproj-format`) and their
-  MIME type `application/x-effectcraft`;
+- the project formats (`.ecproj` and its XML copy `.ecprojx`, whose root element is
+  `EffectCraftProject`; `craft-ecproj-format`) and their MIME type `application/x-effectcraft`;
 - the user file formats: templates (`effectcraft-template`), keyboard shortcut sets
-  (`effectcraft-shortcuts`) and animation presets (`effectcraftAnimationPreset`), so files made
-  with EffectCraft open in ADD Effect;
+  (`effectcraft-shortcuts`), animation presets (`effectcraftAnimationPreset`) and exported guides
+  (`effectcraftGuides`), so files made with either app open in the other;
 - the web build's JavaScript API `window.effectcraft` / `self.effectcraft`, so scripts written for
   it keep working;
 - plug-in ids `org.effectcraft.*` (the example plug-in, the catalog example); the plug-in ABI's
   `ec_*` exports never named the app;
 - craft-libs identifiers: `craft_update::suite::EFFECTCRAFT`, `craft_doc::Kind::EffectCraft`;
 - other storytold repositories: storytold/filmcraft (a git dependency), storytold/egui and
-  storytold/winit (`[patch.crates-io]`), craft-fonts, the photocraft corpus, craft-contrib, and
-  links to numbered upstream issues;
+  storytold/winit (`[patch.crates-io]`), craft-fonts, the photocraft corpus, the After Effects
+  test corpus `storytold/effectcraft-corpus` (`crates/aep/tests/fixtures/corpus.lock`),
+  craft-contrib, and links to numbered upstream issues;
+- data files, byte for byte: test fixtures (`crates/*/tests/fixtures/`,
+  `crates/engine/src/tests/fixtures/`), the bundled presets in `crates/engine/presets/`, the
+  plug-in catalog example `examples/plugin-catalog/example-entry.json`, and the test font names in
+  `crates/text/src/fonts/tests.rs`. A rename script must skip them;
 - authorship: `*.attribution` sidecars, `contributors/`, "EffectCraft contributors" in
   ATTRIBUTION.md and the licences; upstream's screenshots in `docs/images/` (names and links); test
   fixture paths of upstream's nightly launcher layout (`ArtCraftLauncher/nightly/profiles`) and the
