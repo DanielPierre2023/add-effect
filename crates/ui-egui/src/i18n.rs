@@ -9417,6 +9417,20 @@ const ROMANIAN: &[(&str, &str, &str)] = &[
     ("layer.newPrimitive", "3D Primitive...", "Primitivă 3D..."),
     ("keys.setMuted", "Mute Keyframes", "Dezactivare cadre cheie"),
     ("keys.setMuted", "Unmute Keyframes", "Reactivare cadre cheie"),
+    ("", "Quick Set Anchor", "Setare rapidă punct de ancorare"),
+    ("layer.quickSetAnchor", "Top Left", "Stânga sus"),
+    ("layer.quickSetAnchor", "Top", "Sus"),
+    ("layer.quickSetAnchor", "Top Right", "Dreapta sus"),
+    ("layer.quickSetAnchor", "Left", "Stânga"),
+    ("layer.quickSetAnchor", "Center", "Centru"),
+    ("layer.quickSetAnchor", "Right", "Dreapta"),
+    ("layer.quickSetAnchor", "Bottom Left", "Stânga jos"),
+    ("layer.quickSetAnchor", "Bottom", "Jos"),
+    ("layer.quickSetAnchor", "Bottom Right", "Dreapta jos"),
+    ("layer.unprecompose", "Un-precompose", "Desfacere precompoziție"),
+    ("effect.plugins.install", "Install Effect Plug-in...", "Instalare plugin de efect..."),
+    ("effect.plugins.install", "Install Effect Plug-in Bundle (Folder)...", "Instalare pachet de pluginuri de efect (dosar)..."),
+    ("prefs.open", "Plug-in Library...", "Biblioteca de pluginuri..."),
 ];
 
 #[cfg(test)]
