@@ -1,6 +1,6 @@
 # Attribution
 
-Every non-code asset in EffectCraft, with its author, source and licence. Each repository file listed here also has
+Every non-code asset in ADD Effect, with its author, source and licence. Each repository file listed here also has
 a `<file>.attribution` sidecar with full details. The rules are in [AGENTS.md](AGENTS.md) §1: no Adobe
 iconography, images or other Adobe assets; open licences only; every asset attributed.
 `cargo xtask assets` checks that this index and the sidecars cover every asset in the repository.
@@ -36,28 +36,29 @@ and licence texts are in [`NOTICE`](NOTICE).
 | `assets/fonts/NotoSerif-Regular.ttf` | The Noto Project Authors | https://github.com/notofonts/latin-greek-cyrillic | OFL-1.1 (`assets/fonts/OFL-NotoSerif.txt`) |
 | `assets/fonts/NotoSansSymbols2-Regular.ttf` | The Noto Project Authors | https://github.com/notofonts/symbols | OFL-1.1 (`assets/fonts/OFL-NotoSansSymbols2.txt`) |
 | `assets/fonts/JetBrainsMono-Regular.ttf` | The JetBrains Mono Project Authors | https://github.com/JetBrains/JetBrainsMono | OFL-1.1 (`assets/fonts/OFL-JetBrainsMono.txt`) |
-| `apps/effectcraft-web/web/favicon.svg` | EffectCraft contributors | Original work: web app icon, a copy of `assets/app-icon/effectcraft-small.svg` (the unicorn app icon) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `packaging/macos/dmg/background.svg` | @XusBadia | Original work: macOS DMG Finder window background, derived from the EffectCraft app icon (`assets/app-icon/effectcraft.svg`); rendered to a TIFF by `packaging/macos/package.sh` at package time | MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`) |
-| `assets/app-icon/effectcraft-1024.png` | EffectCraft contributors | Original work: effectCraft app icon, 1024 px (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft-macos-512.png` | EffectCraft contributors | Original work: effectCraft runtime Dock icon (macOS) (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft-small.svg` | EffectCraft contributors | Original work: effectCraft app icon, light vector (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft.icns` | EffectCraft contributors | Original work: effectCraft macOS app icon (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft-nightly.png` | EffectCraft contributors | Original work: Nightly derivative of the effectCraft app icon (256 px, deep background) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft-nightly-1024.png` | EffectCraft contributors | Original work: Nightly derivative of the effectCraft app icon (padded macOS 1024 px, deep background) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft-nightly-macos-512.png` | EffectCraft contributors | Original work: Nightly derivative of the effectCraft app icon (padded macOS 512 px, deep background) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft-nightly.ico` | EffectCraft contributors | Original work: Nightly derivative of the effectCraft app icon (Windows 16-256 px, deep background) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft-nightly.icns` | EffectCraft contributors | Original work: Nightly derivative of the effectCraft app icon (macOS bundle, deep background) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft.ico` | EffectCraft contributors | Original work: effectCraft Windows app icon (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/effectcraft.svg` | EffectCraft contributors | Original work: effectCraft app icon, master vector (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/128x128/apps/ai.storyteller.effectcraft.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 128x128 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/16x16/apps/ai.storyteller.effectcraft.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 16x16 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/24x24/apps/ai.storyteller.effectcraft.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 24x24 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/256x256/apps/ai.storyteller.effectcraft.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 256x256 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/32x32/apps/ai.storyteller.effectcraft.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 32x32 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/48x48/apps/ai.storyteller.effectcraft.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 48x48 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/512x512/apps/ai.storyteller.effectcraft.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 512x512 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor 64x64 (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
-| `assets/app-icon/hicolor/scalable/apps/ai.storyteller.effectcraft.svg` | EffectCraft contributors | Original work: effectCraft app icon, Linux hicolor scalable (owner's ArtCraft unicorn drawing, vectorised) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`) |
+| `apps/add-effect-web/web/favicon.svg` | ADD Individual Solutions Ltd | Original work: web app icon, a copy of `assets/app-icon/add-effect-small.svg` (the plain ADD mark) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `packaging/macos/dmg/background.svg` | @XusBadia; modified by ADD Individual Solutions Ltd | Original work: macOS DMG Finder window background, derived from the app icon (referenced, not copied); ADD colours and the outlined title "ADD Effect" (Inter Medium, SIL OFL 1.1) by ADD Individual Solutions Ltd | MIT OR Apache-2.0 (`LICENSE-MIT`, `LICENSE-APACHE`) |
+| `assets/app-icon/add-effect-1024.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon (add-effect-1024.png), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect-macos-512.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon (add-effect-macos-512.png), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect-mark-256.png` | ADD Individual Solutions Ltd | Original work: the plain ADD mark the Tools bar and the About window draw, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect-nightly-1024.png` | ADD Individual Solutions Ltd | Original work: Nightly variant of the ADD Effect icon (add-effect-nightly-1024.png), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect-nightly-macos-512.png` | ADD Individual Solutions Ltd | Original work: Nightly variant of the ADD Effect icon (add-effect-nightly-macos-512.png), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect-nightly.icns` | ADD Individual Solutions Ltd | Original work: Nightly variant of the ADD Effect icon (add-effect-nightly.icns), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect-nightly.ico` | ADD Individual Solutions Ltd | Original work: Nightly variant of the ADD Effect icon (add-effect-nightly.ico), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect-nightly.png` | ADD Individual Solutions Ltd | Original work: Nightly variant of the ADD Effect icon (add-effect-nightly.png), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect-small.svg` | ADD Individual Solutions Ltd | Original work: the plain ADD brand mark (16-24 px renders, the hicolor scalable icon); Fraunces ExtraBold outlines (SIL OFL 1.1) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect.icns` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon (add-effect.icns), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect.ico` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon (add-effect.ico), rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/add-effect.svg` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, master vector: the ADD brand mark with the EFFECT label; letters are Fraunces ExtraBold outlines (SIL OFL 1.1, no font bundled) | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/128x128/apps/com.addindividualsolutions.add-effect.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor 128x128, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/16x16/apps/com.addindividualsolutions.add-effect.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor 16x16, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/24x24/apps/com.addindividualsolutions.add-effect.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor 24x24, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/256x256/apps/com.addindividualsolutions.add-effect.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor 256x256, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/32x32/apps/com.addindividualsolutions.add-effect.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor 32x32, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/48x48/apps/com.addindividualsolutions.add-effect.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor 48x48, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/512x512/apps/com.addindividualsolutions.add-effect.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor 512x512, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/64x64/apps/com.addindividualsolutions.add-effect.png` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor 64x64, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
+| `assets/app-icon/hicolor/scalable/apps/com.addindividualsolutions.add-effect.svg` | ADD Individual Solutions Ltd | Original work: ADD Effect app icon, Linux hicolor scalable, rendered by `packaging/icons.sh` | MIT OR Apache-2.0 (`assets/app-icon/LICENSE.txt`); the ADD name and mark are ADD Individual Solutions Ltd's |
 | `crates/lottie/tests/fixtures/bouncing-ball.json` | EffectCraft contributors | Original work: hand-written Lottie test fixture (bouncing ball, eased position keys) | MIT OR Apache-2.0 |
 | `crates/lottie/tests/fixtures/shapes-gradient.json` | EffectCraft contributors | Original work: hand-written Lottie test fixture (star, rectangle, gradient fill, dashed stroke, trim paths) | MIT OR Apache-2.0 |
 | `crates/lottie/tests/fixtures/precomp-matte-text.json` | EffectCraft contributors | Original work: hand-written Lottie test fixture (precomp, track matte, parented text) | MIT OR Apache-2.0 |
@@ -69,7 +70,7 @@ and licence texts are in [`NOTICE`](NOTICE).
 | `crates/model/tests/fixtures/cube.obj` | EffectCraft contributors | Original work: Wavefront OBJ test fixture (unit cube, two materials) | MIT OR Apache-2.0 |
 | `crates/model/tests/fixtures/cube.mtl` | EffectCraft contributors | Original work: MTL test fixture (materials of cube.obj) | MIT OR Apache-2.0 |
 
-Three small After Effects test projects of `crates/aep` are in this repository: `crates/aep/tests/fixtures/synthetic.aep` (original work, made with After Effects 2026 from own data, working space None, the embedded colour profile removed; MIT OR Apache-2.0, with its `.attribution` sidecar), `crates/aep/tests/fixtures/ai-mask-3099.aep` (original work, made with After Effects 2026 from four hand-written one-page PDFs named `.ai`, footage paths and host name neutralised, the embedded colour profiles replaced by stubs made with `crates/aep/examples/stubicc.rs`; MIT OR Apache-2.0, with its `.attribution` sidecar) and `crates/aep/tests/fixtures/text-synthetic.aep` (original work, made with After Effects 2026 by script from own data, working space None, no colour profile embedded, nothing changed after the save; MIT OR Apache-2.0, with its `.attribution` sidecar). The other After Effects test projects of `crates/aep` are not in this repository. They are original work of an EffectCraft contributor, generated with After Effects 2026 as own test data (MIT OR Apache-2.0, each file with its `.attribution` sidecar); they are in [storytold/effectcraft-corpus](https://github.com/storytold/effectcraft-corpus) with their sidecars, fetched by `cargo xtask aep-corpus` (commit-pinned, SHA-256-verified), and the tests read them only from the folder named by `EFFECTCRAFT_AEP_FIXTURES` (opt-in). Their embedded colour profiles are replaced by stubs made with `crates/aep/examples/stubicc.rs` (a header and a description, no colour data), so no vendor profile data is in them.
+Three small After Effects test projects of `crates/aep` are in this repository: `crates/aep/tests/fixtures/synthetic.aep` (original work, made with After Effects 2026 from own data, working space None, the embedded colour profile removed; MIT OR Apache-2.0, with its `.attribution` sidecar), `crates/aep/tests/fixtures/ai-mask-3099.aep` (original work, made with After Effects 2026 from four hand-written one-page PDFs named `.ai`, footage paths and host name neutralised, the embedded colour profiles replaced by stubs made with `crates/aep/examples/stubicc.rs`; MIT OR Apache-2.0, with its `.attribution` sidecar) and `crates/aep/tests/fixtures/text-synthetic.aep` (original work, made with After Effects 2026 by script from own data, working space None, no colour profile embedded, nothing changed after the save; MIT OR Apache-2.0, with its `.attribution` sidecar). The other After Effects test projects of `crates/aep` are not in this repository. They are original work of an EffectCraft contributor, generated with After Effects 2026 as own test data (MIT OR Apache-2.0, each file with its `.attribution` sidecar); they are in [storytold/effectcraft-corpus](https://github.com/storytold/effectcraft-corpus) with their sidecars, fetched by `cargo xtask aep-corpus` (commit-pinned, SHA-256-verified), and the tests read them only from the folder named by `ADD_EFFECT_AEP_FIXTURES` (opt-in). Their embedded colour profiles are replaced by stubs made with `crates/aep/examples/stubicc.rs` (a header and a description, no colour data), so no vendor profile data is in them.
 
 ## Screenshots
 
@@ -105,6 +106,7 @@ Screenshots of EffectCraft itself, rendered headlessly, showing only procedurall
 - Bundled extension (ScriptUI panel) with its twelve built-in ease presets:
   `extensions/scriptui-panels/Ease Presets.jsx` (sidecar `.attribution`).
 - Example effect plug-in: `examples/plugins/posterize-bands` (WebAssembly ABI 1).
+- Appearance theme previews, drawn procedurally from original shapes: `crates/ui-egui/src/panels/settings.rs` (original work, MIT OR Apache-2.0).
 
 ## Trained models (optional downloads, not bundled)
 
@@ -142,25 +144,19 @@ configuration from these Apache-2.0 projects:
 | `crates/engine/src/tests/fixtures/object-matte-0.22.ecproj` | lisn0 | Original work, synthetic project saved by EffectCraft 0.22.0 | MIT OR Apache-2.0 |
 | `crates/engine/src/tests/fixtures/tracked-0.22.ecproj` | arnav-hiwarkar | Original work, synthetic project saved by EffectCraft 0.22.0 | MIT OR Apache-2.0 |
 
-## First-party brand marks
+## Interface translations
 
-The ArtCraft name, wordmark and logos are trademarks of the ArtCraft Team. They are not open source and are not
-covered by the project licence; they may be used only unmodified and only as part of this repository and EffectCraft,
-under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt). Forks and modified versions must remove them
-(AGENTS.md §1.8).
+The menu, panel and effect-name catalogs are in `crates/ui-egui/src/i18n.rs` and
+`crates/ui-egui/src/i18n/` (MIT OR Apache-2.0). The Romanian rows (`ro`) were written by ADD
+Individual Solutions Ltd with Claude (Anthropic) as an AI contributor, from the plain meaning of
+ADD Effect's English strings, in the formal address, and are not yet reviewed by a native speaker.
+The other languages' rows come from the EffectCraft contributors.
 
-| File | Author | Source | Licence |
-|---|---|---|---|
-| `docs/brand/artcraft-logo-white.png` | ArtCraft Team | Original work: first-party ArtCraft brand mark (ArtCraft wordmark, light ink for dark backgrounds) | ArtCraft brand terms, not open source (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/artcraft-logo-white.svg` | ArtCraft Team | Original work: first-party ArtCraft brand mark (ArtCraft wordmark, light ink for dark backgrounds) | ArtCraft brand terms, not open source (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/artcraft-logo.png` | ArtCraft Team | Original work: first-party ArtCraft brand mark (ArtCraft wordmark (symbol + "ARTCRAFT"), dark ink for light backgrounds) | ArtCraft brand terms, not open source (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/artcraft-logo.svg` | ArtCraft Team | Original work: first-party ArtCraft brand mark (ArtCraft wordmark (symbol + "ARTCRAFT"), dark ink for light backgrounds) | ArtCraft brand terms, not open source (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/artcraft-mark-black.png` | ArtCraft Team | Original work: first-party ArtCraft brand mark (ArtCraft symbol ("A" mark), black) | ArtCraft brand terms, not open source (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/artcraft-mark-black.svg` | ArtCraft Team | Original work: first-party ArtCraft brand mark (ArtCraft symbol ("A" mark), black) | ArtCraft brand terms, not open source (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/artcraft-mark.png` | ArtCraft Team | Original work: first-party ArtCraft brand mark (ArtCraft symbol ("A" mark), blue) | ArtCraft brand terms, not open source (`docs/brand/LICENSE-brand.txt`) |
-| `docs/brand/artcraft-mark.svg` | ArtCraft Team | Original work: first-party ArtCraft brand mark (ArtCraft symbol ("A" mark), blue) | ArtCraft brand terms, not open source (`docs/brand/LICENSE-brand.txt`) |
+## Brand marks
 
-- Appearance theme previews, drawn procedurally from original shapes: `crates/ui-egui/src/panels/settings.rs` (original work, MIT OR Apache-2.0).
+The app icon is the ADD brand mark (`assets/app-icon/`, see its `README.md` and `LICENSE.txt`). The
+ArtCraft name, wordmark and logos of the original EffectCraft (`docs/brand/`) are trademarks of the
+ArtCraft Team and are not part of ADD Effect.
 
 ## Synthetic test audio
 

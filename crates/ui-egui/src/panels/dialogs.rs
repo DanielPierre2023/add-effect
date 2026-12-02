@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 pub use super::forms::{Field, form, info, open_form};
 use crate::icons::{self, Icon};
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 pub use super::comp_settings::CompDraft;
 
@@ -392,7 +392,7 @@ fn about(app: &mut AddEffectApp, ctx: &egui::Context, t: &Tokens) {
     }
 }
 
-/// The About tab: logo, version, blurb and community links.
+/// The About tab: logo, version, blurb and project links.
 fn about_main(app: &mut AddEffectApp, ui: &mut egui::Ui, t: &Tokens, cmd: &mut Option<&'static str>) {
     let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 96.0), Sense::hover());
     let p = ui.painter();
@@ -410,39 +410,20 @@ fn about_main(app: &mut AddEffectApp, ui: &mut egui::Ui, t: &Tokens, cmd: &mut O
         p.text(r.min + vec2(90.0, 80.0), Align2::LEFT_CENTER, line, Tokens::ui(11.0), t.text_faint);
     }
     ui.add_space(12.0);
-    ui.label(tr("A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Part of the ArtCraft family of creative apps."));
+    ui.label(tr("A clean-room, open-source compositor for motion graphics and visual effects: native on macOS, Windows and Linux, and in the browser. Made by ADD Individual Solutions Ltd, based on EffectCraft."));
     ui.add_space(14.0);
-    let links: [(Icon, &str, &str, &'static str); 4] = [
-        (Icon::Chat, "Join the ArtCraft Discord", add_effect_engine::links::DISCORD, "help.discord"),
-        (Icon::Globe, "ArtCraft website", add_effect_engine::links::WEBSITE, "help.website"),
-        (Icon::Sparkle, "ADD Effect home page", add_effect_engine::links::APP_PAGE, "help.appPage"),
+    let links: [(Icon, &str, &str, &'static str); 2] = [
+        (Icon::Chat, "Report a problem", add_effect_engine::links::ISSUES, "help.reportIssue"),
         (Icon::Code, "Source code on GitHub", add_effect_engine::links::GITHUB, "help.github"),
     ];
     for (icon, label, url, c) in links {
         let (r, resp) = ui.allocate_exact_size(vec2(ui.available_width(), 30.0), Sense::click());
         let p = ui.painter();
-        let discord = c == "help.discord";
-        p.rect_filled(
-            r,
-            6.0,
-            if discord {
-                Color32::from_rgb(0x58, 0x65, 0xf2)
-            } else if resp.hovered() {
-                t.hover
-            } else {
-                t.field_bg
-            },
-        );
-        let foreground = if discord { Color32::WHITE } else { t.text };
+        p.rect_filled(r, 6.0, if resp.hovered() { t.hover } else { t.field_bg });
+        let foreground = t.text;
         icons::paint(p, Rect::from_center_size(pos2(r.min.x + 18.0, r.center().y), vec2(15.0, 15.0)), icon, foreground);
         p.text(pos2(r.min.x + 36.0, r.center().y), Align2::LEFT_CENTER, tr(label), Tokens::medium(12.5), foreground);
-        p.text(
-            pos2(r.max.x - 12.0, r.center().y),
-            Align2::RIGHT_CENTER,
-            url,
-            Tokens::ui(11.0),
-            if discord { Color32::from_white_alpha(200) } else { t.text_dim },
-        );
+        p.text(pos2(r.max.x - 12.0, r.center().y), Align2::RIGHT_CENTER, url, Tokens::ui(11.0), t.text_dim);
         app.auto.add(&format!("about.{c}"), r, label);
         if resp.clicked() {
             *cmd = Some(c);

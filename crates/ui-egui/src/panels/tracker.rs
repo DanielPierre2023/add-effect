@@ -14,7 +14,7 @@ use serde_json::json;
 
 use super::viewer::ViewerMap;
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp, widgets};
+use crate::{AddEffectApp, Dialog, widgets};
 
 const ROW: f32 = 26.0;
 

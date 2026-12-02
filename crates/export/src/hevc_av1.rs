@@ -2,9 +2,9 @@
 //! movie writer (`hvc1` / `av01` sample entries) and AV1 in WebM, configured from the Output
 //! Module's [`VideoCodecOptions`].
 
-use craft_media::isobmff::{Av1Config, CodecConfig, FourCc, HevcConfig, SampleEntry};
 use add_effect_project::render_queue::{CodecProfile, OutputModule, RateControlMode, VideoCodecOptions};
 use add_effect_time::FrameRate;
+use craft_media::isobmff::{Av1Config, CodecConfig, FourCc, HevcConfig, SampleEntry};
 use rayon::prelude::*;
 
 use crate::encode::{Codes, Packet, VideoEncoder};

@@ -199,14 +199,7 @@ struct WhipText<'a> {
 
 /// A pick whip at `rect`: dragging it starts a pick whip of `kind` from `layer`'s `prop` (0 for
 /// the layer's own), drawn and dropped at the end of [`show`].
-fn pick_whip(
-    app: &mut AddEffectApp,
-    ui: &egui::Ui,
-    p: &egui::Painter,
-    rect: Rect,
-    (kind, layer, prop): (u8, u64, u64),
-    text: WhipText<'_>,
-) -> egui::Response {
+fn pick_whip(app: &mut AddEffectApp, ui: &egui::Ui, p: &egui::Painter, rect: Rect, (kind, layer, prop): (u8, u64, u64), text: WhipText<'_>) -> egui::Response {
     let WhipText { auto, label, hint } = text;
     let resp = ui.interact(rect, egui::Id::unique(("pick-whip", kind, layer, prop)), Sense::drag()).on_hover_text(hint);
     icons::paint(p, rect.shrink(1.0), Icon::PickWhip, if resp.hovered() || resp.dragged() { app.tokens.text } else { app.tokens.text_dim });

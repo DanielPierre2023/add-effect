@@ -223,7 +223,7 @@ fn main() {
 
 /// `--play`: a first playback of `cid` in the app, as someone pressing play in it would see.
 fn play(session: add_effect_engine::Session, cid: ItemId, secs: f64, gpu: bool) {
-    use add_effect_ui_egui::{ControlRequest, AddEffectApp};
+    use add_effect_ui_egui::{AddEffectApp, ControlRequest};
     let (tx, rx) = std::sync::mpsc::channel::<ControlRequest>();
     let builder = egui_kittest::Harness::builder()
         .with_size(egui::vec2(1920.0, 1200.0))

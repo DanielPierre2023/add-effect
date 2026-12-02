@@ -1,8 +1,8 @@
 //! PhotoCraft's saved composite and canvas-sized raster or cached layer pixels.
 
-use craft_doc::{Layer, RenditionKind, Samples};
 use add_effect_project::{AlphaMode, Footage};
 use add_effect_raster::Image;
+use craft_doc::{Layer, RenditionKind, Samples};
 
 use crate::convert::{AlphaOp, dynamic_to_image};
 use crate::{MediaError, Result};

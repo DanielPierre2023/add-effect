@@ -14,7 +14,7 @@ use egui::vec2;
 use serde_json::{Value, json};
 
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 /// Dialog state: layer, selected list entry and the undo depth when it opened.
 #[derive(Clone, Debug, Default)]

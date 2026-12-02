@@ -59,7 +59,7 @@
         _: system: {
           default = {
             type = "app";
-            program = lib.getExe self.packages.${system}.effectcraft;
+            program = lib.getExe self.packages.${system}.add-effect;
           };
         }
       );
@@ -67,7 +67,7 @@
       devShells = forAllSystems (
         pkgs: system:
         let
-          add-effect = self.packages.${system}.effectcraft;
+          add-effect = self.packages.${system}.add-effect;
         in
         {
           default = pkgs.mkShell ({
@@ -89,7 +89,7 @@
 
       checks = forAllSystems (
         pkgs: system: {
-          add-effect = self.packages.${system}.effectcraft;
+          add-effect = self.packages.${system}.add-effect;
 
           # `nix fmt` formats the flake; this keeps it formatted.
           formatting =

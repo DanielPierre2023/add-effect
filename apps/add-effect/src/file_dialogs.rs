@@ -23,7 +23,7 @@
 //! The panels' own pickers (Settings paths, Effect Controls, the shortcut editor) still use the
 //! blocking hooks [`install_pickers`] sets; they go through [`guarded`] as well.
 
-use add_effect_ui_egui::{DialogDone, AddEffectApp, FileDialog};
+use add_effect_ui_egui::{AddEffectApp, DialogDone, FileDialog};
 use rfd::{AsyncFileDialog, FileHandle};
 use std::future::Future;
 use std::panic::AssertUnwindSafe;

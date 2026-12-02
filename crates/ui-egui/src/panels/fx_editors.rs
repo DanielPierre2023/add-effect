@@ -786,16 +786,7 @@ pub fn add_pair(v: &[(f64, f64)]) -> (f64, f64) {
 /// all pairs. A status line says whether points are automatic. Each change
 /// queues a `prop.set` of the `correspondencePoints` string on `actions`.
 #[allow(clippy::too_many_arguments)]
-fn reshape_buttons(
-    app: &mut AddEffectApp,
-    ui: &mut egui::Ui,
-    p: &egui::Painter,
-    layer: &Layer,
-    g: &PropGroup,
-    ectx: &EvalCtx,
-    r: Rect,
-    actions: &mut Actions,
-) {
+fn reshape_buttons(app: &mut AddEffectApp, ui: &mut egui::Ui, p: &egui::Painter, layer: &Layer, g: &PropGroup, ectx: &EvalCtx, r: Rect, actions: &mut Actions) {
     let t = app.tokens;
     let euid = g.uid;
     let pairs = parse_pairs(&str_value(layer, ectx, g, "correspondencePoints"));

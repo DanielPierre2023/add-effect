@@ -2,10 +2,10 @@
 
 use std::collections::BTreeSet;
 
-use craft_lottie::model::{Asset, Effect, Font, Fonts, Layer as LottieLayer, LayerContent, Marker, Mask, PrecompLayer, SolidLayer, Transform};
-use craft_lottie::{Animated, Animation, Json};
 use add_effect_keyframe::Value;
 use add_effect_project::{Comp, FootageKind, GroupKind, ItemId, ItemKind, Layer, LayerSource, MaskMode, MatteKind, Project, PropGroup};
+use craft_lottie::model::{Asset, Effect, Font, Fonts, Layer as LottieLayer, LayerContent, Marker, Mask, PrecompLayer, SolidLayer, Transform};
+use craft_lottie::{Animated, Animation, Json};
 use serde_json::json;
 
 use crate::anim::{self, Ex, export_prop};
@@ -451,8 +451,7 @@ impl Doc<'_> {
         if !l.markers.is_empty() {
             self.ex.warn(format!("{name}: layer markers are not part of Lottie (composition markers are exported)"));
         }
-        if l.props.sub(add_effect_project::styles::GROUP).is_some_and(|g| g.groups().any(|s| s.enabled && s.match_id != add_effect_project::styles::BLENDING))
-        {
+        if l.props.sub(add_effect_project::styles::GROUP).is_some_and(|g| g.groups().any(|s| s.enabled && s.match_id != add_effect_project::styles::BLENDING)) {
             self.ex.warn(format!("{name}: layer styles are not exported"));
         }
         if l.preserve_transparency {

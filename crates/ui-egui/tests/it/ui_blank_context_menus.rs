@@ -4,7 +4,7 @@ use crate::gpu_test::RenderSerial;
 use add_effect_engine::Session;
 use add_effect_engine::project::ItemKind;
 use add_effect_ui_egui::dock::WorkspaceExt as _;
-use add_effect_ui_egui::{Dialog, AddEffectApp, dock::PanelKind};
+use add_effect_ui_egui::{AddEffectApp, Dialog, dock::PanelKind};
 use egui::{Event, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
 use egui_kittest::{Harness, kittest::Queryable as _};
 use serde_json::json;

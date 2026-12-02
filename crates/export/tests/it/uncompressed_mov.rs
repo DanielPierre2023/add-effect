@@ -9,7 +9,6 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use crate::support::write_tone;
-use craft_media::isobmff::TrackKind;
 use add_effect_color::Label;
 use add_effect_export::render_queue::{AudioFormat, AudioOutput, Channels, OutputFormat, OutputModule, RenderSettings, TimeSpan, sequence_path};
 use add_effect_export::{Job, export};
@@ -17,6 +16,7 @@ use add_effect_media::MediaPool;
 use add_effect_project::{Comp, ItemId, ItemKind, LayerSource, Project, Solid, build};
 use add_effect_render::FootageSource;
 use add_effect_time::{FrameRate, Tick};
+use craft_media::isobmff::TrackKind;
 
 const W: u32 = 33;
 const H: u32 = 20;

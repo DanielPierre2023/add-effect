@@ -17,7 +17,7 @@ use serde_json::{Value, json};
 use super::timeline::TMap;
 use crate::icons::{self, Icon};
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 /// Which marker a gesture or the dialog refers to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -621,7 +621,7 @@ mod tests {
         assert_eq!(add_effect_engine::color::Label::ALL[d.label].name(), "Blue");
         d.duration = 0.5;
         d.chapter = "Ch".into();
-        d.url = "https://getartcraft.com".into();
+        d.url = "https://example.com".into();
         d.frame_target = "_self".into();
         d.protected = true;
         d.cue = false;

@@ -69,7 +69,8 @@ fn main() {
     res.set_icon(build_channel::windows_icon_path(nightly))
         .set("ProductName", if nightly { "ADD Effect Nightly" } else { "ADD Effect" })
         .set("FileDescription", if nightly { "ADD Effect Nightly motion graphics" } else { "ADD Effect motion graphics and visual effects" })
-        .set("LegalCopyright", "Copyright (c) 2026 The EffectCraft contributors. MIT OR Apache-2.0.")
+        .set("LegalCopyright", "Copyright (c) the EffectCraft contributors; modifications Copyright (c) 2026 ADD Individual Solutions Ltd. MIT OR Apache-2.0.")
+        .set("CompanyName", "ADD Individual Solutions Ltd")
         .set("OriginalFilename", "add-effect.exe")
         .set("InternalName", "add-effect");
     if nightly {

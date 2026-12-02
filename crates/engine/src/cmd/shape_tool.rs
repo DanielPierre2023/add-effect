@@ -229,16 +229,7 @@ pub fn mask_path_rounded(kind: &str, centre: [f64; 2], size: [f64; 2], radius: O
         "rounded" | "roundedRect" => add_effect_path::rect(size, centre, radius.unwrap_or_else(roundness)),
         k => {
             let (star, points, outer, inner) = polystar_of(k, size)?;
-            add_effect_path::polystar(add_effect_path::Polystar {
-                star,
-                points,
-                pos: centre,
-                rotation: 0.0,
-                inner,
-                outer,
-                inner_round: 0.0,
-                outer_round: 0.0,
-            })
+            add_effect_path::polystar(add_effect_path::Polystar { star, points, pos: centre, rotation: 0.0, inner, outer, inner_round: 0.0, outer_round: 0.0 })
         }
     };
     add_effect_path::from_kurbo(&bez).into_iter().next()

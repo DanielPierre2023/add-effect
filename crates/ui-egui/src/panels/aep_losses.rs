@@ -13,7 +13,7 @@ use egui::vec2;
 use serde_json::{Value, json};
 
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 /// The conversion waiting on the prompt: its command, params and the dry run's report.
 #[derive(Clone, Debug, Default)]

@@ -5,9 +5,9 @@
 
 use std::time::Instant;
 
-use candle_core::{DType, Device, Tensor};
 use add_effect_sam2::model::ImageModel;
 use add_effect_sam2::prompt::Prompt;
+use candle_core::{DType, Device, Tensor};
 
 fn main() {
     if let Err(e) = run() {

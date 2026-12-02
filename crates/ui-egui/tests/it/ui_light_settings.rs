@@ -3,7 +3,7 @@
 
 use add_effect_engine::Session;
 use add_effect_engine::project::{Layer, LayerId, LayerSource, LightKind};
-use add_effect_ui_egui::{Dialog, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, Dialog};
 use egui_kittest::{Harness, kittest::Queryable as _};
 use serde_json::{Value, json};
 

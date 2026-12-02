@@ -2,12 +2,12 @@
 
 use std::sync::Arc;
 
-use craft_behavior::dock::Action;
 use add_effect_engine::Session;
 use add_effect_engine::config::{ConfigStore, DirConfig, MemoryConfig};
 use add_effect_ui_egui::AddEffectApp;
 use add_effect_ui_egui::dock::{self, Node, PanelKind, SplitSize};
 use add_effect_ui_egui::state::Tool;
+use craft_behavior::dock::Action;
 use egui::{Event, Id, Key, Modifiers, vec2};
 use egui_kittest::Harness;
 use serde_json::json;
@@ -227,10 +227,7 @@ impl ControlDriver {
         app.ui.start_screen = false;
         app.ui.show_menu_bar = false;
         let mut driver = Self {
-            h: Harness::builder()
-                .with_size(vec2(1200.0, 760.0))
-                .with_context_setup(add_effect_ui_egui::framework::install_headless)
-                .build_eframe(move |_| app),
+            h: Harness::builder().with_size(vec2(1200.0, 760.0)).with_context_setup(add_effect_ui_egui::framework::install_headless).build_eframe(move |_| app),
             tx,
         };
         driver.frames(4, true);

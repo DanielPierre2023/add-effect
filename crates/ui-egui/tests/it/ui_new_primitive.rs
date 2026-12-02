@@ -3,7 +3,7 @@
 
 use add_effect_engine::Session;
 use add_effect_engine::project::{Layer, LayerSource, PrimitiveKind, Renderer};
-use add_effect_ui_egui::{Dialog, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, Dialog};
 use egui::{Event, Key, Modifiers, PointerButton};
 use egui_kittest::Harness;
 use serde_json::json;
@@ -56,8 +56,7 @@ fn type_into(h: &mut Harness<'_, AddEffectApp>, id: &str, text: &str) {
 
 /// Layer ▸ New ▸ 3D Primitive…, as the menu runs it.
 fn open(h: &mut Harness<'_, AddEffectApp>) {
-    let (path, entry) =
-        add_effect_engine::menus::entries().into_iter().find(|(_, e)| e.label == "3D Primitive...").expect("Layer ▸ New lists 3D Primitive...");
+    let (path, entry) = add_effect_engine::menus::entries().into_iter().find(|(_, e)| e.label == "3D Primitive...").expect("Layer ▸ New lists 3D Primitive...");
     assert_eq!(path, ["Layer", "New"]);
     assert_eq!(entry.command, "layer.newPrimitive");
     let ctx = h.ctx.clone();

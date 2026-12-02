@@ -1,14 +1,13 @@
 # User docs: rules for agents and contributors
 
-Everything in this folder (except this file, CLAUDE.md and README.md) is published at
-https://getartcraft.com/docs/add-effect. The file path is the URL:
-`troubleshooting/gpu-not-used.md` → `/docs/add-effect/troubleshooting/gpu-not-used`.
-Renaming a file breaks links, so add the old path to `redirect_from` when you rename.
+Everything in this folder (except this file, CLAUDE.md and README.md) is the ADD Effect user guide,
+read on GitHub. Renaming a file breaks links, so add the old path to `redirect_from` when you
+rename.
 
 ## Who reads this
 
-Artists using ADD Effect, Discord mods answering them, and AI assistants looking things up for
-either. Write for an artist, not a developer.
+Artists using ADD Effect, the people answering their questions, and AI assistants looking things
+up for either. Write for an artist, not a developer.
 
 ## Page rules
 
@@ -18,13 +17,13 @@ either. Write for an artist, not a developer.
 - Link to other pages instead of repeating them. Use relative links to the `.md` file:
   `[Install ADD Effect](../getting-started/install.md)`.
 - No marketing copy, no "simply", no claims you have not checked in the code, a release or an issue.
-- Call the product "ADD Effect", as the app, its downloads and getartcraft.com do.
+- Call the product "ADD Effect", as the app and its downloads do.
 - Name UI labels exactly as the app shows them, in **bold**. Menu paths use the menu text from
   `crates/engine/src/menus.rs`.
 - Shortcuts: the code writes `Cmd`, which is Ctrl on Windows and Linux. Write Ctrl for Windows.
 - Windows 11 is the only Windows version to name.
 - Troubleshooting pages: `## Symptoms`, `## Fix`, `## Why this happens` (optional),
-  `## Still stuck?` (link the issue tracker or Discord).
+  `## Still stuck?` (link the issue tracker).
 
 ## Frontmatter
 

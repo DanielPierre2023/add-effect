@@ -17,8 +17,8 @@ use std::io::{Read, Seek};
 use std::ops::Range;
 use std::sync::Arc;
 
-use craft_exr::seek;
 use add_effect_render::reads::FileStamp;
+use craft_exr::seek;
 
 use crate::exr_index::ExrIndex;
 

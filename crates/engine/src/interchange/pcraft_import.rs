@@ -2,11 +2,11 @@
 
 use std::sync::Arc;
 
-use craft_doc::{Layer as InputLayer, Outline};
 use add_effect_color::{BlendMode, Label};
 use add_effect_keyframe::Value;
 use add_effect_project::{AlphaMode, Comp, Footage, FootageKind, ItemId, ItemKind, LayerSource, Project, SourceLayer, build};
 use add_effect_time::{FrameRate, Tick};
+use craft_doc::{Layer as InputLayer, Outline};
 
 // Each source group becomes a precomposition; match the renderer's nesting limit.
 const MAX_GROUP_DEPTH: usize = 16;

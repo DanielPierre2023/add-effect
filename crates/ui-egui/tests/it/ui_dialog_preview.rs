@@ -7,7 +7,7 @@
 
 use add_effect_engine::Session;
 use add_effect_engine::project::{ItemKind, LayerId, Resolution};
-use add_effect_ui_egui::{Dialog, AddEffectApp, menus};
+use add_effect_ui_egui::{AddEffectApp, Dialog, menus};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;

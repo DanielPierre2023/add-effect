@@ -1,5 +1,5 @@
 //! The Tools bar: home, the tool slots, tool options, snapping, workspaces and the community
-//! buttons (Discord is always one click away).
+//! buttons (Feedback is always one click away).
 
 use crate::i18n::{tr, tr_args};
 use egui::{Align2, Color32, Rect, Sense, Stroke, StrokeKind, pos2, vec2};
@@ -9,7 +9,7 @@ use crate::icons::{self, Icon};
 use crate::state::Tool;
 use crate::theme::Tokens;
 use crate::widgets;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 use add_effect_color::BlendMode;
 use add_effect_engine::commands::shape_tool::{PaintKind, ToolPaint};
 use add_effect_engine::geom::vec2 as gv2;
@@ -18,7 +18,7 @@ use add_effect_engine::viewer as vw;
 
 /// Draws the Tools bar into `rect`: brand (About), Home, the tool slots with their fly-out
 /// menus and press-and-hold picks, options for the active tool (shape paint, puppet, roto),
-/// Snapping, then Discord, GitHub, website, appearance and workspace controls. Clicks apply
+/// Snapping, then Feedback, GitHub, appearance and workspace controls. Clicks apply
 /// tool, dialog, theme and workspace changes to `app` or run their commands.
 pub fn show(app: &mut AddEffectApp, ui: &mut egui::Ui, rect: Rect) {
     let t = app.tokens;
@@ -295,34 +295,31 @@ fn right_side(app: &mut AddEffectApp, ui: &mut egui::Ui, p: &egui::Painter, rect
     workspace_tabs(app, ui, p, rx, left, cy);
 }
 
-/// The Discord pill and the GitHub and website buttons, right to left from `rx`; returns the new `rx`.
+/// The Feedback pill (Help ▸ Provide Feedback: the issue tracker) and the GitHub button, right to
+/// left from `rx`; returns the new `rx`.
 fn community_buttons(app: &mut AddEffectApp, ui: &mut egui::Ui, p: &egui::Painter, mut rx: f32, cy: f32) -> f32 {
     let t = app.tokens;
-    // The pill fits its label (icon, gap, text) with even padding: it was a fixed 104 px with the
-    // text at its left, which left a wide gap on the right (#581).
-    let label = p.layout_no_wrap(tr("Discord").to_string(), Tokens::semibold(12.0), Color32::WHITE);
-    let discord = Rect::from_min_max(pos2(rx - (10.0 + 14.0 + 6.0 + label.size().x + 12.0), cy - 13.0), pos2(rx, cy + 13.0));
-    let dresp = ui.interact(discord, egui::Id::unique("hdr-discord"), Sense::click());
-    let dc = Color32::from_rgb(0x58, 0x65, 0xf2);
-    p.rect_filled(discord, 13.0, if dresp.hovered() { dc.gamma_multiply(1.2) } else { dc });
-    icons::paint(p, Rect::from_center_size(pos2(discord.min.x + 17.0, cy), vec2(14.0, 14.0)), Icon::Chat, Color32::WHITE);
-    p.galley(pos2(discord.min.x + 30.0, cy - label.size().y / 2.0), label, Color32::WHITE);
-    app.auto.add("header.discord", discord, "Join the ArtCraft Discord");
-    if dresp.on_hover_text(tr("Join the ArtCraft community on Discord")).clicked() {
-        let _ = app.session.execute("help.discord", json!({}));
+    // The pill fits its label (icon, gap, text) with even padding.
+    let label = p.layout_no_wrap(tr("Feedback").to_string(), Tokens::semibold(12.0), Color32::WHITE);
+    let pill = Rect::from_min_max(pos2(rx - (10.0 + 14.0 + 6.0 + label.size().x + 12.0), cy - 13.0), pos2(rx, cy + 13.0));
+    let resp = ui.interact(pill, egui::Id::unique("hdr-feedback"), Sense::click());
+    // ADD's brand navy: white text on it reads at about 13:1 in every theme.
+    let navy = Color32::from_rgb(0x05, 0x04, 0xaa);
+    p.rect_filled(pill, 13.0, if resp.hovered() { navy.gamma_multiply(1.3) } else { navy });
+    icons::paint(p, Rect::from_center_size(pos2(pill.min.x + 17.0, cy), vec2(14.0, 14.0)), Icon::Chat, Color32::WHITE);
+    p.galley(pos2(pill.min.x + 30.0, cy - label.size().y / 2.0), label, Color32::WHITE);
+    app.auto.add("header.feedback", pill, "Feedback");
+    if resp.on_hover_text(tr("Report a problem")).clicked() {
+        let _ = app.session.execute("help.reportIssue", json!({}));
     }
-    rx = discord.min.x - 6.0;
-    for (id, icon, tip, cmd) in
-        [("hdr-github", Icon::Code, "ADD Effect on GitHub", "help.github"), ("hdr-web", Icon::Globe, "ADD Effect on getartcraft.com", "help.appPage")]
-    {
-        let r = Rect::from_min_max(pos2(rx - 26.0, cy - 13.0), pos2(rx, cy + 13.0));
-        if widgets::icon_button(ui, r, icon, false, &t, egui::Id::unique(id)).on_hover_text(tip).clicked() {
-            let _ = app.session.execute(cmd, json!({}));
-        }
-        app.auto.add(&format!("header.{}", &id[4..]), r, tip);
-        rx = r.min.x - 4.0;
+    rx = pill.min.x - 6.0;
+    let (id, icon, tip, cmd) = ("hdr-github", Icon::Code, "ADD Effect on GitHub", "help.github");
+    let r = Rect::from_min_max(pos2(rx - 26.0, cy - 13.0), pos2(rx, cy + 13.0));
+    if widgets::icon_button(ui, r, icon, false, &t, egui::Id::unique(id)).on_hover_text(tr(tip)).clicked() {
+        let _ = app.session.execute(cmd, json!({}));
     }
-    rx
+    app.auto.add("header.github", r, tip);
+    r.min.x - 4.0
 }
 
 /// Appearance: Sync with System, Light, Dark (a monitor, sun or moon), one click to the next;
@@ -901,20 +898,20 @@ fn run_workspace_command(app: &mut AddEffectApp, ui: &egui::Ui, id: &str) {
     }
 }
 
-/// The ArtCraft mark as supplied in `docs/brand` (the README's and getartcraft.com's logo; used
-/// unmodified, see `docs/brand/LICENSE-brand.txt`).
-static ARTCRAFT_MARK: &[u8] = include_bytes!("../../../docs/brand/artcraft-mark.png");
+/// The ADD brand mark without a label (`assets/app-icon/add-effect-small.svg`, rendered at 256 px by
+/// `packaging/icons.sh`).
+static ADD_MARK: &[u8] = include_bytes!("../../../assets/app-icon/add-effect-mark-256.png");
 
-/// The ArtCraft mark in `r` (decoded once into a mipmapped texture, so it stays crisp from the
-/// 24 px Tools bar to the About dialog). Nothing is drawn if it can't be decoded.
+/// The ADD mark in `r` (decoded once into a mipmapped texture, so it stays crisp from the 24 px
+/// Tools bar to the About dialog). Nothing is drawn if it can't be decoded.
 pub fn paint_logo(p: &egui::Painter, r: Rect) {
     let ctx = p.ctx();
-    let id = egui::Id::unique("artcraft-mark");
+    let id = egui::Id::unique("add-mark");
     let tex = ctx.data(|d| d.get_temp::<Option<egui::TextureHandle>>(id)).unwrap_or_else(|| {
-        let tex = image::load_from_memory_with_format(ARTCRAFT_MARK, image::ImageFormat::Png).ok().map(|img| {
+        let tex = image::load_from_memory_with_format(ADD_MARK, image::ImageFormat::Png).ok().map(|img| {
             let img = img.to_rgba8();
             let ci = egui::ColorImage::from_rgba_unmultiplied([img.width() as usize, img.height() as usize], img.as_raw());
-            ctx.load_texture("artcraft-mark", ci, egui::TextureOptions::LINEAR.with_mipmap_mode(Some(egui::TextureFilter::Linear)))
+            ctx.load_texture("add-mark", ci, egui::TextureOptions::LINEAR.with_mipmap_mode(Some(egui::TextureFilter::Linear)))
         });
         ctx.data_mut(|d| d.insert_temp(id, tex.clone()));
         tex

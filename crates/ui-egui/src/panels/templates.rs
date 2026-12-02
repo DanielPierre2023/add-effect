@@ -16,7 +16,7 @@ use add_effect_engine::templates::{self, THUMB_H, THUMB_W, TemplateInfo};
 
 use crate::icons::{self, Icon};
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp, widgets};
+use crate::{AddEffectApp, Dialog, widgets};
 
 /// The gallery's entries (re-listed when the user template files change).
 pub fn entries(app: &mut AddEffectApp) -> Vec<TemplateInfo> {

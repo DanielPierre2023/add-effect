@@ -279,9 +279,7 @@ fn an_expression_keys_its_property_uid() {
 /// Non-default values of the types the key writes are written as their fixed words (#3536).
 #[test]
 fn nested_values_are_written_as_fixed_words() {
-    use add_effect_project::{
-        AlphaMode, CineonUnits, FieldOrder, FootageKind, GroupKind, ItemKind, LayerSource, MaskMode, MaskMotionBlur, Solid, SourceLayer,
-    };
+    use add_effect_project::{AlphaMode, CineonUnits, FieldOrder, FootageKind, GroupKind, ItemKind, LayerSource, MaskMode, MaskMotionBlur, Solid, SourceLayer};
     let mut s = open(ANALYSED_0_24);
     let p = std::sync::Arc::make_mut(&mut s.project);
     if let Some(ItemKind::Footage(f)) = p.item_mut(ItemId(1)).map(|i| &mut i.kind) {

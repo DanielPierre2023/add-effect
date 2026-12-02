@@ -8,7 +8,7 @@ use add_effect_engine::Session;
 use add_effect_engine::keyframe::Value;
 use add_effect_engine::project::{LayerId, PropGroup};
 use add_effect_ui_egui::state::Tool;
-use add_effect_ui_egui::{Dialog, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, Dialog};
 use egui::{Event, Modifiers, PointerButton, Pos2, pos2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;

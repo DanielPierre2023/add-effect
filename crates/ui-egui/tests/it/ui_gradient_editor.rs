@@ -9,7 +9,7 @@ use add_effect_engine::keyframe::{Gradient, Value};
 use add_effect_engine::project::{LayerId, PropGroup};
 use add_effect_engine::time::Tick;
 use add_effect_ui_egui::panels::gradient_editor::Track;
-use add_effect_ui_egui::{Dialog, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, Dialog};
 use egui::accesskit::Role;
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
 use egui_kittest::Harness;

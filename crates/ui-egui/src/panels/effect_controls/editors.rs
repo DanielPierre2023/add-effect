@@ -1,5 +1,5 @@
 use super::common::{Actions, gesture_key};
-use super::{Align2, Color32, AddEffectApp, EvalCtx, Layer, PropGroup, Rect, Sense, Tokens, Value, fw, json, pos2, vec2, widgets};
+use super::{AddEffectApp, Align2, Color32, EvalCtx, Layer, PropGroup, Rect, Sense, Tokens, Value, fw, json, pos2, vec2, widgets};
 
 /// Warp Stabilizer's Analyze / Cancel buttons and analysis status.
 pub(super) fn warp_editor(app: &mut AddEffectApp, ui: &mut egui::Ui, p: &egui::Painter, layer: &Layer, g: &PropGroup, r: Rect, actions: &mut Actions) {
@@ -59,15 +59,7 @@ pub(super) fn roto_editor(app: &mut AddEffectApp, ui: &mut egui::Ui, p: &egui::P
 
 /// Object Matte: Freeze / Unfreeze and Track / Stop buttons (the background job that computes
 /// the matte over the tracked frames) and its status.
-pub(super) fn object_matte_editor(
-    app: &mut AddEffectApp,
-    ui: &mut egui::Ui,
-    p: &egui::Painter,
-    layer: &Layer,
-    g: &PropGroup,
-    r: Rect,
-    actions: &mut Actions,
-) {
+pub(super) fn object_matte_editor(app: &mut AddEffectApp, ui: &mut egui::Ui, p: &egui::Painter, layer: &Layer, g: &PropGroup, r: Rect, actions: &mut Actions) {
     use add_effect_engine::effects::object_matte as om;
     let t = app.tokens;
     let params = add_effect_engine::effects::flatten_params(g, &mut |pr| pr.value.clone());

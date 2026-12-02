@@ -241,8 +241,8 @@ pub(crate) fn footage_from_craft_info(path: &str, info: &craft_media_source::Med
 }
 
 pub(crate) fn profile_of_craft(c: &craft_color::ColorInfo) -> Option<add_effect_project::ColorSpace> {
-    use craft_color::{Primaries, Transfer};
     use add_effect_project::ColorSpace;
+    use craft_color::{Primaries, Transfer};
     match (c.primaries, c.transfer) {
         (Primaries::Bt2020, Transfer::Pq) => Some(ColorSpace::Rec2100Pq),
         (Primaries::Bt2020, Transfer::Hlg) => Some(ColorSpace::Rec2100Hlg),

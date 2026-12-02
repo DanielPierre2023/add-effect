@@ -99,7 +99,11 @@ mod tests {
         assert_eq!(exec_arg("/home/a/ADD Effect.AppImage"), "\"/home/a/ADD Effect.AppImage\"");
         assert_eq!(exec_arg("/a b/$x\"y`z\\w%"), "\"/a b/\\\\$x\\\\\"y\\\\`z\\\\\\\\w%%\"");
         let e = entry("/opt/ADD Effect.AppImage");
-        assert!(e.contains("Exec=\"/opt/ADD Effect.AppImage\" %F\n") && e.contains("NoDisplay=true\n") && e.contains("Icon=com.addindividualsolutions.add-effect\n"));
+        assert!(
+            e.contains("Exec=\"/opt/ADD Effect.AppImage\" %F\n")
+                && e.contains("NoDisplay=true\n")
+                && e.contains("Icon=com.addindividualsolutions.add-effect\n")
+        );
     }
 
     #[test]

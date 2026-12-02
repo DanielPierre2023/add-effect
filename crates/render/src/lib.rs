@@ -27,8 +27,6 @@ pub mod three_d;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-pub use auto::{AutoKey, AutoPick, AutoTicket};
-pub use cache::{CacheStats, LayerCache, LayerStore, PrefetchStore};
 use add_effect_color::BlendMode;
 use add_effect_effects::{Buf, EffectCtx, EffectEnv, EffectHost, LayerPixels, Params};
 use add_effect_geom::{Mat3, Mat4, vec2};
@@ -36,6 +34,8 @@ use add_effect_project::{Comp, Footage, FootageKind, FrameBlend, GroupKind, Item
 pub use add_effect_raster::Image;
 use add_effect_raster::{WarpOpts, composite_warp_changed};
 use add_effect_time::{FrameRate, TICKS_PER_SECOND, Tick};
+pub use auto::{AutoKey, AutoPick, AutoTicket};
+pub use cache::{CacheStats, LayerCache, LayerStore, PrefetchStore};
 pub use eval::{EvalCtx, ExprHost, effect_bounds, source_size};
 use rayon::prelude::*;
 

@@ -4,10 +4,10 @@
 //! ([`Tangents`]). Spatial properties ease along the motion path (Δv = arc length, one
 //! dimension) and carry `to`/`ti` spatial tangents.
 
-pub(crate) use craft_lottie::nums;
-use craft_lottie::{Animated, Json, KeyOut, PropValue, Tangents, read_prop, round6};
 use add_effect_keyframe::{self as kf, Ease, Interp, Keyframe, Value};
 use add_effect_project::{Expression, Property};
+pub(crate) use craft_lottie::nums;
+use craft_lottie::{Animated, Json, KeyOut, PropValue, Tangents, read_prop, round6};
 use serde_json::json;
 
 use crate::Timebase;

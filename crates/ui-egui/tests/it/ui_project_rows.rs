@@ -4,7 +4,7 @@
 use add_effect_engine::Session;
 use add_effect_engine::color::Label;
 use add_effect_engine::project::{Footage, FootageKind, ItemId, ItemKind};
-use add_effect_ui_egui::{Dialog, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, Dialog};
 use egui::{Color32, Event, Modifiers, Pos2, Rect, pos2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;

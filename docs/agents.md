@@ -58,13 +58,13 @@ The release packages ship `add-effect-cli` alongside the desktop app, so no buil
 
 | Install | CLI |
 |---|---|
-| Windows (MSI) | `%LOCALAPPDATA%\Programs\ArtCraft\ADD Effect\add-effect-cli.exe` by default (`C:\Program Files\ArtCraft\ADD Effect\add-effect-cli.exe` for an all-users install, under `Program Files (x86)` instead for the 32-bit build, or wherever you installed it otherwise), not on `PATH` |
+| Windows (MSI) | `%LOCALAPPDATA%\Programs\ADD\ADD Effect\add-effect-cli.exe` by default (`C:\Program Files\ADD\ADD Effect\add-effect-cli.exe` for an all-users install, under `Program Files (x86)` instead for the 32-bit build, or wherever you installed it otherwise), not on `PATH` |
 | Linux (deb, rpm) | `/usr/bin/add-effect-cli` |
 | macOS | the separate `add-effect-cli-<version>-macos-<arch>.zip` release asset (the `.app` holds only the desktop app) |
 
 ```sh
 # Windows (PowerShell), default install folder
-claude mcp add add-effect -- "$env:LOCALAPPDATA\Programs\ArtCraft\ADD Effect\add-effect-cli.exe" mcp
+claude mcp add add-effect -- "$env:LOCALAPPDATA\Programs\ADD\ADD Effect\add-effect-cli.exe" mcp
 # Linux, or macOS with the CLI unzipped onto PATH
 claude mcp add add-effect -- add-effect-cli mcp
 ```

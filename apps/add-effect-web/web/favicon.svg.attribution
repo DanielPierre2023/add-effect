@@ -1,8 +1,8 @@
 asset:        favicon.svg
-title:        EffectCraft web app icon (favicon)
-author:       EffectCraft contributors (drawing by the project owner in ArtCraft)
+title:        ADD Effect web app icon (favicon)
+author:       ADD Individual Solutions Ltd
 source:       original work
 license:      MIT OR Apache-2.0
 license-file: assets/app-icon/LICENSE.txt
-added:        2026-10-02 by EffectCraft contributors (Claude agent, app icon)
-notes:        Copy of assets/app-icon/effectcraft-small.svg (the lighter vector trace of the app icon). Replaces the earlier code-drawn split-square mark.
+added:        2026-12-02 by ADD Individual Solutions Ltd
+notes:        Copy of assets/app-icon/add-effect-small.svg, the plain ADD brand mark (Fraunces ExtraBold outlines, SIL OFL 1.1, no font bundled).

@@ -1,9 +1,8 @@
-asset:        effectcraft-nightly.icns
-title:        EffectCraft nightly macOS bundle icon
-author:       EffectCraft contributors (drawing by the project owner in ArtCraft)
+asset:        add-effect-nightly.icns
+title:        ADD Effect Nightly app icon, add-effect-nightly.icns
+author:       ADD Individual Solutions Ltd
 source:       original work
 license:      MIT OR Apache-2.0
 license-file: assets/app-icon/LICENSE.txt
-added:        2026-11-24 by EffectCraft contributors (Claude agent, nightly icon derivatives)
-notes:        Eleven PNG slots from assets/app-icon/effectcraft-nightly-1024.png and -macos-512.png; packed into one ICNS (assets/app-icon/nightly-provenance.json).
-
+added:        2026-12-02 by ADD Individual Solutions Ltd
+notes:        Rendered from add-effect.svg / add-effect-small.svg with rsvg-convert by packaging/icons.sh (Nightly: the tile in #02015C).

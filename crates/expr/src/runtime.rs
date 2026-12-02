@@ -5,9 +5,9 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::mem::ManuallyDrop;
 
+use add_effect_keyframe::Value;
 use boa_engine::object::builtins::JsArray;
 use boa_engine::{Context, JsNativeError, JsObject, JsResult, JsString, JsValue, NativeFunction, Script, Source, js_string};
-use add_effect_keyframe::Value;
 
 use crate::host::{Key, Req, Resp, secs};
 use crate::noise;

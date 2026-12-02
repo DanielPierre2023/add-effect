@@ -25,9 +25,9 @@ pub mod server;
 pub mod sheet;
 pub mod tools;
 
+pub use add_effect_engine::Session;
 pub use backend::{Backend, Frame};
 pub use bridge::BridgeClient;
-pub use add_effect_engine::Session;
 pub use server::McpServer;
 
 #[derive(Debug, thiserror::Error)]

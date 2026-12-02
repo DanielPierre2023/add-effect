@@ -8,9 +8,9 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 
-use candle_core::{Device, Tensor};
 use add_effect_sam2::hiera::{Hiera, HieraConfig};
 use add_effect_sam2::weights::Weights;
+use candle_core::{Device, Tensor};
 
 fn repo() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..")

@@ -3118,9 +3118,8 @@ fn roto_brush_ctrl_drag_resizes_the_brush() {
 #[test]
 fn vertex_tools_edit_motion_path_keyframes() {
     let (mut h, box_id) = box_with_motion_path([500.0, 100.0], 3.0);
-    let keys = |h: &Harness<'_, AddEffectApp>| {
-        h.state().session.active_comp().unwrap().layer(box_id).unwrap().props.prop("transform/position").unwrap().keys.clone()
-    };
+    let keys =
+        |h: &Harness<'_, AddEffectApp>| h.state().session.active_comp().unwrap().layer(box_id).unwrap().props.prop("transform/position").unwrap().keys.clone();
     h.state_mut().ui.tool = Tool::PenAdd;
     h.run_steps(3);
     let mid = screen(&h, [300.0, 100.0]);

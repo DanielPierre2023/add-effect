@@ -5,8 +5,8 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use candle_core::{Device, Tensor};
 use add_effect_segment::{MaskModel, ModelInfo, SAM2_TINY};
+use candle_core::{Device, Tensor};
 
 use crate::model::Encoded;
 use crate::prompt::{INPUT_SIZE, Prompt};

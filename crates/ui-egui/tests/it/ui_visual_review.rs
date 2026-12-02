@@ -2,7 +2,7 @@
 //! Original fixture; captures are review outputs, not shipped assets.
 use crate::gpu_test::RenderSerial;
 use add_effect_engine::Session;
-use add_effect_ui_egui::{Dialog, AddEffectApp, dock::PanelKind};
+use add_effect_ui_egui::{AddEffectApp, Dialog, dock::PanelKind};
 use egui_kittest::Harness;
 use serde_json::json;
 

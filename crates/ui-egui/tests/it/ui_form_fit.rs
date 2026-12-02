@@ -1,6 +1,6 @@
 //! A form keeps its fields and its buttons inside the dialog, whatever a choice's text is (#978).
 use add_effect_engine::Session;
-use add_effect_ui_egui::{Dialog, AddEffectApp, menus};
+use add_effect_ui_egui::{AddEffectApp, Dialog, menus};
 use egui::{Rect, pos2, vec2};
 use egui_kittest::Harness;
 use serde_json::json;

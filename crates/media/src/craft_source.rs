@@ -4062,8 +4062,8 @@ mod tests {
 
     #[test]
     fn matroska_prores_coded_alpha_reaches_the_public_probe() {
-        use craft_video::prores::{ChromaFormat, Encoder, EncoderConfig, Frame, Profile};
         use add_effect_project::AlphaMode;
+        use craft_video::prores::{ChromaFormat, Encoder, EncoderConfig, Frame, Profile};
 
         for with_alpha in [true, false] {
             let mut config = EncoderConfig::new(Profile::P4444, 16, 16);

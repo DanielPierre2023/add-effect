@@ -1,27 +1,31 @@
-//! Community and project links (shown in Help ▸, the About dialog, the start screen and the
-//! header's Discord button).
+//! Project links (shown in Help ▸, the About dialog, the start screen and the header's Feedback
+//! button).
+//!
+//! ADD Effect is ADD Individual Solutions Ltd's modified version of EffectCraft. Its links point
+//! only at this fork's public GitHub repository and issue tracker; the ArtCraft community, website
+//! and sibling-app links of the original are not part of ADD Effect.
 
 pub const APP_NAME: &str = "ADD Effect";
 pub const APP_SLUG: &str = "add-effect";
-pub const DISCORD: &str = "https://discord.gg/artcraft";
-pub const WEBSITE: &str = "https://getartcraft.com";
-pub const APP_PAGE: &str = "https://github.com/DanielPierre2023/add-effect";
 pub const GITHUB: &str = "https://github.com/DanielPierre2023/add-effect";
 pub const ISSUES: &str = "https://github.com/DanielPierre2023/add-effect/issues";
+/// The app's web page: its repository (Help ▸ Online Tutorials opens it).
+pub const APP_PAGE: &str = GITHUB;
 
-/// Sibling apps of the ArtCraft family: (name, what it is, GitHub repo, app page).
-pub const SIBLINGS: &[(&str, &str)] = &[
-    ("PhotoCraft", "photocraft"),
-    ("VectorCraft", "vectorcraft"),
-    ("FilmCraft", "filmcraft"),
-    ("LightCraft", "lightcraft"),
-    ("PdfCraft", "pdfcraft"),
-    ("DesignCraft", "designcraft"),
-];
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-pub fn github_of(slug: &str) -> String {
-    format!("https://github.com/storytold/{slug}")
-}
-pub fn page_of(slug: &str) -> String {
-    format!("https://getartcraft.com/apps/{slug}")
+    #[test]
+    fn links_point_at_this_repository() {
+        assert!(GITHUB.ends_with(&format!("/DanielPierre2023/{APP_SLUG}")));
+        assert!(ISSUES.starts_with(GITHUB) && APP_PAGE.starts_with("https://"));
+    }
+
+    #[test]
+    fn the_original_community_commands_are_not_offered() {
+        for id in ["help.discord", "help.website", "help.appPage", "help.sibling"] {
+            assert!(crate::cmd::find(id).is_none(), "{id}");
+        }
+    }
 }

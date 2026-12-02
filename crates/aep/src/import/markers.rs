@@ -12,12 +12,12 @@
 //! properties, where the engine's Enable Time Remapping puts it.
 
 use crate::{CueType, Layer as AepLayer, Marker as AepMarker, PropNode, Property as AepProp};
-use craft_aep::Node as AepNode;
 use add_effect_color::Label;
 use add_effect_keyframe::Value;
 use add_effect_project::build::Ids;
 use add_effect_project::{CuePoint, Marker, Node, ParamUi, PropGroup};
 use add_effect_time::Tick;
+use craft_aep::Node as AepNode;
 
 use crate::import::props::{Kind, import_expression, import_keys};
 use crate::import::report::{Collector, LossCategory};

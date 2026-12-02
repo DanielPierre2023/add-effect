@@ -847,76 +847,70 @@ pub(super) fn font_picker(app: &mut AddEffectApp, ui: &mut egui::Ui, id: egui::I
         let entered = if enter { filtered.get(state.selected).map(|r| r.family.clone()) } else { None };
         (app_ref, filtered, query.is_empty(), state.selected, changed || toggled, entered)
     };
-    let list = |ui: &mut egui::Ui,
-                (app, filtered, all, selected, restart, entered): (
-        &mut AddEffectApp,
-        Vec<&add_effect_engine::FontRow>,
-        bool,
-        usize,
-        bool,
-        Option<String>,
-    )| {
-        if restart {
-            ui.scroll_to_cursor(Some(egui::Align::TOP));
-        }
-        let mut chosen = entered;
-        if filtered.is_empty() {
-            let r = ui.label(tr("No matching fonts"));
-            app.auto.add(&format!("{auto}.empty"), r.rect, "No matching fonts");
-        }
-        let mut was_recent = false;
-        for (index, r) in filtered.iter().enumerate() {
-            if all && was_recent && !r.recent {
-                ui.separator();
+    let list =
+        |ui: &mut egui::Ui,
+         (app, filtered, all, selected, restart, entered): (&mut AddEffectApp, Vec<&add_effect_engine::FontRow>, bool, usize, bool, Option<String>)| {
+            if restart {
+                ui.scroll_to_cursor(Some(egui::Align::TOP));
             }
-            was_recent = r.recent;
-            let row_width = ui.available_width();
-            let label_width = if preview { (row_width - 100.0).max(40.0) } else { row_width };
-            let resp = ui.add_sized([row_width, 24.0], egui::Button::selectable(index == selected, ""));
-            resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), index == selected, &r.display));
-            let label_rect = Rect::from_min_size(resp.rect.min + vec2(5.0, 0.0), vec2(label_width - 5.0, resp.rect.height()));
-            let name = drawn_font_name(ui.ctx(), r);
-            ui.painter().with_clip_rect(label_rect.intersect(ui.clip_rect())).text(
-                label_rect.left_center(),
-                Align2::LEFT_CENTER,
-                name,
-                Tokens::ui(12.0),
-                t.text,
-            );
-            if ui.is_rect_visible(resp.rect) {
-                app.auto.add(&format!("{auto}.option.{}", r.family), resp.rect, &r.display);
+            let mut chosen = entered;
+            if filtered.is_empty() {
+                let r = ui.label(tr("No matching fonts"));
+                app.auto.add(&format!("{auto}.empty"), r.rect, "No matching fonts");
             }
-            if index == selected && (fresh || up || down) {
-                resp.scroll_to_me(None);
-            }
-            if preview && ui.is_rect_visible(resp.rect) {
-                let key = egui::Id::unique(("font-preview", &r.family));
-                let lines: std::sync::Arc<Vec<Vec<[f32; 2]>>> = match ui.data(|d| d.get_temp(key)) {
-                    Some(l) => l,
-                    None => {
-                        let l = std::sync::Arc::new(add_effect_engine::font_preview(&r.family, 14.0));
-                        ui.data_mut(|d| d.insert_temp(key, l.clone()));
-                        l
-                    }
-                };
-                // Scaled and placed to fit the row's preview column, and clipped to the row (#577).
-                let room = Rect::from_min_max(pos2(resp.rect.max.x - 95.0, resp.rect.min.y + 1.0), pos2(resp.rect.max.x - 6.0, resp.rect.max.y - 1.0));
-                if let Some((k, o)) = fit_preview(&lines, room, resp.rect.center().y + 5.0) {
-                    let painter = ui.painter().with_clip_rect(resp.rect.intersect(ui.clip_rect()));
-                    for poly in lines.iter() {
-                        let pts: Vec<egui::Pos2> =
-                            poly.iter().filter(|p| p[0].is_finite() && p[1].is_finite()).map(|p| (o + vec2(p[0], p[1]) * k).to_pos2()).collect();
-                        painter.add(egui::Shape::line(pts, egui::Stroke::new(1.0, t.text_dim)));
+            let mut was_recent = false;
+            for (index, r) in filtered.iter().enumerate() {
+                if all && was_recent && !r.recent {
+                    ui.separator();
+                }
+                was_recent = r.recent;
+                let row_width = ui.available_width();
+                let label_width = if preview { (row_width - 100.0).max(40.0) } else { row_width };
+                let resp = ui.add_sized([row_width, 24.0], egui::Button::selectable(index == selected, ""));
+                resp.widget_info(|| egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), index == selected, &r.display));
+                let label_rect = Rect::from_min_size(resp.rect.min + vec2(5.0, 0.0), vec2(label_width - 5.0, resp.rect.height()));
+                let name = drawn_font_name(ui.ctx(), r);
+                ui.painter().with_clip_rect(label_rect.intersect(ui.clip_rect())).text(
+                    label_rect.left_center(),
+                    Align2::LEFT_CENTER,
+                    name,
+                    Tokens::ui(12.0),
+                    t.text,
+                );
+                if ui.is_rect_visible(resp.rect) {
+                    app.auto.add(&format!("{auto}.option.{}", r.family), resp.rect, &r.display);
+                }
+                if index == selected && (fresh || up || down) {
+                    resp.scroll_to_me(None);
+                }
+                if preview && ui.is_rect_visible(resp.rect) {
+                    let key = egui::Id::unique(("font-preview", &r.family));
+                    let lines: std::sync::Arc<Vec<Vec<[f32; 2]>>> = match ui.data(|d| d.get_temp(key)) {
+                        Some(l) => l,
+                        None => {
+                            let l = std::sync::Arc::new(add_effect_engine::font_preview(&r.family, 14.0));
+                            ui.data_mut(|d| d.insert_temp(key, l.clone()));
+                            l
+                        }
+                    };
+                    // Scaled and placed to fit the row's preview column, and clipped to the row (#577).
+                    let room = Rect::from_min_max(pos2(resp.rect.max.x - 95.0, resp.rect.min.y + 1.0), pos2(resp.rect.max.x - 6.0, resp.rect.max.y - 1.0));
+                    if let Some((k, o)) = fit_preview(&lines, room, resp.rect.center().y + 5.0) {
+                        let painter = ui.painter().with_clip_rect(resp.rect.intersect(ui.clip_rect()));
+                        for poly in lines.iter() {
+                            let pts: Vec<egui::Pos2> =
+                                poly.iter().filter(|p| p[0].is_finite() && p[1].is_finite()).map(|p| (o + vec2(p[0], p[1]) * k).to_pos2()).collect();
+                            painter.add(egui::Shape::line(pts, egui::Stroke::new(1.0, t.text_dim)));
+                        }
                     }
                 }
+                if resp.clicked() {
+                    chosen = Some(r.family.clone());
+                }
+                resp.on_hover_text(name);
             }
-            if resp.clicked() {
-                chosen = Some(r.family.clone());
-            }
-            resp.on_hover_text(name);
-        }
-        chosen
-    };
+            chosen
+        };
     let chosen = header_menu(&search, &mut open, FONT_MENU_HEIGHT, header, list).flatten();
     if chosen.is_some() || !open || escape {
         ui.data_mut(|d| {

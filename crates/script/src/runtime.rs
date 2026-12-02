@@ -5,10 +5,10 @@ use std::cell::RefCell;
 use std::mem::ManuallyDrop;
 use std::sync::Arc;
 
-use boa_engine::{Context, JsNativeError, JsResult, JsString, JsValue, NativeFunction, Source, js_string};
 use add_effect_engine::history::History;
 use add_effect_engine::project::Project;
 use add_effect_engine::{ScriptRequest, Session};
+use boa_engine::{Context, JsNativeError, JsResult, JsString, JsValue, NativeFunction, Source, js_string};
 use serde_json::{Value as J, json};
 
 const PRELUDE: &str = include_str!("prelude.js");

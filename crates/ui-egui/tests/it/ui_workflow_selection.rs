@@ -1,7 +1,7 @@
 //! User-reported selection, Project deletion, and render-queue drop regressions.
 use crate::gpu_test::RenderSerial;
 use add_effect_engine::{Session, project::LayerId};
-use add_effect_ui_egui::{Dialog, AddEffectApp, dock::PanelKind};
+use add_effect_ui_egui::{AddEffectApp, Dialog, dock::PanelKind};
 use egui::{Event, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable as _;

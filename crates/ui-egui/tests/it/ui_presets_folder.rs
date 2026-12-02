@@ -3,7 +3,7 @@
 use crate::gpu_test::RenderSerial;
 use add_effect_engine::Session;
 use add_effect_ui_egui::panels::effects_presets::PresetFile;
-use add_effect_ui_egui::{ControlRequest, AddEffectApp, control, dock::PanelKind};
+use add_effect_ui_egui::{AddEffectApp, ControlRequest, control, dock::PanelKind};
 use egui::{Event, Modifiers, OutputCommand, PointerButton, pos2};
 use egui_kittest::Harness;
 use serde_json::json;

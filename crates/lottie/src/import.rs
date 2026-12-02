@@ -3,8 +3,6 @@
 use std::collections::{BTreeMap, HashMap};
 use std::sync::Arc;
 
-use craft_lottie::model::{Asset, Effect, Layer as LottieLayer, LayerContent, Mask, Transform};
-use craft_lottie::{Animated, Animation, Json};
 use add_effect_color::Label;
 use add_effect_keyframe::{ShapePath, Value};
 use add_effect_project::build::{self, Ids};
@@ -13,6 +11,8 @@ use add_effect_project::{
     PropGroup, Property, Solid, TrackMatte,
 };
 use add_effect_time::{FrameRate, Tick};
+use craft_lottie::model::{Asset, Effect, Layer as LottieLayer, LayerContent, Mask, Transform};
+use craft_lottie::{Animated, Animation, Json};
 
 use crate::anim::{self, Im, import_animated, import_prop};
 use crate::export::{fx_by_id, fx_by_type, fx_params, mask_mode_from};

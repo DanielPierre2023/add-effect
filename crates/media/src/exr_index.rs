@@ -20,12 +20,12 @@ use std::collections::{HashMap, VecDeque};
 use std::io::SeekFrom;
 use std::sync::{Arc, Mutex, PoisonError};
 
-use craft_exr::channels::ColorLayout;
-use craft_exr::decode::{Limits, PartInfo, Window};
-use craft_exr::seek;
 use add_effect_raster::AuxChannels;
 use add_effect_raster::channels3d::BACKGROUND_DEPTH;
 use add_effect_render::reads::FileStamp;
+use craft_exr::channels::ColorLayout;
+use craft_exr::decode::{Limits, PartInfo, Window};
+use craft_exr::seek;
 
 use crate::exr_channels::{MAX_DISPLAY_PIXELS, channel_name, is_depth, parse_manifest, part_name};
 use crate::exr_read::{ExrSource, Opened, ReadSeek};

@@ -11,7 +11,7 @@ use egui::{Color32, vec2};
 use serde_json::Value;
 
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 /// The deletion waiting on the prompt: its params and what it takes with it.
 #[derive(Clone, Debug, Default)]

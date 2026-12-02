@@ -8,8 +8,8 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use candle_core::Tensor;
 use add_effect_segment::{ClipFrame, ObjectTracker, TrackRequest, TrackedFrame};
+use candle_core::Tensor;
 
 use crate::mask::{Sam2Mask, preprocess, validate_frame_size};
 use crate::prompt::{INPUT_SIZE, Prompt};

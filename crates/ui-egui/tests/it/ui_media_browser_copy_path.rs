@@ -5,7 +5,7 @@ use add_effect_engine::{
     Session,
     media_browser::{Browser, Entry, VirtualTree},
 };
-use add_effect_ui_egui::{ControlRequest, AddEffectApp, control, dock::PanelKind};
+use add_effect_ui_egui::{AddEffectApp, ControlRequest, control, dock::PanelKind};
 use egui::{Event, Modifiers, OutputCommand, PointerButton, pos2};
 use egui_kittest::Harness;
 use serde_json::{Value, json};

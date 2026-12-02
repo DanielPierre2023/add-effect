@@ -1,7 +1,7 @@
 //! Composition Settings: saving, picking and deleting your own presets (egui_kittest).
 
 use add_effect_engine::Session;
-use add_effect_ui_egui::{Dialog, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, Dialog};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, pos2};
 use egui_kittest::Harness;
 use serde_json::json;

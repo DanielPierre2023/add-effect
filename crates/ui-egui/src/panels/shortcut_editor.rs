@@ -22,7 +22,7 @@ use egui::{Align2, Color32, Rect, RichText, Sense, Stroke, StrokeKind, pos2, vec
 use serde_json::{Value, json};
 
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 /// Editor state (in `DialogState`).
 #[derive(Clone, Debug, Default)]

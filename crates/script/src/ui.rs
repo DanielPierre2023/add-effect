@@ -16,9 +16,9 @@ use std::collections::BTreeMap;
 use std::mem::ManuallyDrop;
 use std::sync::atomic::{AtomicU32, Ordering};
 
-use boa_engine::{Context, JsResult, JsValue, js_string};
 use add_effect_engine::Session;
 use add_effect_engine::scriptui::{FILE_DIALOG_EVENT, FileDialogKind, ScriptFileDialog, ScriptUiEvent, ScriptWindow, layout};
+use boa_engine::{Context, JsResult, JsValue, js_string};
 use serde_json::{Value as J, json};
 use web_time::Instant;
 

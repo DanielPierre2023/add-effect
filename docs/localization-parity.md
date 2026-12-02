@@ -89,7 +89,7 @@ counted, so the true percentages are slightly lower.
 | Korean | `ko` | 0 | — | Hangul fallback probe added (#599, closed); not checked on macOS here | no | none | 9–13 h + review |
 | Vietnamese | `vi` | 0 | — | Latin with stacked diacritics; untested | no | none (After Effects: none) | 8–12 h + review |
 
-Other languages ADD Effect ships (6):
+Other languages ADD Effect ships (7):
 
 | Language | Code | UI strings translated | Status | To `full` |
 |---|---|---|---|---|
@@ -99,6 +99,7 @@ Other languages ADD Effect ships (6):
 | Czech | `cs` | 1,147 (≈ 29%): menus 629 rows, panels 518 | Existing catalog entries covered; unwrapped UI, effects and engine text still in English; AI-assisted, not yet native-speaker proofread | Remaining strings + independent native review |
 | Georgian | `ka` | 1,822 (≈ 43%): menus 629 rows, panels 885 (the Simplified Chinese catalog's 694 plus 191 Georgian-only rows: form dialogs, context menus, column headers), effect names 308 + 21 categories; native-speaker reviewed | partial | 5–8 h |
 | Swedish | `sv` | menus 630 rows, panels 723, effect names 308 and categories 21; added after the measurement above | Settings, Edit menu and Match System (`sv-*` locales) offer it; parameter and engine text still in English; not yet native-speaker reviewed | Remaining strings + native review |
+| Romanian | `ro` | menus 633 rows, panels 1,273 (every source a catalog lists and every literal the converted panels pass to `tr`), effect names 308 and categories 21; added by ADD Individual Solutions Ltd after the measurement above | Settings ▸ General ▸ Language and Match System (`ro-*` locales) offer it; the Edit menu draws undo and redo with the step name; formal address, ș and ț with the comma below; parameter and engine text still in English; AI-assisted (Claude), not yet native-speaker reviewed | Remaining strings + native review |
 
 Russian (`ru`) has a menu catalog (630 rows, ≈ 15%); After Effects also ships Italian, which ADD Effect does not (8–12 h).
 

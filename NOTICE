@@ -1,11 +1,33 @@
-EffectCraft
-Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors.
-Licensed under the MIT License or the Apache License, Version 2.0, at your option
-(LICENSE-MIT, LICENSE-APACHE).
+ADD Effect
+Copyright (c) 2026 ADD Individual Solutions Ltd (modifications).
 
-The ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCraft Team. They are
-not open source and are not covered by the license above; their terms are in
-docs/brand/LICENSE-brand.txt.
+ADD Effect is a modified version of EffectCraft (https://github.com/storytold/effectcraft).
+EffectCraft: Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors.
+Changes by ADD Individual Solutions Ltd: renamed the product and its programs, folders and
+identifiers to ADD Effect (the project and template file formats, the shortcut and
+animation-preset files and the plug-in interface are unchanged, so existing files and plug-ins keep
+working); replaced the app icon with the ADD brand mark; removed the ArtCraft brand assets and
+community links; pointed the self-update and the plug-in Library at ADD's repositories; added a
+Romanian interface translation; replaced the build workflows. ADD Effect is not made or endorsed by
+the ArtCraft Team.
+
+Licensed under the MIT License or the Apache License, Version 2.0, at your option
+(LICENSE-MIT, LICENSE-APACHE). Contributions are accepted under the same terms; the Apache
+License 2.0 includes an express patent licence from contributors (section 3).
+
+The ADD app icon (assets/app-icon/add-effect.svg and its renders) draws its letters from Fraunces
+ExtraBold, Copyright 2020 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces),
+SIL Open Font License 1.1, as outlines; no font file is bundled. See assets/app-icon/LICENSE.txt.
+The macOS disk-image background (packaging/macos/dmg/background.svg) draws its title from Inter
+outlines (SIL Open Font License 1.1, below).
+
+Trademarks
+
+Adobe, After Effects and Premiere Pro are trademarks of Adobe Inc. ADD Effect, like EffectCraft, is
+an independent, clean-room project. It is not affiliated with, endorsed by or derived from Adobe.
+Those names appear only to describe compatibility. The ArtCraft name and marks belong to the
+ArtCraft Team and are not covered by the licences above. The ADD name and mark are ADD Individual
+Solutions Ltd's.
 
 Third-party material
 
@@ -14,10 +36,10 @@ list (author, source, license) is in ATTRIBUTION.md.
 
 Bundled fonts
 
-EffectCraft embeds Inter, Noto Serif, JetBrains Mono and Noto Sans Symbols 2 from
+ADD Effect embeds Inter, Noto Serif, JetBrains Mono and Noto Sans Symbols 2 from
 assets/fonts/. The pinned egui dependency (epaint_default_fonts, revision
 6d518fc799681571963842f95b55a6b68431b15a) additionally embeds Ubuntu Light, Hack,
-Noto Emoji, egui-icons and emoji-icon-font through EffectCraft's enabled `default_fonts`
+Noto Emoji, egui-icons and emoji-icon-font through ADD Effect's enabled `default_fonts`
 and `monochrome_emoji_fonts` features; no font file from that dependency is added to
 this repository. The complete copyright notices and licence texts required for all of
 these fonts follow.
@@ -25,7 +47,7 @@ these fonts follow.
 The optional PDF document reader uses craft-pdf and Hayro-syntax 0.7.2, MIT OR Apache-2.0.
 The shared patched syntax source is centralized in storytold/craft-libs, transferred from
 PdfCraft revision 9ed3abe4907a127d36b12fbfeee71d7e26248da1. This parser-only use embeds no
-Hayro fonts, CMaps or image codecs; EffectCraft keeps its existing fonts and drawing filters.
+Hayro fonts, CMaps or image codecs; ADD Effect keeps its existing fonts and drawing filters.
 
 Linux Wayland window decorations
 -------------------------------

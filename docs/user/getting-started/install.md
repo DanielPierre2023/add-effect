@@ -5,7 +5,7 @@ order: 10
 verified: 0.9.2
 ---
 
-The easiest way is the [ADD Effect page on getartcraft.com](https://github.com/DanielPierre2023/add-effect). For a specific file, use the [latest release](https://github.com/DanielPierre2023/add-effect/releases/latest) on GitHub. In the file names, `<version>` stands for the version number, for example `0.9.2`.
+Download it from the [latest release](https://github.com/DanielPierre2023/add-effect/releases/latest) on GitHub. In the file names, `<version>` stands for the version number, for example `0.9.2`.
 
 ## Windows 11
 
@@ -47,7 +47,7 @@ For RISC-V 64-bit there is a `.deb`, an `.rpm` and a `.tar.gz` (`riscv64` in the
 
 ## Install through ADD Launcher
 
-ADD Launcher lists ADD Effect. Click **Install** on its card. See [Install and update Craft apps](https://getartcraft.com/docs/craft-launcher/guides/install-and-update-apps).
+ADD Launcher lists ADD Effect. Click **Install** on its card.
 
 ## Check the download
 

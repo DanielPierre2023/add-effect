@@ -7,8 +7,8 @@
   <project_license>MIT OR Apache-2.0</project_license>
   <name>ADD Effect</name>
   <summary>Motion graphics and visual effects compositor</summary>
-  <developer id="ai.storyteller">
-    <name>Learning Machines LLC</name>
+  <developer id="com.addindividualsolutions">
+    <name>ADD Individual Solutions Ltd</name>
   </developer>
   <description>
     <p>
@@ -23,7 +23,7 @@
   <url type="homepage">https://github.com/DanielPierre2023/add-effect</url>
   <url type="bugtracker">https://github.com/DanielPierre2023/add-effect/issues</url>
   <url type="help">https://github.com/DanielPierre2023/add-effect</url>
-  <url type="contact">https://discord.gg/artcraft</url>
+  <url type="contact">https://github.com/DanielPierre2023/add-effect/issues</url>
   <categories>
     <category>Graphics</category>
     <category>RasterGraphics</category>

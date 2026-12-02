@@ -1,7 +1,6 @@
 use super::geometry::{l2c, layer_quad, point_in_quad};
 use super::{
-    Color32, Comp, AddEffectApp, EvalCtx, Layer, LayerId, LayerSource, Mat3, PaintKind, Pos2, Rect, Stroke, Tick, Tokens, Tool, ViewerMap, gv2, json, ov,
-    pos2,
+    AddEffectApp, Color32, Comp, EvalCtx, Layer, LayerId, LayerSource, Mat3, PaintKind, Pos2, Rect, Stroke, Tick, Tokens, Tool, ViewerMap, gv2, json, ov, pos2,
 };
 
 /// Visible layers eligible for viewer hit tests, locked or not, in front-to-back order.

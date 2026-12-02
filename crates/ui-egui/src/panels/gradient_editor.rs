@@ -25,7 +25,7 @@ use crate::i18n::tr;
 use crate::panels::layer_styles_dialog::{Checkpoint, checkpoint};
 use crate::panels::preview_merge::{self, Applied};
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 /// Which row of stops: opacity (above the bar) or colour (below it).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -13,7 +13,7 @@ use serde_json::{Value, json};
 
 use crate::a11y;
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 #[derive(Clone, Default)]
 struct State {

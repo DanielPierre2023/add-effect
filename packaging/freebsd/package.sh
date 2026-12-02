@@ -11,7 +11,7 @@
 # Usage: packaging/freebsd/package.sh [--skip-build] [--dry-run]
 #   --dry-run   stage the tree from stub binaries and list it, without building (works on any OS)
 #
-# Needs: bash, cargo, and the packages installed in .github/workflows/freebsd.yml.
+# Needs: bash, cargo, and the FreeBSD packages upstream's FreeBSD workflow installs (docs/releasing.md).
 set -euo pipefail
 # shellcheck source=../env.sh
 . "$(dirname "${BASH_SOURCE[0]}")/../env.sh"

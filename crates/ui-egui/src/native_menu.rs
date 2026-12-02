@@ -284,6 +284,8 @@ pub fn build(app: &AddEffectApp) -> NativeMenu {
                                     "სერვისები"
                                 } else if crate::i18n::swedish(app) {
                                     "Tjänster"
+                                } else if crate::i18n::romanian(app) {
+                                    "Servicii"
                                 } else {
                                     "Services"
                                 }

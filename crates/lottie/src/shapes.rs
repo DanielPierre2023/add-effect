@@ -1,15 +1,15 @@
 //! Shape layer contents ↔ Lottie shape items (`gr`, `rc`, `el`, `sr`, `sh`, `fl`, `st`, `gf`,
 //! `gs`, `tm`, `rp`, `rd`, `op`, `pb`, `tw`, `zz`, `mm`, `tr`), on `craft-lottie`'s model.
 
+use add_effect_color::BlendMode;
+use add_effect_keyframe::{Gradient, ShapePath, Value};
+use add_effect_project::build::{self, EXTRA_DASHES, Ids};
+use add_effect_project::{Node, ParamUi, PropGroup};
 use craft_lottie::model::{
     Dash, Ellipse, Fill, GradientColors, GradientFill, GradientStroke, Group, Map, Merge, OffsetPath, Path, PolyStar, PuckerBloat, Rect, Repeater,
     RepeaterTransform, RoundCorners, Shape, ShapeKind, Stroke, Transform, Trim, Twist, ZigZag,
 };
 use craft_lottie::{Animated, Bezier, Json};
-use add_effect_color::BlendMode;
-use add_effect_keyframe::{Gradient, ShapePath, Value};
-use add_effect_project::build::{self, EXTRA_DASHES, Ids};
-use add_effect_project::{Node, ParamUi, PropGroup};
 use serde_json::json;
 
 use crate::anim::{self, Ex, Im, export_prop, import_prop};

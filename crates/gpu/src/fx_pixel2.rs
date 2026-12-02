@@ -392,10 +392,8 @@ fn hextile(e: &mut Enc, ctx: &EffectCtx, b: GBuf) -> Option<GBuf> {
     if count.checked_mul(8)? > e.g.device.limits().max_storage_buffer_binding_size as usize {
         return None;
     }
-    let geometry = add_effect_effects::HexTile::new(
-        ctx,
-        &Buf { img: Image { width: b.img.width, height: b.img.height, data: vec![] }, offset: b.offset, scale: b.scale },
-    );
+    let geometry =
+        add_effect_effects::HexTile::new(ctx, &Buf { img: Image { width: b.img.width, height: b.img.height, data: vec![] }, offset: b.offset, scale: b.scale });
     let stride = (b.img.width as usize).checked_mul(2)?.max(2);
     let mut coords = vec![0.0; count.checked_mul(2)?];
     coords.par_chunks_mut(stride).enumerate().for_each(|(y, row)| {

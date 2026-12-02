@@ -2,9 +2,7 @@ use std::ops::ControlFlow;
 
 use super::common::{Actions, effect_active, gesture_key};
 use super::rows::FxScope;
-use super::{
-    Align2, Color32, AddEffectApp, EvalCtx, GroupKind, Layer, Mat3, Node, ParamUi, PropGroup, Property, Rect, Sense, Stroke, Tokens, fw, json, vec2,
-};
+use super::{AddEffectApp, Align2, Color32, EvalCtx, GroupKind, Layer, Mat3, Node, ParamUi, PropGroup, Property, Rect, Sense, Stroke, Tokens, fw, json, vec2};
 
 // ---------------------------------------------------------------------------------------------
 // Viewer hook

@@ -1,11 +1,11 @@
 //! ADD Effect's workspaces in craft-ui's shared docking: transactions, the command path, pointer
 //! gestures and persistence.
-use craft_behavior::dock::{Action, DockPlacement, Node};
 use add_effect_engine::Session;
 use add_effect_ui_egui::{
     AddEffectApp,
     dock::{self, Layout, PanelKind, SplitSize, Workspace, WorkspaceExt as _},
 };
+use craft_behavior::dock::{Action, DockPlacement, Node};
 use egui::{Event, Modifiers, PointerButton, Rect, pos2, vec2};
 use egui_kittest::Harness;
 use serde_json::json;

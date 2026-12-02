@@ -375,9 +375,11 @@ fn unprecompose_warnings(comp: &add_effect_project::Comp, layer: &Layer, nested:
     }
     // Inside the nested comp these composite against the nested stack only; in the parent they
     // would act on everything below.
-    if nested.layers.iter().any(|l| {
-        l.switches.adjustment || l.switches.collapse || l.is_3d() || l.preserve_transparency || l.blend_mode != add_effect_color::BlendMode::default()
-    }) {
+    if nested
+        .layers
+        .iter()
+        .any(|l| l.switches.adjustment || l.switches.collapse || l.is_3d() || l.preserve_transparency || l.blend_mode != add_effect_color::BlendMode::default())
+    {
         why.push("the composition has adjustment, 3D or collapsing layers or layers with a blending mode or Preserve Transparency".to_string());
     }
     // A solo hides only the nested comp's other layers; a soloed copy would hide the parent's.

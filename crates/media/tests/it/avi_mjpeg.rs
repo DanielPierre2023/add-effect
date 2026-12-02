@@ -1,10 +1,10 @@
 use std::io::Cursor;
 use std::sync::Arc;
 
-use craft_media::avi::{AudioSpec, AviWriter, MuxOptions, StreamSpec, VideoSpec};
 use add_effect_media::{MediaPool, probe, probe_bytes};
 use add_effect_project::FootageKind;
 use add_effect_time::{FrameRate, Tick};
+use craft_media::avi::{AudioSpec, AviWriter, MuxOptions, StreamSpec, VideoSpec};
 use image::{ExtendedColorType, codecs::jpeg::JpegEncoder};
 
 const SIDE: u32 = 16;

@@ -18,7 +18,7 @@ use serde_json::Value;
 use crate::panels::dialogs::Placement;
 use crate::panels::layer_styles_dialog::{Checkpoint, checkpoint};
 use crate::panels::preview_merge::{self, Applied};
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 /// Where a previewing dialog opens: the lower right, undimmed.
 pub const PLACE: Placement = Placement { start: vec2(0.75, 0.8), dim: false };

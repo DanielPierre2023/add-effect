@@ -1,4 +1,4 @@
-use super::{Arc, AddEffectApp, RenderSource, gpu_failure, menus, panels};
+use super::{AddEffectApp, Arc, RenderSource, gpu_failure, menus, panels};
 
 /// The status line while the GPU compositor's worker thread is still building its pipelines
 /// (see [`AddEffectApp::init_gpu`]).

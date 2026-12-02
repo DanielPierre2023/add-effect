@@ -13,7 +13,7 @@ use egui::{Color32, vec2};
 use serde_json::{Value, json};
 
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 /// Commands that replace or close the open project (Quit is asked when the window closes).
 const CLOSING: &[&str] = &[

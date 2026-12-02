@@ -2,7 +2,7 @@
 use std::sync::Arc;
 
 use add_effect_engine::{Session, config::MemoryConfig};
-use add_effect_ui_egui::{Dialog, AddEffectApp, menus};
+use add_effect_ui_egui::{AddEffectApp, Dialog, menus};
 use egui::{Event, Key, Modifiers, PointerButton, Pos2, Rect, pos2, vec2};
 use egui_kittest::{Harness, kittest::Queryable as _};
 use serde_json::json;

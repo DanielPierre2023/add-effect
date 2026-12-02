@@ -11,7 +11,7 @@ use egui::{Color32, vec2};
 use serde_json::{Value, json};
 
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 #[derive(Clone, Debug, Default)]
 pub struct PrimitiveDraft {

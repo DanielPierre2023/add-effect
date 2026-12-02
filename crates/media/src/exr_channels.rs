@@ -12,9 +12,9 @@
 //! which the picture of an EXR footage item shares with EXtractoR / Cryptomatte (#474, #3271).
 //! This module holds the naming and picture rules they share, and whole-file reads of bytes.
 
-use craft_exr::decode::PartInfo;
 use add_effect_raster::{AuxChannels, Image};
 use add_effect_render::reads::FileStamp;
+use craft_exr::decode::PartInfo;
 
 use crate::convert::{AlphaOp, float_to_image};
 use crate::exr_index::ExrIndex;

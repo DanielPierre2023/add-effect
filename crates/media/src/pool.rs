@@ -1549,8 +1549,7 @@ impl Inner {
         let flight = Arc::new(Flight { generation, ..Flight::default() });
         c.inflight.insert(source.key.clone(), flight.clone());
         drop(c);
-        let mut owner =
-            Owner { inner: self, started: add_effect_render::memory::tick(), key: source.key.clone(), flight, as_asked, generation, outcome: None };
+        let mut owner = Owner { inner: self, started: add_effect_render::memory::tick(), key: source.key.clone(), flight, as_asked, generation, outcome: None };
         let (decoded, files) = self.run_decode(&source, footage);
         let files = Arc::new(files);
         reads::note_all(&files);

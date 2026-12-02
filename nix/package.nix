@@ -3,9 +3,9 @@
 #
 #   nix build          # → ./result/bin/add-effect, ./result/bin/add-effect-cli
 #
-# Kept in step with the release workflow (.github/workflows/release.yml) and packaging/:
+# Kept in step with packaging/ (ADD Effect's CI, .github/workflows/build.yml, does not build it):
 #   * `Cargo.lock` drives the dependencies (`cargoLock`), so there is no vendorHash to bump. The
-#     git sources (storytold/craft-libs, storytold/filmcraft) are fetched at the revision the lock file pins;
+#     git sources (DanielPierre2023/craft-libs, storytold/filmcraft) are fetched at the revision the lock file pins;
 #   * the desktop file, hicolor icons, MIME types and AppStream metadata are the same files the
 #     .deb/.rpm ship (packaging/linux/), so `apt` and NixOS users see one identical ADD Effect;
 #   * `doCheck` is off: the test suite needs corpora and a GPU the Nix sandbox cannot provide

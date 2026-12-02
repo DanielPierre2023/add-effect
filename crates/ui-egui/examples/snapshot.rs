@@ -15,7 +15,7 @@
 use std::sync::mpsc;
 use std::time::{Duration, Instant};
 
-use add_effect_ui_egui::{ControlRequest, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, ControlRequest};
 use egui_kittest::Harness;
 use serde_json::{Value, json};
 

@@ -69,5 +69,5 @@ that are built, released and installed separately.
   separate program in its own repository (an example: [ec-extension-ofx](https://github.com/glumbis/ec-extension-ofx), unofficial) that reuses the
   existing Rust OpenFX host behind `serve()`. A C++ helper built on the OpenFX HostSupport
   library is an equally valid way to implement the same protocol.
-- Later: the ArtCraft launcher can install helpers into `helpers/` the same way it installs
+- Later: the launcher can install helpers into `helpers/` the same way it installs
   apps.

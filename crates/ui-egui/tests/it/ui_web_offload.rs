@@ -15,7 +15,7 @@ use add_effect_engine::offload::{Inbox, Offload, Post, WorkerRequest};
 use add_effect_engine::remote::{FrameMsg, FrameReply, FrameServer, Mirror};
 use add_effect_engine::render::RenderOpts;
 use add_effect_ui_egui::frames::{FrameImage, FrameKey, Frames, RemoteDone, RemoteFrame, RemoteFrames, RemoteJob, RenderSource};
-use add_effect_ui_egui::{ControlRequest, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, ControlRequest};
 use egui_kittest::Harness;
 use serde_json::json;
 

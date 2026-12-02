@@ -1411,8 +1411,7 @@ fn oversized_half_float_frames_convert_before_averaging() {
     use add_effect_engine::viewer::{Channel, DisplayPass};
     let mut img = add_effect_engine::render::Image::new(2, 1);
     img.data.copy_from_slice(&[[8.0, 8.0, 8.0, 1.0], [0.0, 0.0, 0.0, 1.0]]);
-    let lin =
-        add_effect_engine::viewer::FrameEncoding { curve: add_effect_engine::viewer::PassCurve::Linear, hdr: add_effect_engine::project::HdrMode::Clip };
+    let lin = add_effect_engine::viewer::FrameEncoding { curve: add_effect_engine::viewer::PassCurve::Linear, hdr: add_effect_engine::project::HdrMode::Clip };
     let f = Arc::new(F16Frame::from_image(&img, lin));
     let pass = DisplayPass::new(Channel::Rgb, false, -2.0, lin, None);
     let src = Source::F16(f.clone());

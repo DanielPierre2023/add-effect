@@ -1,9 +1,9 @@
 use super::*;
 use crate::dock::{Floating, Layout, Node, StackEntry, WorkspaceExt as _};
+use add_effect_engine::config::MemoryConfig;
 use craft_behavior::dock::Action;
 use craft_behavior::dock::SplitSize;
 use craft_behavior::flow::Axis;
-use add_effect_engine::config::MemoryConfig;
 
 fn minimal() -> Workspace {
     Workspace::new(crate::dock::workspace("Minimal"))

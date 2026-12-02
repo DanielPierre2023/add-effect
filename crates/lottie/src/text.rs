@@ -1,14 +1,14 @@
 //! Text layers ↔ Lottie text data (`t`: document keys `d`, animators `a`, more options `m`),
 //! and text converted to glyph shapes.
 
-use craft_lottie::model::{
-    Font, Map, Path, Shape, ShapeKind, TextAlign, TextData, TextDocKey, TextDocs, TextDocument, TextFollowPath, TextRange, TextSelector, TextStyle,
-};
-use craft_lottie::{Animated, Json};
 use add_effect_keyframe::{Justify, TextDoc, Value};
 use add_effect_project::build::{self, Ids};
 use add_effect_project::{Layer, Node, PropGroup};
 use add_effect_time::Tick;
+use craft_lottie::model::{
+    Font, Map, Path, Shape, ShapeKind, TextAlign, TextData, TextDocKey, TextDocs, TextDocument, TextFollowPath, TextRange, TextSelector, TextStyle,
+};
+use craft_lottie::{Animated, Json};
 use serde_json::json;
 
 use crate::anim::{self, Ex, Im, export_prop, import_prop};

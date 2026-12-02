@@ -9,7 +9,6 @@
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use craft_media::isobmff::{AvcConfig, Brand, Mp4Writer, SampleEntry, TrackConfig, WriteSample, WriterOptions};
 use add_effect_color::Label;
 use add_effect_export::render_queue::{OutputFormat, OutputModule, RenderSettings, TimeSpan};
 use add_effect_export::{Job, export};
@@ -17,6 +16,7 @@ use add_effect_media::MediaPool;
 use add_effect_project::{Comp, Footage, ItemKind, LayerSource, Project, build};
 use add_effect_raster::Image;
 use add_effect_time::{FrameRate, Tick};
+use craft_media::isobmff::{AvcConfig, Brand, Mp4Writer, SampleEntry, TrackConfig, WriteSample, WriterOptions};
 
 const W: u32 = 128;
 const H: u32 = 32;

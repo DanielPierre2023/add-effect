@@ -5,7 +5,6 @@
 use std::path::Path;
 use std::process::Command;
 
-use craft_media::isobmff::{ColorInfo, TrackKind};
 use add_effect_color::Label;
 use add_effect_export::render_queue::{Channels, OutputFormat, OutputModule, RenderSettings, TimeSpan, sequence_path};
 use add_effect_export::{Job, export};
@@ -13,6 +12,7 @@ use add_effect_media::MediaPool;
 use add_effect_project::{ColorSpace, Comp, ItemKind, LayerSource, Project, Solid, build};
 use add_effect_render::{FootageSource, NoFootage};
 use add_effect_time::{FrameRate, Tick};
+use craft_media::isobmff::{ColorInfo, TrackKind};
 
 struct Row {
     name: &'static str,

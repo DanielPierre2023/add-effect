@@ -1,5 +1,5 @@
 use super::ov::parent_to_comp;
-use super::{CameraState, Comp, AddEffectApp, EvalCtx, Layer, LayerId, Mat3, Pos2, VIEW_CAM, gv2, three_d, vec2};
+use super::{AddEffectApp, CameraState, Comp, EvalCtx, Layer, LayerId, Mat3, Pos2, VIEW_CAM, gv2, three_d, vec2};
 
 /// The camera the viewer shows (view camera or the comp's active camera).
 pub(super) fn cam_state(ctx: &EvalCtx) -> CameraState {
@@ -67,11 +67,7 @@ pub(super) fn project_clipped(m: &Mat3, poly: &[[f64; 2]]) -> Vec<[f64; 2]> {
 }
 
 /// The segment a → b (world space) through the projection `pc`, clipped at the near plane.
-pub(super) fn project_segment(
-    pc: &add_effect_engine::geom::Mat4,
-    a: add_effect_engine::geom::Vec3,
-    b: add_effect_engine::geom::Vec3,
-) -> Option<[[f64; 2]; 2]> {
+pub(super) fn project_segment(pc: &add_effect_engine::geom::Mat4, a: add_effect_engine::geom::Vec3, b: add_effect_engine::geom::Vec3) -> Option<[[f64; 2]; 2]> {
     let h = |p: add_effect_engine::geom::Vec3| {
         let r = |i: usize| pc.0.get(i).map_or(0.0, |row| row[0] * p.x + row[1] * p.y + row[2] * p.z + row[3]);
         [r(0), r(1), r(3)]

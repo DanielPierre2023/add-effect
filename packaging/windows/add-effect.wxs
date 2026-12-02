@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
-  <Package Name="ADD Effect" Manufacturer="Learning Machines LLC" Version="$(var.Version)" UpgradeCode="AACA8593-C6ED-40A8-BA6C-CB325D8529F9" Scope="perUserOrMachine" Compressed="yes" Language="1033">
-    <SummaryInformation Description="ADD Effect motion graphics and visual effects" Manufacturer="Learning Machines LLC" />
+  <Package Name="ADD Effect" Manufacturer="ADD Individual Solutions Ltd" Version="$(var.Version)" UpgradeCode="72044AF1-A984-49DC-B226-2F9EB74EB691" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+    <SummaryInformation Description="ADD Effect motion graphics and visual effects" Manufacturer="ADD Individual Solutions Ltd" />
     <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
     <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
          (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
@@ -14,7 +14,7 @@
     <Property Id="ARPPRODUCTICON" Value="AddEffectIcon.ico" />
     <Property Id="ARPURLINFOABOUT" Value="https://github.com/DanielPierre2023/add-effect" />
     <Property Id="ARPURLUPDATEINFO" Value="https://github.com/DanielPierre2023/add-effect" />
-    <Property Id="ARPHELPLINK" Value="https://discord.gg/artcraft" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/DanielPierre2023/add-effect/issues" />
 
     <!-- An upgrade, repair or silent reinstall goes where the installed copy already is: the App Paths
          "Path" value written below, or for releases before this installer change (no Path value; they
@@ -36,7 +36,7 @@
     <SetProperty Id="DESKTOPSHORTCUT" Value="[PREVIOUSDESKTOPSHORTCUT]" After="CraftLoadOption1U" Sequence="both" Condition="WIX_UPGRADE_DETECTED" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="CraftSuiteFolder" Name="ArtCraft">
+      <Directory Id="CraftSuiteFolder" Name="ADD">
         <Directory Id="INSTALLFOLDER" Name="ADD Effect" />
       </Directory>
     </StandardDirectory>
@@ -55,7 +55,7 @@
       <Component Id="AddEffectNotice">
         <File Id="AddEffectNoticeFile" Source="$(var.BinDir)\NOTICE" KeyPath="yes" />
       </Component>
-      <Component Id="AddEffectApp" Guid="BA719860-95FE-4154-B265-47006B8E9083">
+      <Component Id="AddEffectApp" Guid="EDC05096-A262-43AC-BD77-D66E7DF458C8">
         <File Id="AddEffectExe" Source="$(var.BinDir)\add-effect.exe" KeyPath="yes">
           <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="ADD Effect" Description="ADD Effect motion graphics and visual effects" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="AddEffectIcon.ico" IconIndex="0" />
         </File>

@@ -199,10 +199,8 @@ fn relative_proxy_is_resolved_and_checked_next_to_the_project() {
         None,
         ItemKind::Footage(Footage { path: dir.join("proxy.png").to_string_lossy().into_owned(), width: 64, height: 32, ..Default::default() }),
     );
-    Arc::make_mut(&mut s.project).item_mut(id).unwrap().proxy = Some(Box::new(add_effect_project::Proxy {
-        footage: Footage { path: "proxy.png".into(), width: 32, height: 16, ..Default::default() },
-        enabled: true,
-    }));
+    Arc::make_mut(&mut s.project).item_mut(id).unwrap().proxy =
+        Some(Box::new(add_effect_project::Proxy { footage: Footage { path: "proxy.png".into(), width: 32, height: 16, ..Default::default() }, enabled: true }));
     let project = dir.join("project.ecproj");
     s.execute("file.saveAs", json!({"path": project})).unwrap();
     let mut reopened = Session::default();

@@ -33,4 +33,4 @@ ADD Effect is young and in alpha. It cannot open After Effects projects (`.aep`)
 
 ## Get help
 
-Ask in [Discord](https://discord.gg/artcraft) or open an issue in the [issue tracker](https://github.com/DanielPierre2023/add-effect/issues). Say which version and which system you use.
+Open an issue in the [issue tracker](https://github.com/DanielPierre2023/add-effect/issues). Say which version and which system you use.

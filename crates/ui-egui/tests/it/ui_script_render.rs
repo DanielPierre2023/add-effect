@@ -7,7 +7,7 @@ use std::time::{Duration, Instant};
 
 use add_effect_engine::project::render_queue::OutputFormat;
 use add_effect_engine::{ExportJob, ExportResult, Exporter};
-use add_effect_ui_egui::{ControlRequest, AddEffectApp};
+use add_effect_ui_egui::{AddEffectApp, ControlRequest};
 use egui_kittest::Harness;
 use serde_json::{Value, json};
 

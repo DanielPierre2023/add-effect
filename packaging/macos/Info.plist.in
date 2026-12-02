@@ -60,7 +60,7 @@
   <key>NSRequiresAquaSystemAppearance</key>
   <false/>
   <key>NSHumanReadableCopyright</key>
-  <string>Copyright © the ADD Effect authors. MIT OR Apache-2.0.</string>
+  <string>Copyright © the EffectCraft contributors; modifications Copyright © 2026 ADD Individual Solutions Ltd. MIT OR Apache-2.0.</string>
 
   <!-- Projects open from Finder (double-click, Open With, Dock); src/apple_events.rs. -->
   <key>CFBundleDocumentTypes</key>

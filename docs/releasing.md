@@ -1,5 +1,20 @@
 # Releasing ADD Effect
 
+**ADD Effect** (ADD Individual Solutions Ltd's fork of EffectCraft) has one workflow,
+[`.github/workflows/build.yml`](../.github/workflows/build.yml). On every pull request and push it
+builds the Windows x64 installer (MSI) and portable zip and runs `cargo xtask ci` on Linux. On
+`main`, once both pass, it publishes a GitHub Release `v<version>` with
+`add-effect-<version>-windows-x64.msi`, `add-effect-<version>-windows-x64-portable.zip` and
+`SHA256SUMS.txt`, unless that tag already exists. To ship a release, bump the version
+(`cargo xtask version set <version>`, below) in a pull request and merge it. The files are not
+code-signed yet. ADD Launcher and the in-app updater read these releases.
+
+The rest of this page describes EffectCraft's release process upstream (signed builds for every
+platform, the nightly channel), kept for a later sync. Its workflows, signing policy and signing
+keys are storytold's and are not part of ADD Effect.
+
+## Upstream's release process
+
 Every push to the `release` branch runs [`.github/workflows/release.yml`](../.github/workflows/release.yml).
 It builds signed installers for macOS and Windows, packages for Linux and FreeBSD, and the web
 build, then creates or updates a
@@ -9,7 +24,7 @@ publishes it.
 User-facing names say **ADD Effect**. Files, binaries and ids stay lowercase
 (`add-effect-<version>-<platform>-<arch>.<ext>`).
 
-## Cutting a release
+### Cutting a release
 
 1. **Bump the version** on `main`. It lives in one place, `[workspace.package] version` in the
    root `Cargo.toml`:
@@ -48,13 +63,13 @@ any other branch (`gh workflow run release.yml --ref <branch>`), it is a dry run
 sign nothing (Linux, Flatpak, FreeBSD, web) build and check everything, the macOS and Windows
 jobs are refused by the environment's branch rule, and no draft release is made.
 
-## Release-ref nightly preparation
+### Release-ref nightly preparation
 
 The Windows, Linux and macOS preparation for the isolated `ADD Effect Nightly` channel is
-documented in [`nightly-release-preparation.md`](nightly-release-preparation.md). The producer
+documented upstream in `docs/nightly-release-preparation.md`. The producer
 (`nightly.yml`, default branch) and the signer (`nightly-sign.yml`, `release`) keep only their exact
 context guards: they run when one of the reviewed manual actors dispatches them, never on a schedule,
-and the v3 policy is installed at [`.github/nightly-signing-policy.json`](../.github/nightly-signing-policy.json).
+and the v3 policy is installed upstream at `.github/nightly-signing-policy.json`.
 Stable `release.yml`, its schedule, tags, concurrency, environment values and environment rules are
 unchanged.
 
@@ -78,7 +93,7 @@ service compromise affects **both** channels: stop the nightly workflows, notify
 maintainers privately, and have the identity's owner revoke/rotate it and assess already-signed
 packages.
 
-## What gets built
+### What gets built
 
 | Platform | Artifacts | Built on |
 |---|---|---|
@@ -101,7 +116,7 @@ The MSI's setup wizard ([`installer-ui.wxs`](../packaging/windows/installer-ui.w
 choose the install folder; upgrades and repairs reuse it, and `INSTALLFOLDER="..."` picks it for a
 silent (`/qn`) install. [`packaging-lint.yml`](../.github/workflows/packaging-lint.yml) install-tests
 that with stub binaries ([`test-msi.ps1`](../packaging/windows/test-msi.ps1)): a custom folder,
-an upgrade that keeps it, a repair, uninstall, and the all-users default folder (`Program Files\ArtCraft\ADD Effect`). The wizard pages
+an upgrade that keeps it, a repair, uninstall, and the all-users default folder (`Program Files\ADD\ADD Effect`). The wizard pages
 themselves are checked by hand.
 
 The portable zip ships [`portable.txt`](../packaging/windows/portable.txt) beside `add-effect.exe`.
@@ -114,7 +129,7 @@ the same on macOS and Linux; `ADD_EFFECT_CONFIG_DIR` still wins over it.
 Every binary reports its version: `add-effect --version`, `add-effect-cli --version` and
 *Help › About ADD Effect*.
 
-### Linux: the glibc baseline
+#### Linux: the glibc baseline
 
 Linux binaries link against the glibc of the machine that builds them and need at least that
 version wherever they run. The release builds on the oldest GitHub-hosted image,
@@ -123,7 +138,7 @@ RHEL 10. Building on a newer image would silently raise that floor. `packaging/l
 builds the AppImage, `.deb`, `.rpm` and tarball; the workflow then runs the AppImage's
 `--version` as a smoke test.
 
-### Linux: riscv64
+#### Linux: riscv64
 
 GitHub has no RISC-V runners, so the `linux-riscv64` job cross-compiles on `ubuntu-24.04` for
 `riscv64gc-unknown-linux-gnu`, against riscv64 libraries (X11/Wayland/GL, ALSA) from
@@ -131,7 +146,7 @@ ports.ubuntu.com. It ships the tarball only, needs glibc 2.39 (Ubuntu 24.04+, De
 `add-effect-cli --version` under `qemu-riscv64` as a smoke test. `package.sh` cross-compiles when
 `CROSS_ARCH`, `CROSS_TARGET` and `CROSS_COMPILE` are set (see its header).
 
-### Linux: AppImage updates and Flatpak
+#### Linux: AppImage updates and Flatpak
 
 Each AppImage embeds update information
 (`gh-releases-zsync|storytold|add-effect|latest|add-effect-*-linux-<arch>.AppImage.zsync`), and
@@ -146,14 +161,14 @@ The `.flatpak` bundles repackage the Linux job's tarball with
 in the sandbox. `com.addindividualsolutions.add-effect.yml` is the from-source manifest for Flathub; packaging
 lint keeps the runtime and sandbox permissions of the two identical.
 
-### FreeBSD
+#### FreeBSD
 
 GitHub has no FreeBSD runners, so the job builds in a FreeBSD 14.3 VM
 (`vmactions/freebsd-vm`, pinned by commit) with the packages
 [`freebsd.yml`](../.github/workflows/freebsd.yml) uses, and `packaging/freebsd/package.sh` makes a
 `/usr/local`-style tarball: `tar -xzf add-effect-<v>-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
 
-## Signing
+### Signing
 
 The macOS and Windows jobs and the draft-release job run in the `release` environment, which only
 the `release` branch can use and which holds the signing secrets. The jobs that sign nothing run

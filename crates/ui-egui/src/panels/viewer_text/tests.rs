@@ -684,13 +684,7 @@ fn draw_app_pass(app: &mut AddEffectApp, ctx: &egui::Context, frame: &eframe::Fr
 /// The first call focuses the custom editor before `keyboard` (the outside press arrives
 /// there). The second call leaves the stock field's focus alone, so the stock descriptor
 /// is published by the same `output.ime` writer that an unrelated field would use.
-fn stock_pass(
-    pass: &mut ImePass,
-    app: &mut AddEffectApp,
-    events: Vec<egui::Event>,
-    stock: &mut String,
-    custom_focus: bool,
-) -> Option<egui::output::IMEOutput> {
+fn stock_pass(pass: &mut ImePass, app: &mut AddEffectApp, events: Vec<egui::Event>, stock: &mut String, custom_focus: bool) -> Option<egui::output::IMEOutput> {
     let ctx = pass.ctx.clone();
     let viewport = pass.viewport;
     let custom = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(160.0, 90.0));

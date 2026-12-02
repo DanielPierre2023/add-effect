@@ -14,7 +14,7 @@ add-effect-engine = { workspace = true }
 add-effect-host = { workspace = true }
 add-effect-ui-egui = { workspace = true }
 egui = { workspace = true }
-# `links`: links (Help menu, Discord, Settings) open in the system browser.
+# `links`: links (Help menu, About, Settings) open in the system browser.
 eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard", "links", "wayland", "x11"] }
 serde = { workspace = true }
 serde_json = { workspace = true }

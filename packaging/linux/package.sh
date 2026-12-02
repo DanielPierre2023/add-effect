@@ -47,7 +47,8 @@ case "$ARCH" in
   aarch64 | arm64) ARCH=aarch64; DEB_ARCH=arm64 ;;
   *) echo "unsupported architecture $ARCH" >&2; exit 2 ;;
 esac
-export ADD_EFFECT_MAINTAINER="${ADD_EFFECT_MAINTAINER:-ADD Effect maintainers <add-effect@storyteller.ai>}"
+# No public e-mail address is published for ADD Effect yet; set ADD_EFFECT_MAINTAINER="Name <address>" for a Debian-policy maintainer field.
+export ADD_EFFECT_MAINTAINER="${ADD_EFFECT_MAINTAINER:-ADD Individual Solutions Ltd}"
 IS_NIGHTLY=0
 if [[ "${ADD_EFFECT_BUILD_CHANNEL:-}" == nightly-v1 || "$VERSION" == *-nightly* ]]; then
   IS_NIGHTLY=1

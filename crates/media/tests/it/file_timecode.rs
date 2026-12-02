@@ -2,8 +2,8 @@
 
 use std::io::Cursor;
 
-use craft_media::isobmff::{Brand, Mp4Writer, SampleEntry, TimecodeConfig, TrackConfig, WriteSample, WriterOptions};
 use add_effect_project::FootageKind;
+use craft_media::isobmff::{Brand, Mp4Writer, SampleEntry, TimecodeConfig, TrackConfig, WriteSample, WriterOptions};
 
 /// A two-frame 24 fps MOV, with a timecode track from `start_frame` when given.
 fn mov(entry: SampleEntry, packet: &[u8], start_frame: Option<u32>) -> Vec<u8> {
@@ -66,10 +66,10 @@ fn shared_mov_preserves_recorded_start_timecode() {
 
 #[test]
 fn shared_mov_timecode_rebases_edl_labels_on_its_own_presentation_clock() {
-    use craft_media::isobmff::{self, CodecConfig, Edit, FourCc, TrackKind};
-    use craft_video::prores::{ChromaFormat, Encoder, Frame, Profile};
     use add_effect_media::{MediaPool, probe_bytes};
     use add_effect_time::{FrameRate, Tick};
+    use craft_media::isobmff::{self, CodecConfig, Edit, FourCc, TrackKind};
+    use craft_video::prores::{ChromaFormat, Encoder, Frame, Profile};
 
     const START: u32 = 10 * 3600 * 24;
     const MOVIE_CLOCK: u32 = 24;

@@ -19,8 +19,8 @@
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 
-use boa_engine::Context;
 use add_effect_engine::Session;
+use boa_engine::Context;
 use serde_json::{Value as J, json};
 use web_time::{Duration, Instant};
 

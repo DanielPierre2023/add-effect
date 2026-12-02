@@ -10,12 +10,15 @@
 pub(crate) mod a11y;
 
 /// ADD Effect as craft-update knows it, with its 128 px icon and accent colour: the update
-/// prompt shows both, and an AppImage's menu entry gets the icon.
+/// prompt shows both, and an AppImage's menu entry gets the icon. Updates come from this fork's
+/// GitHub releases (DanielPierre2023/add-effect), not from the original EffectCraft.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.addindividualsolutions.add-effect.png")),
-    accent: Some([0xe0, 0x36, 0x8f]),
-    ..craft_update::suite::EFFECTCRAFT
+    accent: Some([0x05, 0x04, 0xaa]),
+    developer: "ADD Individual Solutions Ltd",
+    bundle_id_override: Some("com.addindividualsolutions.add-effect"),
+    ..craft_update::app::App::new("add-effect", "ADD Effect", "Motion graphics and visual effects", "DanielPierre2023/add-effect")
 };
 
 pub mod audio;
@@ -53,12 +56,12 @@ mod workspace_state;
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender};
 
-pub use control::ControlRequest;
-use dock::{PanelKind, WorkspaceExt as _};
 use add_effect_engine::Session;
 use add_effect_engine::project::ItemId;
 use add_effect_engine::render::RenderOpts;
 use add_effect_engine::time::Tick;
+pub use control::ControlRequest;
+use dock::{PanelKind, WorkspaceExt as _};
 use frames::{FrameKey, Frames, RenderSource};
 use serde_json::json;
 use state::UiState;

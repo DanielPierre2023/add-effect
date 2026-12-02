@@ -9,7 +9,7 @@ use egui::{Color32, vec2};
 use serde_json::{Map, Value, json};
 
 use crate::theme::Tokens;
-use crate::{Dialog, AddEffectApp};
+use crate::{AddEffectApp, Dialog};
 
 #[derive(Clone, Debug)]
 pub enum FieldKind {

@@ -1082,14 +1082,8 @@ mod tests {
     #[test]
     fn render_times_tick_between_reports() {
         let ctx = egui::Context::default();
-        let mut pr = add_effect_engine::render_queue::JobState {
-            current: Some(1),
-            done: 2,
-            total: 10,
-            item_elapsed: 20.0,
-            remaining: Some(80.0),
-            ..Default::default()
-        };
+        let mut pr =
+            add_effect_engine::render_queue::JobState { current: Some(1), done: 2, total: 10, item_elapsed: 20.0, remaining: Some(80.0), ..Default::default() };
         assert_eq!(super::live_times(&ctx, &pr, 100.0), (20.0, Some(80.0)));
         assert_eq!(super::live_times(&ctx, &pr, 103.0), (23.0, Some(77.0)));
         assert_eq!(super::live_times(&ctx, &pr, 300.0).1, Some(0.0), "never below zero");

@@ -1,4 +1,4 @@
-use super::{Dialog, AddEffectApp};
+use super::{AddEffectApp, Dialog};
 
 impl AddEffectApp {
     pub(crate) fn push_error_toast(&mut self, toast: crate::ErrorToast) {

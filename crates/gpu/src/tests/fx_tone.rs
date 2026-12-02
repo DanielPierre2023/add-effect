@@ -227,7 +227,7 @@ fn levels_ic_is_finite_at_the_ends_of_its_ranges() {
     }
     let buf = add_effect_effects::Buf { img, offset: [0.0, 0.0], scale: 1.0 };
     let ctx = add_effect_effects::EffectCtx { params: &params, time: 0.0, layer_size: size, seed: 1, adjustment: false, env: Default::default() };
-    let out = add_effect_render::Accelerator::effects(g, &[add_effect_render::FxStep { spec, ctx }], &buf, None)
-        .expect("the GPU runs Levels (Individual Controls)");
+    let out =
+        add_effect_render::Accelerator::effects(g, &[add_effect_render::FxStep { spec, ctx }], &buf, None).expect("the GPU runs Levels (Individual Controls)");
     assert!(out.img.data.iter().flatten().all(|v| v.is_finite()), "{:?}", out.img.data.iter().find(|p| p.iter().any(|v| !v.is_finite())));
 }
