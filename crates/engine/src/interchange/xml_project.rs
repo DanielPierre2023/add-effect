@@ -16,6 +16,7 @@
 
 use serde_json::{Map, Value};
 
+// The root element is the format's name, kept from EffectCraft so projects open in both apps.
 const ROOT: &str = "EffectCraftProject";
 
 /// How deep `arr`/`obj` elements may nest: the JSON reader's own limit (`serde_json` stops at
@@ -249,7 +250,7 @@ pub fn from_xml(text: &str) -> Result<String, String> {
     let mut p = P { s: text.trim_start_matches('\u{feff}'), i: 0 };
     let (root, _, _) = p.open()?;
     if root != ROOT {
-        return Err(format!("not an EffectCraft XML project (root <{root}>)"));
+        return Err(format!("not an ADD Effect XML project (root <{root}>)"));
     }
     let v = p.value(0)?;
     p.close(ROOT)?;

@@ -1,11 +1,11 @@
 //! Tiny native WAV to ProRes PCM MOV sample-position proof.
-use effectcraft_export::render_queue::{AudioFormat, OutputFormat, OutputModule, RenderSettings};
-use effectcraft_export::{Job, JobOptions, Sink, export};
-use effectcraft_media::{MediaPool, probe_bytes};
-use effectcraft_project::{Comp, Footage, ItemId, ItemKind, LayerSource, Project, build};
-use effectcraft_raster::Image;
-use effectcraft_render::FootageSource;
-use effectcraft_time::{FrameRate, TICKS_PER_SECOND, Tick};
+use add_effect_export::render_queue::{AudioFormat, OutputFormat, OutputModule, RenderSettings};
+use add_effect_export::{Job, JobOptions, Sink, export};
+use add_effect_media::{MediaPool, probe_bytes};
+use add_effect_project::{Comp, Footage, ItemId, ItemKind, LayerSource, Project, build};
+use add_effect_raster::Image;
+use add_effect_render::FootageSource;
+use add_effect_time::{FrameRate, TICKS_PER_SECOND, Tick};
 use std::sync::{Arc, Mutex};
 
 struct RecordingNative {

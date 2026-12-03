@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=ADD Effect
+GenericName=Motion Graphics Editor
+Comment=Motion graphics and visual effects compositor
+Exec=add-effect %F
+TryExec=add-effect
+Icon=com.addindividualsolutions.add-effect
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.addindividualsolutions.add-effect
+Categories=AudioVideo;Video;Graphics;2DGraphics;
+Keywords=motion;graphics;animation;compositor;effects;keyframe;vfx;

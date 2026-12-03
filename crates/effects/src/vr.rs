@@ -13,10 +13,10 @@
 
 use std::f64::consts::PI;
 
-use effectcraft_color::{BlendMode, blend_pixel, luminance};
-use effectcraft_keyframe::Value;
-use effectcraft_project::ParamUi;
-use effectcraft_raster::{Image, Px};
+use add_effect_color::{BlendMode, blend_pixel, luminance};
+use add_effect_keyframe::Value;
+use add_effect_project::ParamUi;
+use add_effect_raster::{Image, Px};
 use rayon::prelude::*;
 
 use crate::generate::value_noise;

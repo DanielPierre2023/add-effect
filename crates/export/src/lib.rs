@@ -44,15 +44,15 @@ mod webm_av1;
 
 use web_time::Instant;
 
-use effectcraft_project::render_queue::{
+use add_effect_project::render_queue::{
     AudioOutput, Channels, OutputFormat, OutputModule, RenderLog, RenderQuality, RenderSettings, RenderTiming, sequence_path,
 };
-use effectcraft_project::{Comp, ItemId, Project};
-use effectcraft_raster::Image;
-use effectcraft_render::{ExprHost, FootageSource};
+use add_effect_project::{Comp, ItemId, Project};
+use add_effect_raster::Image;
+use add_effect_render::{ExprHost, FootageSource};
 
-pub use effectcraft_project::render_queue;
-pub use effectcraft_project::render_queue::StorageQuota;
+pub use add_effect_project::render_queue;
+pub use add_effect_project::render_queue::StorageQuota;
 pub use out::Sink;
 pub(crate) use pipeline::Cx;
 pub use pipeline::{CACHE_BUDGET, GPU_INFLIGHT_MAX, RENDERER_ENV, auto_gpu_frames, pick_renderer};
@@ -100,7 +100,7 @@ pub struct Job<'a> {
     pub expr: Option<&'a dyn ExprHost>,
     /// GPU compositor: used for every frame of the job when the project's renderer is Mercury
     /// GPU Acceleration (frames it declines render on the CPU).
-    pub accel: Option<&'a dyn effectcraft_render::Accelerator>,
+    pub accel: Option<&'a dyn add_effect_render::Accelerator>,
     pub comp: ItemId,
     pub settings: &'a RenderSettings,
     pub output: &'a OutputModule,
@@ -129,21 +129,21 @@ pub struct JobOptions<'a> {
     /// Layer caches shared by the consecutive jobs of a Render Queue run (#3335): the job
     /// renders through them instead of fresh ones, and leaves the accelerator's pooled working
     /// textures for the next job (whoever holds the caches calls
-    /// [`effectcraft_render::Accelerator::render_end`] after the last one). `None`: the job
+    /// [`add_effect_render::Accelerator::render_end`] after the last one). `None`: the job
     /// starts cold and trims the pool when it ends, as a one-off export does.
     pub caches: Option<JobCaches<'a>>,
     /// The compositor of the job's frames (`Backend::Gpu` or `Backend::Cpu`; `Auto` counts as unset), shared by the output modules of
     /// one queue item: when it holds a choice the job renders on it; otherwise the job stores
     /// the compositor it chose there, so the item's other output modules encode the same
     /// frames. `None`: the job decides alone.
-    pub renderer: Option<&'a std::sync::Mutex<Option<effectcraft_render::Backend>>>,
+    pub renderer: Option<&'a std::sync::Mutex<Option<add_effect_render::Backend>>>,
     /// Settings ▸ Memory & CPU ▸ GPU Frames Rendered at Once: 1 to 3, or `None` for Auto (from
-    /// the device memory a frame measured, #3335). `EFFECTCRAFT_GPU_INFLIGHT` overrides it.
+    /// the device memory a frame measured, #3335). `ADD_EFFECT_GPU_INFLIGHT` overrides it.
     pub gpu_frames: Option<usize>,
     /// Reads the bytes of memory the system can hand out now (`None`: unknown), for Auto's CPU
     /// frames in flight (#1615): read at most once per job, when a job renders on the CPU after
     /// a GPU frame measured a frame's working memory. `None`: CPU frames are capped only by
-    /// `EFFECTCRAFT_CPU_INFLIGHT`.
+    /// `ADD_EFFECT_CPU_INFLIGHT`.
     pub free_memory: Option<&'a (dyn Fn() -> Option<u64> + Sync)>,
     /// What each of the job's own two layer caches (one per compositor) may hold when it has no
     /// Render Queue run's caches (#3941): the session's budget for an export's caches. Both are
@@ -157,15 +157,15 @@ pub struct JobOptions<'a> {
 /// the other.
 #[derive(Clone, Copy)]
 pub struct JobCaches<'a> {
-    pub gpu: &'a effectcraft_render::LayerCache,
-    pub cpu: &'a effectcraft_render::LayerCache,
+    pub gpu: &'a add_effect_render::LayerCache,
+    pub cpu: &'a add_effect_render::LayerCache,
 }
 
 /// The compositor a job's frames render on: the GPU's (GPU Acceleration, with an
 /// accelerator) or the CPU's frame-parallel one (Software Rendering). The whole job renders
 /// on one of them, never a mix: the two differ slightly. A GPU project with an accelerator
 /// measures both on its first frames and renders the job on the faster (#3335); the choice is
-/// in the render log. `EFFECTCRAFT_RQ_RENDERER=gpu|cpu|auto` overrides the measurement.
+/// in the render log. `ADD_EFFECT_RQ_RENDERER=gpu|cpu|auto` overrides the measurement.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum JobRenderer {
     Gpu,
@@ -225,18 +225,18 @@ pub fn wants_audio(job: &Job) -> bool {
         && match job.output.audio {
             AudioOutput::On => true,
             AudioOutput::Off => false,
-            AudioOutput::Auto => effectcraft_render::audio::comp_has_audio(job.project, job.comp),
+            AudioOutput::Auto => add_effect_render::audio::comp_has_audio(job.project, job.comp),
         }
 }
 
 /// Run the export (blocking). `progress` is called after every batch; returning `false` cancels.
 pub fn export(job: &Job, progress: &mut dyn FnMut(&Progress) -> bool) -> Result<Report> {
-    effectcraft_render::passes::block_on(export_async(job, progress))
+    add_effect_render::passes::block_on(export_async(job, progress))
 }
 
 /// [`export`] as a future: with an accelerator whose readbacks are deferred (WebGPU in a
 /// browser worker) every frame renders in passes, awaiting the device in between
-/// ([`effectcraft_render::passes`]); otherwise it never waits and frames render in parallel
+/// ([`add_effect_render::passes`]); otherwise it never waits and frames render in parallel
 /// batches as in [`export`].
 pub async fn export_async(job: &Job<'_>, progress: &mut dyn FnMut(&Progress) -> bool) -> Result<Report> {
     let t0 = Instant::now();
@@ -255,7 +255,7 @@ pub async fn export_async(job: &Job<'_>, progress: &mut dyn FnMut(&Progress) -> 
         // A stopped or failed export gets its line too: slow ones are the ones people stop.
         let how = if matches!(e, ExportError::Cancelled) { "stopped" } else { "failed" };
         let t = cx.timing(wall, 0);
-        log::info!(target: "effectcraft_export", "{}: {}", cx.job.options.label, t.summary_of_unfinished(how));
+        log::info!(target: "add_effect_export", "{}: {}", cx.job.options.label, t.summary_of_unfinished(how));
         unfinished = Some(t);
     }
     // A cancelled or failed export leaves none of the files it opened: a file at the output
@@ -270,7 +270,7 @@ pub async fn export_async(job: &Job<'_>, progress: &mut dyn FnMut(&Progress) -> 
     }
     let timing = r.as_ref().ok().map(|rep| cx.timing(wall, rep.frames));
     if let Some(t) = &timing {
-        log::info!(target: "effectcraft_export", "{}: {}", cx.job.options.label, t.summary());
+        log::info!(target: "add_effect_export", "{}: {}", cx.job.options.label, t.summary());
     }
     let log = cx.write_log(&r, wall, timing.as_ref().or(unfinished.as_ref()));
     if let Ok(rep) = &mut r {
@@ -281,9 +281,9 @@ pub async fn export_async(job: &Job<'_>, progress: &mut dyn FnMut(&Progress) -> 
     r
 }
 
-/// Calls [`effectcraft_render::Accelerator::render_end`] when dropped: after the export, and
+/// Calls [`add_effect_render::Accelerator::render_end`] when dropped: after the export, and
 /// also when it panics or its future is dropped (a browser worker aborting it).
-struct RenderEnd<'a>(Option<&'a dyn effectcraft_render::Accelerator>);
+struct RenderEnd<'a>(Option<&'a dyn add_effect_render::Accelerator>);
 
 impl Drop for RenderEnd<'_> {
     fn drop(&mut self) {
@@ -303,7 +303,7 @@ impl Drop for RemoveOutputs<'_, '_> {
         if let Some(cx) = self.0
             && let Some(why) = cx.remove_written_outputs()
         {
-            log::warn!(target: "effectcraft_export", "{}: cannot remove partial output {why}", cx.job.options.label);
+            log::warn!(target: "add_effect_export", "{}: cannot remove partial output {why}", cx.job.options.label);
         }
     }
 }
@@ -435,7 +435,7 @@ fn write_still<W: std::io::Write + std::io::Seek>(cx: &Cx, file: &mut W, img: &I
             // Colour is floored at 0 but not capped at 1: a 32 bpc frame's over-range values survive (#339).
             // The frame was rendered without the HDR step (`RenderOpts::skip_hdr_step`) and is
             // decoded with the output space's curve, in the output space's primaries.
-            let pipe = effectcraft_render::color::Pipe::of(&cx.project.settings);
+            let pipe = add_effect_render::color::Pipe::of(&cx.project.settings);
             let dec = pipe.output_linear();
             let lin3 = |c: [f32; 3]| dec.apply(c.map(|v| v.max(0.0)));
             let mut data = Vec::with_capacity((w * h * 4) as usize);

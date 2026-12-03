@@ -5,14 +5,14 @@
 use std::path::Path;
 use std::process::Command;
 
+use add_effect_color::Label;
+use add_effect_export::render_queue::{Channels, OutputFormat, OutputModule, RenderSettings, TimeSpan, sequence_path};
+use add_effect_export::{Job, export};
+use add_effect_media::MediaPool;
+use add_effect_project::{ColorSpace, Comp, ItemKind, LayerSource, Project, Solid, build};
+use add_effect_render::{FootageSource, NoFootage};
+use add_effect_time::{FrameRate, Tick};
 use craft_media::isobmff::{ColorInfo, TrackKind};
-use effectcraft_color::Label;
-use effectcraft_export::render_queue::{Channels, OutputFormat, OutputModule, RenderSettings, TimeSpan, sequence_path};
-use effectcraft_export::{Job, export};
-use effectcraft_media::MediaPool;
-use effectcraft_project::{ColorSpace, Comp, ItemKind, LayerSource, Project, Solid, build};
-use effectcraft_render::{FootageSource, NoFootage};
-use effectcraft_time::{FrameRate, Tick};
 
 struct Row {
     name: &'static str,
@@ -72,7 +72,7 @@ fn render(row: &Row, path: &Path) {
     run(&p, comp, &NoFootage, &output, path);
 }
 
-fn run(p: &Project, comp: effectcraft_project::ItemId, footage: &dyn FootageSource, output: &OutputModule, path: &Path) {
+fn run(p: &Project, comp: add_effect_project::ItemId, footage: &dyn FootageSource, output: &OutputModule, path: &Path) {
     let settings = RenderSettings { time_span: TimeSpan::LengthOfComp, ..Default::default() };
     let out = path.to_string_lossy().to_string();
     let job = Job {
@@ -139,7 +139,7 @@ fn hdr_renders_reimport_with_their_colours() {
         let movie = dir.join(format!("{name}.mov"));
         render(row, &movie);
 
-        let footage = effectcraft_media::probe(&movie).expect("probe");
+        let footage = add_effect_media::probe(&movie).expect("probe");
         let profile = footage.color_profile;
         let mut p = Project::default();
         p.settings.working_space = SRGB;

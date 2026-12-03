@@ -2,27 +2,27 @@
 //! Tab stop worked with the arrow keys, Home and End; every control on a page has the name its
 //! label shows, with its value; Escape still cancels.
 
-use effectcraft_engine::Session;
-use effectcraft_ui_egui::EffectcraftApp;
+use add_effect_engine::Session;
+use add_effect_ui_egui::AddEffectApp;
 use egui::accesskit::{Role, Toggled};
 use egui::{Event, Key, Modifiers};
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};
 use serde_json::json;
 
-fn harness(page: &str) -> Harness<'static, EffectcraftApp> {
+fn harness(page: &str) -> Harness<'static, AddEffectApp> {
     let mut h = Harness::builder()
         .with_size(egui::vec2(1600.0, 1000.0))
-        .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-        .build_eframe(|_| EffectcraftApp::new(Session::default()));
+        .with_context_setup(add_effect_ui_egui::framework::install_headless)
+        .build_eframe(|_| AddEffectApp::new(Session::default()));
     h.run_steps(3);
     let ctx = h.ctx.clone();
-    effectcraft_ui_egui::menus::invoke(h.state_mut(), &ctx, "app.settings", json!({"page": page})).unwrap();
+    add_effect_ui_egui::menus::invoke(h.state_mut(), &ctx, "app.settings", json!({"page": page})).unwrap();
     h.run_steps(4);
     h
 }
 
-fn key(h: &mut Harness<'_, EffectcraftApp>, key: Key, modifiers: Modifiers) {
+fn key(h: &mut Harness<'_, AddEffectApp>, key: Key, modifiers: Modifiers) {
     for pressed in [true, false] {
         h.input_mut().events.push(Event::Key { key, physical_key: None, pressed, repeat: false, modifiers });
         h.step();
@@ -30,12 +30,12 @@ fn key(h: &mut Harness<'_, EffectcraftApp>, key: Key, modifiers: Modifiers) {
     h.run_steps(3);
 }
 
-fn focused(h: &Harness<'_, EffectcraftApp>) -> Option<(Role, String)> {
+fn focused(h: &Harness<'_, AddEffectApp>) -> Option<(Role, String)> {
     h.root().children_recursive().find(|n| n.is_focused()).map(|n| (n.accesskit_node().role(), n.accesskit_node().label().unwrap_or_default()))
 }
 
 fn titles() -> Vec<&'static str> {
-    effectcraft_engine::prefs::pages().iter().map(|p| p.title).collect()
+    add_effect_engine::prefs::pages().iter().map(|p| p.title).collect()
 }
 
 #[test]

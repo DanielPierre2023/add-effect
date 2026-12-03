@@ -2,11 +2,11 @@
 //! the values it was made with.
 
 use crate::import::helpers::comp;
-use effectcraft_aep::import::LossCategory;
-use effectcraft_keyframe::{Gradient, Value};
-use effectcraft_project::{Layer, LayerSource, Project, PropGroup};
+use add_effect_aep::import::LossCategory;
+use add_effect_keyframe::{Gradient, Value};
+use add_effect_project::{Layer, LayerSource, Project, PropGroup};
 
-fn shape_layer(p: &Project, r: &effectcraft_aep::import::ImportResult) -> Layer {
+fn shape_layer(p: &Project, r: &add_effect_aep::import::ImportResult) -> Layer {
     let (_, c) = comp(p, r, "C");
     c.layers.iter().find(|l| matches!(l.source, LayerSource::Shape)).cloned().expect("a shape layer")
 }

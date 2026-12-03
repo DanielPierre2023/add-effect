@@ -3,22 +3,22 @@
 //! colour map and Reshape's correspondence points (Effect Controls buttons and viewer handles).
 //! Each edit goes through `prop.set` and undoes in one step.
 
-use effectcraft_engine::Session;
-use effectcraft_engine::keyframe::Value as KV;
-use effectcraft_engine::project::{LayerId, Node, PropGroup};
-use effectcraft_ui_egui::EffectcraftApp;
-use effectcraft_ui_egui::dock::PanelKind;
-use effectcraft_ui_egui::dock::WorkspaceExt as _;
+use add_effect_engine::Session;
+use add_effect_engine::keyframe::Value as KV;
+use add_effect_engine::project::{LayerId, Node, PropGroup};
+use add_effect_ui_egui::AddEffectApp;
+use add_effect_ui_egui::dock::PanelKind;
+use add_effect_ui_egui::dock::WorkspaceExt as _;
 use egui::{Event, Pos2, pos2};
 use egui_kittest::Harness;
 use serde_json::json;
 
-fn harness(s: Session) -> Harness<'static, EffectcraftApp> {
-    let mut app = EffectcraftApp::new(s);
+fn harness(s: Session) -> Harness<'static, AddEffectApp> {
+    let mut app = AddEffectApp::new(s);
     app.show_panel(PanelKind::EffectControls);
     app.toggle_maximize(PanelKind::EffectControls);
     let mut h =
-        Harness::builder().with_size(egui::vec2(1600.0, 1400.0)).with_context_setup(effectcraft_ui_egui::framework::install_headless).build_eframe(|_| app);
+        Harness::builder().with_size(egui::vec2(1600.0, 1400.0)).with_context_setup(add_effect_ui_egui::framework::install_headless).build_eframe(|_| app);
     h.run_steps(4);
     h
 }
@@ -33,12 +33,12 @@ fn with_effect(effect: &str) -> (Session, u64, u64) {
     (s, l, fx)
 }
 
-fn group(h: &Harness<'_, EffectcraftApp>, layer: u64, fx: u64) -> PropGroup {
+fn group(h: &Harness<'_, AddEffectApp>, layer: u64, fx: u64) -> PropGroup {
     h.state().session.active_comp().unwrap().layer(LayerId(layer)).unwrap().props.find_group(fx).unwrap().clone()
 }
 
 /// A parameter's value by its spec-id path inside the effect (`curves/rgbCurves/master`).
-fn value(h: &Harness<'_, EffectcraftApp>, layer: u64, fx: u64, path: &str) -> KV {
+fn value(h: &Harness<'_, AddEffectApp>, layer: u64, fx: u64, path: &str) -> KV {
     let g = group(h, layer, fx);
     let mut cur = &g;
     let parts: Vec<&str> = path.split('/').collect();
@@ -56,7 +56,7 @@ fn s(v: KV) -> String {
 }
 
 /// Close every parameter group of the effect except those named (and their parents).
-fn only_groups(h: &mut Harness<'_, EffectcraftApp>, layer: u64, fx: u64, keep: &[&str]) {
+fn only_groups(h: &mut Harness<'_, AddEffectApp>, layer: u64, fx: u64, keep: &[&str]) {
     fn walk(g: &PropGroup, keep: &[&str], out: &mut Vec<u64>) {
         for c in &g.children {
             if let Node::Group(sg) = c {
@@ -74,7 +74,7 @@ fn only_groups(h: &mut Harness<'_, EffectcraftApp>, layer: u64, fx: u64, keep: &
     h.run_steps(3);
 }
 
-fn rect(h: &Harness<'_, EffectcraftApp>, id: &str) -> egui::Rect {
+fn rect(h: &Harness<'_, AddEffectApp>, id: &str) -> egui::Rect {
     let e = h.state().auto.previous.iter().chain(h.state().auto.elements.iter()).find(|e| e.id == id).cloned().unwrap_or_else(|| {
         let near: Vec<String> = h
             .state()
@@ -95,7 +95,7 @@ fn at(r: egui::Rect, fx: f32, fy: f32) -> Pos2 {
 
 /// `n` clicks at `p`, one press per step as the runtime takes them (each press is its step's last
 /// pointer event): the releases are one step apart, within egui's double-click interval.
-fn click_n(h: &mut Harness<'_, EffectcraftApp>, p: Pos2, n: u32) {
+fn click_n(h: &mut Harness<'_, AddEffectApp>, p: Pos2, n: u32) {
     h.event(Event::PointerMoved(p));
     h.step();
     let button = |pressed| Event::PointerButton { pos: p, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
@@ -111,12 +111,12 @@ fn click_n(h: &mut Harness<'_, EffectcraftApp>, p: Pos2, n: u32) {
     h.run_steps(2);
 }
 
-fn click_id(h: &mut Harness<'_, EffectcraftApp>, id: &str) {
+fn click_id(h: &mut Harness<'_, AddEffectApp>, id: &str) {
     let p = rect(h, id).center();
     click_n(h, p, 1);
 }
 
-fn drag(h: &mut Harness<'_, EffectcraftApp>, from: Pos2, to: Pos2) {
+fn drag(h: &mut Harness<'_, AddEffectApp>, from: Pos2, to: Pos2) {
     h.event(Event::PointerMoved(from));
     h.step();
     h.event(Event::PointerButton { pos: from, button: egui::PointerButton::Primary, pressed: true, modifiers: Default::default() });
@@ -130,7 +130,7 @@ fn drag(h: &mut Harness<'_, EffectcraftApp>, from: Pos2, to: Pos2) {
     h.run_steps(3);
 }
 
-fn undo(h: &mut Harness<'_, EffectcraftApp>) {
+fn undo(h: &mut Harness<'_, AddEffectApp>) {
     h.state_mut().session.execute("edit.undo", json!({})).unwrap();
     h.run_steps(2);
 }
@@ -279,7 +279,7 @@ fn mesh_warp_vertices_drag_on_the_viewer() {
     assert_eq!(s(value(&h, l, fx, "mesh")), "");
     let undo_len = h.state().session.history.undo.len();
     drag(&mut h, mid, mid + egui::vec2(40.0, 0.0));
-    let mesh = effectcraft_engine::effects::parse_mesh(&s(value(&h, l, fx, "mesh")));
+    let mesh = add_effect_engine::effects::parse_mesh(&s(value(&h, l, fx, "mesh")));
     assert_eq!(mesh.len(), 9, "{mesh:?}");
     assert!(mesh[4].0 > 10.0 && mesh[4].1.abs() < 1.0, "the centre vertex moved right: {mesh:?}");
     assert!(mesh.iter().enumerate().all(|(i, o)| i == 4 || *o == (0.0, 0.0)), "{mesh:?}");
@@ -296,8 +296,8 @@ fn composition_tabs_and_scrolling_preview() {
     s.execute("file.openDemoProject", json!({})).unwrap();
     let mut h = Harness::builder()
         .with_size(egui::vec2(1600.0, 1000.0))
-        .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-        .build_eframe(|_| EffectcraftApp::new(s));
+        .with_context_setup(add_effect_ui_egui::framework::install_headless)
+        .build_eframe(|_| AddEffectApp::new(s));
     h.run_steps(4);
     let shown = h.state().session.state.active_comp.unwrap();
     // The Timeline's tab for the shown comp, and its × by its accessible name.

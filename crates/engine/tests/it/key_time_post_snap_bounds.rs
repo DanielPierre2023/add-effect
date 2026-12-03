@@ -1,7 +1,7 @@
 //! A checked comp time must remain supported after nearest-frame rounding.
-use effectcraft_engine::Session;
-use effectcraft_project::LayerId;
-use effectcraft_time::{TICKS_PER_SECOND, Tick};
+use add_effect_engine::Session;
+use add_effect_project::LayerId;
+use add_effect_time::{TICKS_PER_SECOND, Tick};
 use serde_json::{Value, json};
 
 fn project(s: &Session) -> Value {

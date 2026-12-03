@@ -12,10 +12,10 @@
 
 use std::sync::Arc;
 
-use effectcraft_media::{MediaPool, probe_bytes};
-use effectcraft_project::{AlphaMode, Footage, ItemId};
-use effectcraft_render::{FloatCurve, FootageSource};
-use effectcraft_time::Tick;
+use add_effect_media::{MediaPool, probe_bytes};
+use add_effect_project::{AlphaMode, Footage, ItemId};
+use add_effect_render::{FloatCurve, FootageSource};
+use add_effect_time::Tick;
 use exr::prelude::*;
 
 const W: usize = 37;

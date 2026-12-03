@@ -1,5 +1,5 @@
 [package]
-name = "effectcraft-interchange"
+name = "add-effect-interchange"
 description = "Premiere Pro interop through timeline interchange: Final Cut Pro 7 XML (xmeml), FCPXML, OpenTimelineIO and CMX 3600 EDL sequences to and from compositions (via filmcraft-interchange)"
 version.workspace = true
 edition.workspace = true
@@ -11,10 +11,10 @@ workspace = true
 
 [dependencies]
 craft-timeline = { workspace = true }
-effectcraft-time = { workspace = true }
-effectcraft-color = { workspace = true }
-effectcraft-keyframe = { workspace = true }
-effectcraft-project = { workspace = true }
+add-effect-time = { workspace = true }
+add-effect-color = { workspace = true }
+add-effect-keyframe = { workspace = true }
+add-effect-project = { workspace = true }
 filmcraft-interchange = { workspace = true }
 filmcraft-project = { workspace = true }
 filmcraft-media = { workspace = true }

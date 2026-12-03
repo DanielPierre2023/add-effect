@@ -2,7 +2,7 @@
 
 use std::collections::BTreeMap;
 
-use effectcraft_engine::config::ConfigStore;
+use add_effect_engine::config::ConfigStore;
 use serde::{Deserialize, Serialize};
 
 use crate::dock::{PanelKind, Workspace};

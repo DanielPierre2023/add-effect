@@ -2,11 +2,11 @@
 
 use std::sync::Arc;
 
+use add_effect_color::{BlendMode, Label};
+use add_effect_keyframe::Value;
+use add_effect_project::{AlphaMode, Comp, Footage, FootageKind, ItemId, ItemKind, LayerSource, Project, SourceLayer, build};
+use add_effect_time::{FrameRate, Tick};
 use craft_doc::{Layer as InputLayer, Outline};
-use effectcraft_color::{BlendMode, Label};
-use effectcraft_keyframe::Value;
-use effectcraft_project::{AlphaMode, Comp, Footage, FootageKind, ItemId, ItemKind, LayerSource, Project, SourceLayer, build};
-use effectcraft_time::{FrameRate, Tick};
 
 // Each source group becomes a precomposition; match the renderer's nesting limit.
 const MAX_GROUP_DEPTH: usize = 16;
@@ -26,7 +26,7 @@ pub(crate) struct Document {
 /// Metadata only: source pixels remain media and are decoded when a frame needs them, as PSD
 /// footage is. Bound the number of project items before creating their property groups.
 pub(crate) fn read(bytes: &[u8]) -> Result<Document, String> {
-    if bytes.len() as u64 > effectcraft_project::PCRAFT_MAX_INPUT {
+    if bytes.len() as u64 > add_effect_project::PCRAFT_MAX_INPUT {
         return Err("PhotoCraft bundle exceeds the 512 MiB input limit".into());
     }
     fn count(layers: &[InputLayer], depth: usize, nodes: &mut usize, pixels: &mut usize) -> Result<(), String> {
@@ -38,7 +38,7 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Document, String> {
                 return Err("PhotoCraft groups exceed 16 levels; import as Footage for the saved composite".into());
             }
             // A pass-through group collapses into its parent only this deep in the renderer.
-            if depth > effectcraft_render::MAX_COLLAPSE_DEPTH && passes_through(layer) {
+            if depth > add_effect_render::MAX_COLLAPSE_DEPTH && passes_through(layer) {
                 return Err("PhotoCraft pass-through groups exceed 13 levels; import as Footage for the saved composite".into());
             }
             *nodes += 1;
@@ -60,7 +60,7 @@ pub(crate) fn read(bytes: &[u8]) -> Result<Document, String> {
     let outline = craft_doc::outline(bytes, &craft_doc::Limits::default()).map_err(|e| e.to_string())?;
     let canvas = outline.canvas.as_ref().ok_or("not a PhotoCraft canvas")?;
     let (width, height) = (canvas.width, canvas.height);
-    if width == 0 || height == 0 || width > effectcraft_project::limits::MAX_SIZE || height > effectcraft_project::limits::MAX_SIZE {
+    if width == 0 || height == 0 || width > add_effect_project::limits::MAX_SIZE || height > add_effect_project::limits::MAX_SIZE {
         return Err(format!("PhotoCraft canvas {width} × {height} is outside the composition size limits"));
     }
     if u64::from(width) * u64::from(height) > 12 << 20 {
@@ -168,7 +168,7 @@ fn build_comp(project: &mut Project, ctx: &mut Context, name: &str, layers: &[In
             comp.layers.push(layer);
         }
     }
-    // PhotoCraft stores bottom first; EffectCraft stores the top layer first. Reverse
+    // PhotoCraft stores bottom first; ADD Effect stores the top layer first. Reverse
     // after visiting the source so preorder pixel indexes still address the original tree.
     comp.layers.reverse();
     if let Some(item) = project.item_mut(id) {

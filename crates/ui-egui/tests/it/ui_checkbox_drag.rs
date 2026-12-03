@@ -1,11 +1,11 @@
 //! #1190: the shared drag gesture also reaches real dialog controls.
-use effectcraft_engine::Session;
-use effectcraft_ui_egui::{EffectcraftApp, menus};
+use add_effect_engine::Session;
+use add_effect_ui_egui::{AddEffectApp, menus};
 use egui::{Event, Modifiers, PointerButton, Pos2, vec2};
 use egui_kittest::{Harness, kittest::Queryable as _};
 use serde_json::json;
 
-fn pointer(h: &mut Harness<'_, EffectcraftApp>, at: Pos2, pressed: Option<bool>) {
+fn pointer(h: &mut Harness<'_, AddEffectApp>, at: Pos2, pressed: Option<bool>) {
     h.event(Event::PointerMoved(at));
     h.step();
     if let Some(pressed) = pressed {
@@ -22,8 +22,8 @@ fn view_options_drag_checks_and_unchecks_neighbours() {
     session.execute("comp.new", json!({"width":32,"height":32,"duration":1})).unwrap();
     let mut h = Harness::builder()
         .with_size(vec2(1200.0, 900.0))
-        .with_context_setup(effectcraft_ui_egui::framework::install_headless)
-        .build_eframe(|_| EffectcraftApp::new(session));
+        .with_context_setup(add_effect_ui_egui::framework::install_headless)
+        .build_eframe(|_| AddEffectApp::new(session));
     h.state_mut().ui.viewer.rulers = false;
     h.state_mut().ui.viewer.guides = true;
     h.state_mut().ui.viewer.grid = false;

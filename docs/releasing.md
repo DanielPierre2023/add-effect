@@ -1,15 +1,30 @@
-# Releasing EffectCraft
+# Releasing ADD Effect
+
+**ADD Effect** (ADD Individual Solutions Ltd's fork of EffectCraft) has one workflow,
+[`.github/workflows/build.yml`](../.github/workflows/build.yml). On every pull request and push it
+builds the Windows x64 installer (MSI) and portable zip and runs `cargo xtask ci` on Linux. On
+`main`, once both pass, it publishes a GitHub Release `v<version>` with
+`add-effect-<version>-windows-x64.msi`, `add-effect-<version>-windows-x64-portable.zip` and
+`SHA256SUMS.txt`, unless that tag already exists. To ship a release, bump the version
+(`cargo xtask version set <version>`, below) in a pull request and merge it. The files are not
+code-signed yet. ADD Launcher and the in-app updater read these releases.
+
+The rest of this page describes EffectCraft's release process upstream (signed builds for every
+platform, the nightly channel), kept for a later sync. Its workflows, signing policy and signing
+keys are storytold's and are not part of ADD Effect.
+
+## Upstream's release process
 
 Every push to the `release` branch runs [`.github/workflows/release.yml`](../.github/workflows/release.yml).
 It builds signed installers for macOS and Windows, packages for Linux and FreeBSD, and the web
 build, then creates or updates a
-**draft** GitHub Release named `EffectCraft v<version>`. Nobody sees a draft until a maintainer
+**draft** GitHub Release named `ADD Effect v<version>`. Nobody sees a draft until a maintainer
 publishes it.
 
-User-facing names say **EffectCraft**. Files, binaries and ids stay lowercase
-(`effectcraft-<version>-<platform>-<arch>.<ext>`).
+User-facing names say **ADD Effect**. Files, binaries and ids stay lowercase
+(`add-effect-<version>-<platform>-<arch>.<ext>`).
 
-## Cutting a release
+### Cutting a release
 
 1. **Bump the version** on `main`. It lives in one place, `[workspace.package] version` in the
    root `Cargo.toml`:
@@ -19,17 +34,17 @@ User-facing names say **EffectCraft**. Files, binaries and ids stay lowercase
    cargo xtask version set 0.4.0       # or 0.4.0-rc.1; updates Cargo.toml and Cargo.lock
    ```
 
-   Open a PR titled `Release: EffectCraft v0.4.0` with that change (`Cargo.toml` and our crates
+   Open a PR titled `Release: ADD Effect v0.4.0` with that change (`Cargo.toml` and our crates
    in `Cargo.lock` only) and merge it.
 2. **Check the gate.** Run `cargo xtask ci` on `main` (it runs clippy and the tests in release
    mode, as CI does), and check that `main`'s CI is green on every platform.
 3. **Push `main` to `release`** (a fast-forward): `git push origin main:release`. The `release`
    branch is protected; only maintainers can push to it. The workflow starts by itself.
 4. **Wait for the draft.** When every job is green (macOS notarization is the slow part), the
-   Releases page has a draft `EffectCraft v0.4.0`, tagged `v0.4.0` on the pushed commit, with
+   Releases page has a draft `ADD Effect v0.4.0`, tagged `v0.4.0` on the pushed commit, with
    every artifact and `SHA256SUMS.txt`. Its notes are generated from the merged PRs.
 5. **Check it.** Download an installer or two, check them against `SHA256SUMS.txt`, and run
-   `effectcraft --version` / `effectcraft-cli --version`. Read the job summaries: a `::warning::`
+   `add-effect --version` / `add-effect-cli --version`. Read the job summaries: a `::warning::`
    means a signing secret was missing and that artifact is unsigned.
 6. **Publish** the draft in the GitHub UI (or `gh release edit v0.4.0 --draft=false --latest`),
    with a short *Highlights* section above the generated notes. Publishing creates the `v0.4.0`
@@ -48,23 +63,23 @@ any other branch (`gh workflow run release.yml --ref <branch>`), it is a dry run
 sign nothing (Linux, Flatpak, FreeBSD, web) build and check everything, the macOS and Windows
 jobs are refused by the environment's branch rule, and no draft release is made.
 
-## Release-ref nightly preparation
+### Release-ref nightly preparation
 
-The Windows, Linux and macOS preparation for the isolated `EffectCraft Nightly` channel is
-documented in [`nightly-release-preparation.md`](nightly-release-preparation.md). The producer
+The Windows, Linux and macOS preparation for the isolated `ADD Effect Nightly` channel is
+documented upstream in `docs/nightly-release-preparation.md`. The producer
 (`nightly.yml`, default branch) and the signer (`nightly-sign.yml`, `release`) keep only their exact
 context guards: they run when one of the reviewed manual actors dispatches them, never on a schedule,
-and the v3 policy is installed at [`.github/nightly-signing-policy.json`](../.github/nightly-signing-policy.json).
+and the v3 policy is installed upstream at `.github/nightly-signing-policy.json`.
 Stable `release.yml`, its schedule, tags, concurrency, environment values and environment rules are
 unchanged.
 
 Every Linux Nightly format starts the GUI through the Nightly profile
 (`--launch-profile nightly-v1 --profile-root <dir> --`), so its settings, logs, plug-ins, recovery
 and caches are its own: the deb/rpm wrapper, the AppImage `AppRun`, the Flatpak wrapper, the Arch
-launcher and the `effectcraft` launcher inside the flat Nightly tar (the GUI beside it is
-`effectcraft-bin`). A wrapper answers `--version`/`-V` first, and passes an already-selected profile
+launcher and the `add-effect` launcher inside the flat Nightly tar (the GUI beside it is
+`add-effect-bin`). A wrapper answers `--version`/`-V` first, and passes an already-selected profile
 through, because after the injected `--` either would be a file name. The Nightly Flatpak is the one
-sandbox whose own instance id (`ai.storyteller.effectcraft.nightly`) may carry a profile.
+sandbox whose own instance id (`com.addindividualsolutions.add-effect.nightly`) may carry a profile.
 
 Initial installation **and later signer/policy updates** ride an already-intended reviewed stable
 release sync, with an appropriate version/build state. Every release-branch push may rebuild or
@@ -78,21 +93,21 @@ service compromise affects **both** channels: stop the nightly workflows, notify
 maintainers privately, and have the identity's owner revoke/rotate it and assess already-signed
 packages.
 
-## What gets built
+### What gets built
 
 | Platform | Artifacts | Built on |
 |---|---|---|
-| macOS 11+ (universal: Apple silicon and Intel) | `effectcraft-<v>-macos-universal.dmg`, `effectcraft-cli-<v>-macos-universal.zip` | `macos-15` |
-| Windows 10+ x64 | `effectcraft-<v>-windows-x64.msi`, `effectcraft-<v>-windows-x64-portable.zip` | `windows-latest` |
-| Windows 10+ x86 (32-bit) | `effectcraft-<v>-windows-x86.msi`, `effectcraft-<v>-windows-x86-portable.zip` | `windows-latest` |
-| Windows 11 ARM64 | `effectcraft-<v>-windows-arm64.msi`, `effectcraft-<v>-windows-arm64-portable.zip` | cross-compiled on `windows-latest` |
-| Linux x86_64 | `effectcraft-<v>-linux-x86_64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04` |
-| Linux aarch64 | `effectcraft-<v>-linux-aarch64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04-arm` |
-| Linux riscv64 | `effectcraft-<v>-linux-riscv64.tar.gz` | cross-compiled on `ubuntu-24.04` (CLI smoke-tested under QEMU) |
-| Linux AppImage updates | `effectcraft-<v>-linux-{x86_64,aarch64}.AppImage.zsync` | with the AppImages |
-| Flatpak x86_64, aarch64 | `effectcraft-<v>-linux-{x86_64,aarch64}.flatpak` (the Linux tarball, repackaged) | `ubuntu-24.04`, `ubuntu-24.04-arm` |
-| FreeBSD 14+ x86_64 | `effectcraft-<v>-freebsd-x86_64.tar.gz` | a FreeBSD 14.3 VM on `ubuntu-latest` |
-| Web | `effectcraft-web-<v>.zip` (a static site; see [web.md](web.md)) | `ubuntu-latest` |
+| macOS 11+ (universal: Apple silicon and Intel) | `add-effect-<v>-macos-universal.dmg`, `add-effect-cli-<v>-macos-universal.zip` | `macos-15` |
+| Windows 10+ x64 | `add-effect-<v>-windows-x64.msi`, `add-effect-<v>-windows-x64-portable.zip` | `windows-latest` |
+| Windows 10+ x86 (32-bit) | `add-effect-<v>-windows-x86.msi`, `add-effect-<v>-windows-x86-portable.zip` | `windows-latest` |
+| Windows 11 ARM64 | `add-effect-<v>-windows-arm64.msi`, `add-effect-<v>-windows-arm64-portable.zip` | cross-compiled on `windows-latest` |
+| Linux x86_64 | `add-effect-<v>-linux-x86_64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04` |
+| Linux aarch64 | `add-effect-<v>-linux-aarch64.{AppImage,deb,rpm,tar.gz}` | `ubuntu-22.04-arm` |
+| Linux riscv64 | `add-effect-<v>-linux-riscv64.tar.gz` | cross-compiled on `ubuntu-24.04` (CLI smoke-tested under QEMU) |
+| Linux AppImage updates | `add-effect-<v>-linux-{x86_64,aarch64}.AppImage.zsync` | with the AppImages |
+| Flatpak x86_64, aarch64 | `add-effect-<v>-linux-{x86_64,aarch64}.flatpak` (the Linux tarball, repackaged) | `ubuntu-24.04`, `ubuntu-24.04-arm` |
+| FreeBSD 14+ x86_64 | `add-effect-<v>-freebsd-x86_64.tar.gz` | a FreeBSD 14.3 VM on `ubuntu-latest` |
+| Web | `add-effect-web-<v>.zip` (a static site; see [web.md](web.md)) | `ubuntu-latest` |
 
 The ARM64 MSI is installed and run on ARM64 hardware by
 [`windows-arm64.yml`](../.github/workflows/windows-arm64.yml).
@@ -101,20 +116,20 @@ The MSI's setup wizard ([`installer-ui.wxs`](../packaging/windows/installer-ui.w
 choose the install folder; upgrades and repairs reuse it, and `INSTALLFOLDER="..."` picks it for a
 silent (`/qn`) install. [`packaging-lint.yml`](../.github/workflows/packaging-lint.yml) install-tests
 that with stub binaries ([`test-msi.ps1`](../packaging/windows/test-msi.ps1)): a custom folder,
-an upgrade that keeps it, a repair, uninstall, and the all-users default folder (`Program Files\ArtCraft\EffectCraft`). The wizard pages
+an upgrade that keeps it, a repair, uninstall, and the all-users default folder (`Program Files\ADD\ADD Effect`). The wizard pages
 themselves are checked by hand.
 
-The portable zip ships [`portable.txt`](../packaging/windows/portable.txt) beside `effectcraft.exe`.
-That marker (or an `EffectCraft.portable` file) switches on portable mode: the settings folder
-(preferences, shortcuts, recovery files, logs, plug-ins) becomes `EffectCraftData\` next to the
-exe instead of `%APPDATA%\EffectCraft`. If that folder isn't writable the app logs a warning and
+The portable zip ships [`portable.txt`](../packaging/windows/portable.txt) beside `add-effect.exe`.
+That marker (or an `AddEffect.portable` file) switches on portable mode: the settings folder
+(preferences, shortcuts, recovery files, logs, plug-ins) becomes `AddEffectData\` next to the
+exe instead of `%APPDATA%\ADD Effect`. If that folder isn't writable the app logs a warning and
 uses `%APPDATA%`. The MSI has no marker. The logic is in `crates/host/src/app_dirs.rs` and works
-the same on macOS and Linux; `EFFECTCRAFT_CONFIG_DIR` still wins over it.
+the same on macOS and Linux; `ADD_EFFECT_CONFIG_DIR` still wins over it.
 
-Every binary reports its version: `effectcraft --version`, `effectcraft-cli --version` and
-*Help › About EffectCraft*.
+Every binary reports its version: `add-effect --version`, `add-effect-cli --version` and
+*Help › About ADD Effect*.
 
-### Linux: the glibc baseline
+#### Linux: the glibc baseline
 
 Linux binaries link against the glibc of the machine that builds them and need at least that
 version wherever they run. The release builds on the oldest GitHub-hosted image,
@@ -123,37 +138,37 @@ RHEL 10. Building on a newer image would silently raise that floor. `packaging/l
 builds the AppImage, `.deb`, `.rpm` and tarball; the workflow then runs the AppImage's
 `--version` as a smoke test.
 
-### Linux: riscv64
+#### Linux: riscv64
 
 GitHub has no RISC-V runners, so the `linux-riscv64` job cross-compiles on `ubuntu-24.04` for
 `riscv64gc-unknown-linux-gnu`, against riscv64 libraries (X11/Wayland/GL, ALSA) from
 ports.ubuntu.com. It ships the tarball only, needs glibc 2.39 (Ubuntu 24.04+, Debian 13+), and runs
-`effectcraft-cli --version` under `qemu-riscv64` as a smoke test. `package.sh` cross-compiles when
+`add-effect-cli --version` under `qemu-riscv64` as a smoke test. `package.sh` cross-compiles when
 `CROSS_ARCH`, `CROSS_TARGET` and `CROSS_COMPILE` are set (see its header).
 
-### Linux: AppImage updates and Flatpak
+#### Linux: AppImage updates and Flatpak
 
 Each AppImage embeds update information
-(`gh-releases-zsync|storytold|effectcraft|latest|effectcraft-*-linux-<arch>.AppImage.zsync`), and
+(`gh-releases-zsync|storytold|add-effect|latest|add-effect-*-linux-<arch>.AppImage.zsync`), and
 the `.zsync` file published beside it lets [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate)
 and AppImageLauncher fetch only the changed blocks from the newest published (non-pre-release)
 version. `package.sh` writes the `.zsync` when `zsyncmake` (the `zsync` package) is installed; the
 workflow checks both.
 
 The `.flatpak` bundles repackage the Linux job's tarball with
-`packaging/linux/flatpak-bundle.sh` and `packaging/linux/flatpak/ai.storyteller.effectcraft.bundle.yml`
-(no Rust build inside flatpak-builder), then install the bundle and run `effectcraft-cli --version`
-in the sandbox. `ai.storyteller.effectcraft.yml` is the from-source manifest for Flathub; packaging
+`packaging/linux/flatpak-bundle.sh` and `packaging/linux/flatpak/com.addindividualsolutions.add-effect.bundle.yml`
+(no Rust build inside flatpak-builder), then install the bundle and run `add-effect-cli --version`
+in the sandbox. `com.addindividualsolutions.add-effect.yml` is the from-source manifest for Flathub; packaging
 lint keeps the runtime and sandbox permissions of the two identical.
 
-### FreeBSD
+#### FreeBSD
 
 GitHub has no FreeBSD runners, so the job builds in a FreeBSD 14.3 VM
 (`vmactions/freebsd-vm`, pinned by commit) with the packages
 [`freebsd.yml`](../.github/workflows/freebsd.yml) uses, and `packaging/freebsd/package.sh` makes a
-`/usr/local`-style tarball: `tar -xzf effectcraft-<v>-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
+`/usr/local`-style tarball: `tar -xzf add-effect-<v>-freebsd-x86_64.tar.gz --strip-components 1 -C /usr/local`.
 
-## Signing
+### Signing
 
 The macOS and Windows jobs and the draft-release job run in the `release` environment, which only
 the `release` branch can use and which holds the signing secrets. The jobs that sign nothing run

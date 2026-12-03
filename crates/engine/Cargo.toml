@@ -1,6 +1,6 @@
 [package]
-name = "effectcraft-engine"
-description = "The EffectCraft engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
+name = "add-effect-engine"
+description = "The ADD Effect engine: session, undo history, editor state and the command registry every frontend (UI, CLI, control channel, MCP) dispatches through"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -12,26 +12,26 @@ workspace = true
 [dependencies]
 craft-doc = { workspace = true }
 craft-docpath = { workspace = true }
-effectcraft-time = { workspace = true }
-effectcraft-geom = { workspace = true }
-effectcraft-color = { workspace = true }
-effectcraft-keyframe = { workspace = true }
-effectcraft-project = { workspace = true }
-effectcraft-raster = { workspace = true }
-effectcraft-path = { workspace = true }
-effectcraft-text = { workspace = true }
-effectcraft-effects = { workspace = true }
-effectcraft-render = { workspace = true }
-effectcraft-segment = { workspace = true }
-effectcraft-track = { workspace = true }
-effectcraft-model = { workspace = true }
-effectcraft-lottie = { workspace = true }
-effectcraft-interchange = { workspace = true }
-effectcraft-psd = { workspace = true }
-effectcraft-aep = { workspace = true }
+add-effect-time = { workspace = true }
+add-effect-geom = { workspace = true }
+add-effect-color = { workspace = true }
+add-effect-keyframe = { workspace = true }
+add-effect-project = { workspace = true }
+add-effect-raster = { workspace = true }
+add-effect-path = { workspace = true }
+add-effect-text = { workspace = true }
+add-effect-effects = { workspace = true }
+add-effect-render = { workspace = true }
+add-effect-segment = { workspace = true }
+add-effect-track = { workspace = true }
+add-effect-model = { workspace = true }
+add-effect-lottie = { workspace = true }
+add-effect-interchange = { workspace = true }
+add-effect-psd = { workspace = true }
+add-effect-aep = { workspace = true }
 kurbo = { workspace = true }
-effectcraft-svg = { workspace = true }
-effectcraft-pdf = { workspace = true }
+add-effect-svg = { workspace = true }
+add-effect-pdf = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = "0.10"
@@ -44,11 +44,11 @@ web-time = { workspace = true }
 exr = { workspace = true }
 
 [dev-dependencies]
-effectcraft-media = { workspace = true }
+add-effect-media = { workspace = true }
 
 # Native file identity and SAM 2 inference; browsers keep the built-in engines.
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 memory-stats = { workspace = true }
 same-file = { workspace = true }
 tempfile = { workspace = true }
-effectcraft-sam2 = { workspace = true }
+add-effect-sam2 = { workspace = true }

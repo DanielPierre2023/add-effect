@@ -5,13 +5,13 @@ use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Condvar, Mutex, OnceLock};
 
-use effectcraft_project::{AlphaMode, Footage, FootageKind, ItemId};
-use effectcraft_raster::channels3d::AuxNeed;
-use effectcraft_raster::{Image, Px};
-use effectcraft_render::disk_cache::Frame8;
-use effectcraft_render::reads::{FileStamp, ReadFile, ReadFiles, ReadLog};
-use effectcraft_render::{FloatCurve, FootageSource};
-use effectcraft_time::{FrameRate, TICKS_PER_SECOND, Tick};
+use add_effect_project::{AlphaMode, Footage, FootageKind, ItemId};
+use add_effect_raster::channels3d::AuxNeed;
+use add_effect_raster::{Image, Px};
+use add_effect_render::disk_cache::Frame8;
+use add_effect_render::reads::{FileStamp, ReadFile, ReadFiles, ReadLog};
+use add_effect_render::{FloatCurve, FootageSource};
+use add_effect_time::{FrameRate, TICKS_PER_SECOND, Tick};
 use image::metadata::Orientation;
 
 use crate::convert::{AlphaOp, dynamic_to_image, frame_to_image_in, frame_to_image_scaled, frame_to_rgba8, turned};
@@ -113,7 +113,7 @@ struct Entry {
     files: Arc<ReadFiles>,
     stamp: u64,
     bytes: usize,
-    /// When it was last used, for the memory accountant ([`effectcraft_render::memory::tick`]).
+    /// When it was last used, for the memory accountant ([`add_effect_render::memory::tick`]).
     used: u64,
     /// What decoding it took, in microseconds (a typical cost when not timed).
     cost_us: u64,
@@ -174,7 +174,7 @@ impl Lru {
         self.order.remove(&e.stamp);
         self.clock += 1;
         e.stamp = self.clock;
-        e.used = effectcraft_render::memory::tick();
+        e.used = add_effect_render::memory::tick();
         self.order.insert(e.stamp, k.clone());
         Some((e.img.clone(), e.files.clone()))
     }
@@ -186,9 +186,9 @@ impl Lru {
     /// typical cost).
     fn insert_took(&mut self, k: Key, img: Pixels, files: Arc<ReadFiles>, budget: usize, took: Option<u64>) {
         let bytes = img.bytes() + 64;
-        let cost_us = took.map_or_else(|| effectcraft_render::memory::default_cost(bytes, effectcraft_render::memory::DEFAULT_FRAME_US_PER_MB), |t| t.max(1));
+        let cost_us = took.map_or_else(|| add_effect_render::memory::default_cost(bytes, add_effect_render::memory::DEFAULT_FRAME_US_PER_MB), |t| t.max(1));
         self.clock += 1;
-        let used = effectcraft_render::memory::tick();
+        let used = add_effect_render::memory::tick();
         if let Some(old) = self.map.insert(k.clone(), Entry { img, files, stamp: self.clock, bytes, used, cost_us }) {
             self.order.remove(&old.stamp);
             self.bytes -= old.bytes;
@@ -331,7 +331,7 @@ struct Recent {
     bytes: usize,
     /// The frame cache's clock when it was kept.
     stamp: u64,
-    /// When it was kept ([`effectcraft_render::memory::tick`]).
+    /// When it was kept ([`add_effect_render::memory::tick`]).
     used: u64,
 }
 
@@ -382,7 +382,7 @@ impl CacheState {
             return;
         }
         let stamp = self.lru.clock;
-        self.recent.push_back(Recent { key, img, files, bytes, stamp, used: effectcraft_render::memory::tick() });
+        self.recent.push_back(Recent { key, img, files, bytes, stamp, used: add_effect_render::memory::tick() });
         self.trim_recent(budget);
     }
 
@@ -658,7 +658,7 @@ struct Inner {
     files: Mutex<HashMap<String, Arc<[u8]>>>,
     /// Parsed 3D models by path (`None`: failed to load; not retried until `forget`), with the
     /// files read for them (the model's and the resources it names).
-    models: Mutex<HashMap<String, (Option<Arc<effectcraft_model::Model>>, Arc<ReadFiles>)>>,
+    models: Mutex<HashMap<String, (Option<Arc<add_effect_model::Model>>, Arc<ReadFiles>)>>,
     /// Decoded animated GIFs and WebPs by path, loaded by the first caller while the others wait (an
     /// `Err` is not retried until `forget`).
     gifs: Mutex<HashMap<Arc<str>, GifSlot>>,
@@ -762,7 +762,7 @@ struct Loc {
 /// picture that never comes.
 struct Owner<'a> {
     inner: &'a Inner,
-    /// When the decode started ([`effectcraft_render::memory::tick`]: what it took is the frame's
+    /// When the decode started ([`add_effect_render::memory::tick`]: what it took is the frame's
     /// cost to the memory accountant).
     started: u64,
     key: Key,
@@ -789,7 +789,7 @@ impl Drop for Owner<'_> {
             && !c.stale(&self.key.path, self.generation)
         {
             if self.as_asked {
-                let took = effectcraft_render::memory::tick().saturating_sub(self.started);
+                let took = add_effect_render::memory::tick().saturating_sub(self.started);
                 let mut key = self.key.clone();
                 // (asked as 8-bit levels but not 8-bit: kept as the float frame it is, which the
                 // renderer asks for next)
@@ -809,7 +809,7 @@ impl Drop for Owner<'_> {
         drop(c);
         *lock(&self.flight.outcome) = Some(outcome);
         self.flight.ready.notify_all();
-        effectcraft_render::memory::Accountant::global().note_growth(grown);
+        add_effect_render::memory::Accountant::global().note_growth(grown);
     }
 }
 
@@ -820,11 +820,11 @@ impl MediaPool {
     }
 
     /// A pool whose frame cache holds at most `bytes` of decoded frames, in the common memory
-    /// budget ([`effectcraft_render::memory::Accountant`]).
+    /// budget ([`add_effect_render::memory::Accountant`]).
     pub fn with_budget(bytes: usize) -> Self {
         let pool = Self::unregistered(bytes);
-        let holder: Arc<dyn effectcraft_render::memory::MemoryHolder> = pool.inner.clone();
-        effectcraft_render::memory::Accountant::global().register(&holder);
+        let holder: Arc<dyn add_effect_render::memory::MemoryHolder> = pool.inner.clone();
+        add_effect_render::memory::Accountant::global().register(&holder);
         pool
     }
 
@@ -879,7 +879,7 @@ impl MediaPool {
 
     /// The frame cache as the memory accountant sees it (tests).
     #[cfg(test)]
-    pub(crate) fn memory_holder(&self) -> Arc<dyn effectcraft_render::memory::MemoryHolder> {
+    pub(crate) fn memory_holder(&self) -> Arc<dyn add_effect_render::memory::MemoryHolder> {
         self.inner.clone()
     }
 
@@ -1172,7 +1172,7 @@ impl MediaPool {
             return Ok((*img).clone());
         }
         let (tw, th) = (((w as f64 * s).round() as u32).max(1), ((h as f64 * s).round() as u32).max(1));
-        Ok(effectcraft_raster::resample(&img, tw, th))
+        Ok(add_effect_raster::resample(&img, tw, th))
     }
 }
 
@@ -1182,7 +1182,7 @@ impl Inner {
     }
 
     /// A 3D model file and its sibling resources (buffers, textures, MTL files), parsed once.
-    fn model(&self, path: &str) -> Option<Arc<effectcraft_model::Model>> {
+    fn model(&self, path: &str) -> Option<Arc<add_effect_model::Model>> {
         let found = lock(&self.models).get(path).cloned();
         if let Some((m, files)) = found {
             reads::note_all(&files);
@@ -1195,7 +1195,7 @@ impl Inner {
                     let p = craft_docpath::resolve_absolute(uri, Some(std::path::Path::new(path))).ok()?;
                     self.read(&p.to_string_lossy()).ok().map(|b| b.to_vec())
                 };
-                effectcraft_model::load(path, &bytes, &resolve).map_err(|e| e.to_string())
+                add_effect_model::load(path, &bytes, &resolve).map_err(|e| e.to_string())
             })
         });
         let m = match loaded {
@@ -1549,8 +1549,7 @@ impl Inner {
         let flight = Arc::new(Flight { generation, ..Flight::default() });
         c.inflight.insert(source.key.clone(), flight.clone());
         drop(c);
-        let mut owner =
-            Owner { inner: self, started: effectcraft_render::memory::tick(), key: source.key.clone(), flight, as_asked, generation, outcome: None };
+        let mut owner = Owner { inner: self, started: add_effect_render::memory::tick(), key: source.key.clone(), flight, as_asked, generation, outcome: None };
         let (decoded, files) = self.run_decode(&source, footage);
         let files = Arc::new(files);
         reads::note_all(&files);
@@ -1600,7 +1599,7 @@ impl Inner {
         }
         let grown = c.held_bytes().saturating_sub(had);
         drop(c);
-        effectcraft_render::memory::Accountant::global().note_growth(grown);
+        add_effect_render::memory::Accountant::global().note_growth(grown);
         img
     }
 
@@ -1691,7 +1690,7 @@ impl Inner {
         if w == 0 || h == 0 || smaller || (w, h) == (img.width, img.height) {
             return img;
         }
-        Arc::new(effectcraft_raster::resample(&img, w, h))
+        Arc::new(add_effect_raster::resample(&img, w, h))
     }
 
     /// Decode `loc`'s picture ([`Inner::decode_source`]) on the decode threads
@@ -1874,7 +1873,7 @@ impl Inner {
 /// The decoded frames in the common memory budget (#3271, #3298): each frame is worth what
 /// decoding it took, per byte; the whole stills kept to resample other sizes shortly after
 /// ([`CacheState::recent`]) are worth nothing.
-impl effectcraft_render::memory::MemoryHolder for Inner {
+impl add_effect_render::memory::MemoryHolder for Inner {
     fn name(&self) -> &'static str {
         "footage frames"
     }
@@ -1885,8 +1884,8 @@ impl effectcraft_render::memory::MemoryHolder for Inner {
     /// frames (#3271: whichever was used last goes first); a whole still is kept for a moment
     /// only, to resample other sizes, so it is offered as worth nothing. Recycled buffers of
     /// frames dropped go before either, at no cost.
-    fn oldest(&self) -> Option<effectcraft_render::memory::Candidate> {
-        use effectcraft_render::memory::Candidate;
+    fn oldest(&self) -> Option<add_effect_render::memory::Candidate> {
+        use add_effect_render::memory::Candidate;
         let c = lock(&self.cache);
         if let Some(b) = c.lru.spare.last() {
             return Some(Candidate { used: 0, bytes: b.len().saturating_mul(std::mem::size_of::<Px>()).max(1), cost_us: 0, protected: false });
@@ -1933,7 +1932,7 @@ impl FootageSource for MediaPool {
     fn set_conform_folder(&self, folder: Option<std::path::PathBuf>) {
         MediaPool::set_conform_folder(self, folder);
     }
-    fn model(&self, _item: ItemId, footage: &Footage) -> Option<Arc<effectcraft_model::Model>> {
+    fn model(&self, _item: ItemId, footage: &Footage) -> Option<Arc<add_effect_model::Model>> {
         if footage.missing || footage.kind != FootageKind::Model {
             return None;
         }
@@ -1993,14 +1992,14 @@ impl FootageSource for MediaPool {
     }
 
     fn problem(&self, footage: &Footage) -> Option<String> {
-        if footage.missing || (footage.kind != FootageKind::Video && !effectcraft_render::is_vector_footage(footage)) {
+        if footage.missing || (footage.kind != FootageKind::Video && !add_effect_render::is_vector_footage(footage)) {
             return None;
         }
         lock(&self.inner.problems).get(footage.path.as_str()).cloned()
     }
 
     fn vector_frame(&self, _item: ItemId, footage: &Footage, scale: f64) -> Option<Arc<Image>> {
-        if footage.missing || !effectcraft_render::is_vector_footage(footage) {
+        if footage.missing || !add_effect_render::is_vector_footage(footage) {
             return None;
         }
         let bytes = self.inner.read(&footage.path).ok()?;
@@ -2029,15 +2028,15 @@ impl FootageSource for MediaPool {
         wanted.learned.clear();
     }
 
-    fn set_localizer(&self, config: Option<effectcraft_render::LocalizeConfig>) {
+    fn set_localizer(&self, config: Option<add_effect_render::LocalizeConfig>) {
         crate::localize::configure(config);
     }
 
-    fn localize_status(&self) -> Option<effectcraft_render::LocalizeReport> {
+    fn localize_status(&self) -> Option<add_effect_render::LocalizeReport> {
         crate::localize::status()
     }
 
-    fn set_disk_cache(&self, cache: Option<Arc<effectcraft_render::disk_cache::DiskCache>>) {
+    fn set_disk_cache(&self, cache: Option<Arc<add_effect_render::disk_cache::DiskCache>>) {
         crate::exr_planes::set_disk_cache(cache.as_ref());
     }
 
@@ -2052,17 +2051,17 @@ impl FootageSource for MediaPool {
 
     /// Every channel, the picture's too (no render asks for that: renders ask for what their
     /// effects read, [`FootageSource::aux_for`]).
-    fn aux(&self, _item: ItemId, footage: &Footage, t: Tick) -> Option<Arc<effectcraft_raster::AuxChannels>> {
+    fn aux(&self, _item: ItemId, footage: &Footage, t: Tick) -> Option<Arc<add_effect_raster::AuxChannels>> {
         let path = self.aux_path(footage, t)?;
         crate::exr_planes::every_channel(&path, &self.inner.exr_source(&path))
     }
 
-    fn aux_names(&self, _item: ItemId, footage: &Footage, t: Tick) -> Option<Arc<effectcraft_raster::AuxChannels>> {
+    fn aux_names(&self, _item: ItemId, footage: &Footage, t: Tick) -> Option<Arc<add_effect_raster::AuxChannels>> {
         let path = self.aux_path(footage, t)?;
         crate::exr_planes::names(&path, &self.inner.exr_source(&path))
     }
 
-    fn aux_for(&self, _item: ItemId, footage: &Footage, t: Tick, need: &AuxNeed) -> Option<Arc<effectcraft_raster::AuxChannels>> {
+    fn aux_for(&self, _item: ItemId, footage: &Footage, t: Tick, need: &AuxNeed) -> Option<Arc<add_effect_raster::AuxChannels>> {
         let path = self.aux_path(footage, t)?;
         {
             let mut wanted = lock(&self.inner.aux_footage);
@@ -2720,7 +2719,7 @@ mod tests {
                 None => assert_eq!(img.data, whole.data),
                 Some((w, h)) => {
                     assert_eq!((img.width, img.height), (w, h));
-                    assert_eq!(img.data, effectcraft_raster::resample(&whole, w, h).data, "{w}×{h} as decoded alone");
+                    assert_eq!(img.data, add_effect_raster::resample(&whole, w, h).data, "{w}×{h} as decoded alone");
                 }
             }
         }
@@ -2742,8 +2741,8 @@ mod tests {
         let viewer = at((8, 4));
         let thumb = at((4, 2));
         assert_eq!(pool.stats().decodes, 1, "the thumbnail did not decode the file again");
-        assert_eq!(viewer.data, effectcraft_raster::resample(&whole, 8, 4).data);
-        assert_eq!(thumb.data, effectcraft_raster::resample(&whole, 4, 2).data, "as decoded alone");
+        assert_eq!(viewer.data, add_effect_raster::resample(&whole, 8, 4).data);
+        assert_eq!(thumb.data, add_effect_raster::resample(&whole, 4, 2).data, "as decoded alone");
         assert!(lock(&pool.inner.cache).lru.map.keys().all(|k| k.size != (0, 0)), "the whole picture is not in the frame cache");
         // Forgetting the file forgets its whole picture too.
         pool.forget("/plate.exr");

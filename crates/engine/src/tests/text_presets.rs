@@ -1,9 +1,9 @@
 //! Animation presets that hold text animators (#2530): an animator is saved whole and made again
 //! on the layer it is applied to, with its keys at the playhead.
 
-use effectcraft_keyframe::{Keyframe, Value as KV};
-use effectcraft_project::{LayerId, PropGroup};
-use effectcraft_time::Tick;
+use add_effect_keyframe::{Keyframe, Value as KV};
+use add_effect_project::{LayerId, PropGroup};
+use add_effect_time::Tick;
 use serde_json::{Value, json};
 
 use crate::Session;

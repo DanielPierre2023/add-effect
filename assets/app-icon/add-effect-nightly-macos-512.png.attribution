@@ -1,0 +1,8 @@
+asset:        add-effect-nightly-macos-512.png
+title:        ADD Effect Nightly app icon, add-effect-nightly-macos-512.png
+author:       ADD Individual Solutions Ltd
+source:       original work
+license:      MIT OR Apache-2.0
+license-file: assets/app-icon/LICENSE.txt
+added:        2026-12-02 by ADD Individual Solutions Ltd
+notes:        Rendered from add-effect.svg / add-effect-small.svg with rsvg-convert by packaging/icons.sh (Nightly: the tile in #02015C).

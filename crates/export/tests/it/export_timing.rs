@@ -2,12 +2,12 @@
 
 use std::sync::{Arc, Mutex};
 
-use effectcraft_color::Label;
-use effectcraft_export::render_queue::{OutputFormat, OutputModule, RenderLog, RenderSettings, TimeSpan};
-use effectcraft_export::{Job, JobOptions, Sink, export};
-use effectcraft_project::{Comp, ItemId, ItemKind, LayerSource, Project, Solid, build};
-use effectcraft_render::NoFootage;
-use effectcraft_time::{FrameRate, Tick};
+use add_effect_color::Label;
+use add_effect_export::render_queue::{OutputFormat, OutputModule, RenderLog, RenderSettings, TimeSpan};
+use add_effect_export::{Job, JobOptions, Sink, export};
+use add_effect_project::{Comp, ItemId, ItemKind, LayerSource, Project, Solid, build};
+use add_effect_render::NoFootage;
+use add_effect_time::{FrameRate, Tick};
 
 fn project() -> (Project, ItemId) {
     let mut p = Project::default();
@@ -138,7 +138,7 @@ fn a_failed_export_logs_its_timing_line_too() {
 /// folder, so opening the output file fails; the log next to it names the writing stage.
 #[test]
 fn a_failed_write_keeps_its_time_in_the_log() {
-    use effectcraft_export::render_queue::WebmVideoCodec;
+    use add_effect_export::render_queue::WebmVideoCodec;
     let (p, cid) = project();
     let settings = RenderSettings { time_span: TimeSpan::LengthOfComp, ..Default::default() };
     let dir = tempfile::tempdir().expect("temp dir");
@@ -186,7 +186,7 @@ fn a_failed_write_keeps_its_time_in_the_log() {
 
 #[test]
 fn a_stopped_export_has_a_summary_without_a_frame_count() {
-    let t = effectcraft_export::render_queue::RenderTiming {
+    let t = add_effect_export::render_queue::RenderTiming {
         wall_seconds: 2.0,
         render_seconds: 1.5,
         renderer: "Software Rendering (x)".into(),

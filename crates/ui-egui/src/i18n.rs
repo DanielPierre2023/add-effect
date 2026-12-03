@@ -1,25 +1,25 @@
-//! Menu labels for EffectCraft's own engine tree in each translated language. Commands remain
+//! Menu labels for ADD Effect's own engine tree in each translated language. Commands remain
 //! locale-independent. A command plus its source label distinguishes parameterised entries (e.g.
 //! blend modes). Empty command keys identify submenus. Dynamic filenames, user names and effect
 //! plug-in names remain verbatim; these catalogs only translate the fixed menu tree.
 
-use crate::EffectcraftApp;
+use crate::AddEffectApp;
 
 /// Effect names, keyed by effect id (#821).
 pub(crate) mod effects;
 /// Translations for the panels, tooltips and dialogs below the menu bar (see the module docs).
 pub(crate) mod ui;
-use effectcraft_engine::menus::{MenuEntry, MenuNode};
+use add_effect_engine::menus::{MenuEntry, MenuNode};
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) use ui::catalog_characters;
 pub(crate) use ui::{set_current, tr, tr_args};
 
 /// Every language with a catalog, in the order Settings ▸ General ▸ Language lists them.
-const CATALOG_CODES: [&str; 13] = ["cs", "de", "es", "fr", "pl", "pt-br", "sv", "ru", "uk", "ka", "ja", "zh-hans", "zh-hant"];
+const CATALOG_CODES: [&str; 14] = ["cs", "de", "es", "fr", "pl", "pt-br", "ro", "sv", "ru", "uk", "ka", "ja", "zh-hans", "zh-hant"];
 
 /// The active interface language: the stored preference when it names a catalog, otherwise `en`
 /// (English is the source of every label and needs no lookup).
-pub(crate) fn language(app: &EffectcraftApp) -> &'static str {
+pub(crate) fn language(app: &AddEffectApp) -> &'static str {
     match app.session.prefs.general.language.as_str() {
         "system" => system_language(),
         stored => code(stored),
@@ -32,57 +32,62 @@ fn code(stored: &str) -> &'static str {
 }
 
 /// The UI is in Japanese: the fast path for the menu builders.
-pub(crate) fn japanese(app: &EffectcraftApp) -> bool {
+pub(crate) fn japanese(app: &AddEffectApp) -> bool {
     language(app) == "ja"
 }
 
 /// The UI is in Simplified Chinese.
-pub(crate) fn simplified(app: &EffectcraftApp) -> bool {
+pub(crate) fn simplified(app: &AddEffectApp) -> bool {
     language(app) == "zh-hans"
 }
 
 /// The UI is in Traditional Chinese.
-pub(crate) fn traditional(app: &EffectcraftApp) -> bool {
+pub(crate) fn traditional(app: &AddEffectApp) -> bool {
     language(app) == "zh-hant"
 }
 
 /// The UI is in Ukrainian.
-pub(crate) fn ukrainian(app: &EffectcraftApp) -> bool {
+pub(crate) fn ukrainian(app: &AddEffectApp) -> bool {
     language(app) == "uk"
 }
 
 /// The UI is in Spanish.
-pub(crate) fn spanish(app: &EffectcraftApp) -> bool {
+pub(crate) fn spanish(app: &AddEffectApp) -> bool {
     language(app) == "es"
 }
 
 /// The UI is in Brazilian Portuguese.
-pub(crate) fn brazilian_portuguese(app: &EffectcraftApp) -> bool {
+pub(crate) fn brazilian_portuguese(app: &AddEffectApp) -> bool {
     language(app) == "pt-br"
 }
 
 /// The UI is in Czech.
-pub(crate) fn czech(app: &EffectcraftApp) -> bool {
+pub(crate) fn czech(app: &AddEffectApp) -> bool {
     language(app) == "cs"
 }
 
 /// The UI is in Polish.
-pub(crate) fn polish(app: &EffectcraftApp) -> bool {
+pub(crate) fn polish(app: &AddEffectApp) -> bool {
     language(app) == "pl"
 }
 
 /// The UI is in Georgian.
-pub(crate) fn georgian(app: &EffectcraftApp) -> bool {
+pub(crate) fn georgian(app: &AddEffectApp) -> bool {
     language(app) == "ka"
 }
 
 /// The UI is in Swedish.
-pub(crate) fn swedish(app: &EffectcraftApp) -> bool {
+pub(crate) fn swedish(app: &AddEffectApp) -> bool {
     language(app) == "sv"
 }
 
+/// The UI is in Romanian.
+pub(crate) fn romanian(app: &AddEffectApp) -> bool {
+    language(app) == "ro"
+}
+
 /// Settings ▸ General ▸ Language ▸ Match System: the operating system's interface language
-/// where EffectCraft has it, else English (#229), as After Effects installs in the system's
+/// where ADD Effect has it, else English (#229), as After Effects installs in the system's
 /// language. The browser build follows the locales its page passes in ([`set_system_locales`]).
 ///
 /// Test builds (this crate's unit tests, and its integration tests through the `test-support`
@@ -115,7 +120,7 @@ pub fn set_system_locales(requested: Option<String>, browser: Vec<String>) {
     let _ = SYSTEM_LOCALES.set((requested, browser));
 }
 
-/// `requested` when EffectCraft has a catalog for it, else the first of `browser` it has a
+/// `requested` when ADD Effect has a catalog for it, else the first of `browser` it has a
 /// catalog for and `drawable` accepts (English counts), else English: someone who prefers Dutch,
 /// then Czech, gets Czech.
 #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
@@ -138,9 +143,9 @@ fn web_draws(language: &str) -> bool {
     !matches!(language, "ja" | "zh-hans" | "zh-hant" | "ka")
 }
 
-/// The language EffectCraft shows for a BCP 47 locale (`ja-JP` → `ja`, `zh-Hans-CN` → `zh-hans`,
+/// The language ADD Effect shows for a BCP 47 locale (`ja-JP` → `ja`, `zh-Hans-CN` → `zh-hans`,
 /// `zh-TW` → `zh-hant`, `uk-UA` → `uk`, `es-ES` → `es`, `pt-BR` → `pt-br`, `cs-CZ` → `cs`,
-/// `ka-GE` → `ka`, `ru-RU` → `ru`, `de-AT` → `de`, `fr-CA` → `fr`, `sv-SE` → `sv`).
+/// `ka-GE` → `ka`, `ru-RU` → `ru`, `de-AT` → `de`, `fr-CA` → `fr`, `sv-SE` → `sv`, `ro-MD` → `ro`).
 fn supported(locale: Option<&str>) -> &'static str {
     let Some(locale) = locale else { return "en" };
     let mut parts = locale.split(['-', '_']);
@@ -157,6 +162,7 @@ fn supported(locale: Option<&str>) -> &'static str {
         "de" => "de",
         "fr" => "fr",
         "sv" => "sv",
+        "ro" => "ro",
         // The only Portuguese catalog: Brazil's, also for Portugal rather than English.
         "pt" => "pt-br",
         "zh" => {
@@ -171,6 +177,7 @@ fn supported(locale: Option<&str>) -> &'static str {
 /// language code: the platform names the file manager before the catalog sees the label, so the
 /// macOS row alone leaves the other two in English (#1450).
 const REVEAL_FINDER: &[(&str, &str, &str)] = &[
+    ("ro", "Afișare în Explorer", "Afișare în managerul de fișiere"),
     ("uk", "Показати у Провіднику", "Показати у файловому менеджері"),
     ("de", "Im Explorer anzeigen", "Im Dateimanager anzeigen"),
     ("cs", "Zobrazit v Průzkumníku", "Zobrazit ve správci souborů"),
@@ -185,7 +192,7 @@ const REVEAL_FINDER: &[(&str, &str, &str)] = &[
     ("ru", "Показать в Проводнике", "Показать в файловом менеджере"),
 ];
 
-pub(crate) fn label<'a>(app: &EffectcraftApp, command: &str, source: &'a str) -> &'a str {
+pub(crate) fn label<'a>(app: &AddEffectApp, command: &str, source: &'a str) -> &'a str {
     let language = language(app);
     // The engine names the platform's file manager before the catalog sees the label, so on
     // Windows and Linux the source is no longer "Finder" and the catalog's row misses. Every
@@ -228,6 +235,7 @@ fn menu_catalog(language: &str) -> Option<&'static [(&'static str, &'static str,
         "pl" => POLISH,
         "ka" => GEORGIAN,
         "sv" => SWEDISH,
+        "ro" => ROMANIAN,
         _ => return None,
     })
 }
@@ -275,7 +283,7 @@ pub(crate) fn context_item(command: &str, params: &serde_json::Value, source: &s
         .map_or_else(|| tr(source).to_string(), |(_, _, translated)| (*translated).to_string())
 }
 
-pub(crate) fn entry(app: &EffectcraftApp, e: &MenuEntry, shown: String) -> String {
+pub(crate) fn entry(app: &AddEffectApp, e: &MenuEntry, shown: String) -> String {
     // The generated Effect menu's entries label themselves with the effect's registry name; the
     // catalog replaces it with the interface language's (#821). The entry keeps its command and
     // its `{"effect": <id>}` params, so a script, an expression or the control channel is
@@ -305,6 +313,8 @@ pub(crate) fn entry(app: &EffectcraftApp, e: &MenuEntry, shown: String) -> Strin
         // A colon before the history's (untranslated) action name: "Отменить: Comp1".
         "ru" => Some(("Отменить:", "Нечего отменять", "Повторить:", "Нечего повторять")),
         "sv" => Some(("Ångra", "Det går inte att ångra", "Gör om", "Det går inte att göra om")),
+        // A colon before the history's (untranslated) action name: "Anulare: Comp1".
+        "ro" => Some(("Anulare:", "Nu se poate anula", "Refacere:", "Nu se poate reface")),
         _ => None,
     };
     match e.command.as_str() {
@@ -351,7 +361,7 @@ fn polish_assign_shortcut(source: &str, shown: &str) -> Option<String> {
     }
 }
 
-pub(crate) fn submenu(app: &EffectcraftApp, source: &str, shown: String) -> String {
+pub(crate) fn submenu(app: &AddEffectApp, source: &str, shown: String) -> String {
     match language(app) {
         "pl" => {
             if let Some(label) = polish_assign_shortcut(source, &shown) {
@@ -457,6 +467,17 @@ pub(crate) fn submenu(app: &EffectcraftApp, source: &str, shown: String) -> Stri
                 return format!("Tilldela kortkommando till 3D-vyn ”{name}”");
             }
         }
+        "ro" => {
+            if source == "Assign Shortcut to Workspace" {
+                if let Some(name) = shown.strip_prefix("Assign Shortcut to “").and_then(|s| s.strip_suffix("” Workspace")) {
+                    return format!("Atribuire comandă rapidă pentru spațiul de lucru „{name}”");
+                }
+            } else if source == "Assign Shortcut to 3D View"
+                && let Some(name) = shown.strip_prefix("Assign Shortcut to “").and_then(|s| s.strip_suffix('”'))
+            {
+                return format!("Atribuire comandă rapidă pentru vizualizarea 3D „{name}”");
+            }
+        }
         _ => {}
     }
     label(app, "", &shown).into()
@@ -467,8 +488,8 @@ pub(crate) fn submenu(app: &EffectcraftApp, source: &str, shown: String) -> Stri
 /// Chinese After Effects documentation and the catalogs the sibling Craft apps ship; see the
 /// pull request for the rows taken from #321.
 const SIMPLIFIED_CHINESE: &[(&str, &str, &str)] = &[
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "关于 EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "关于 ADD Effect..."),
     ("", "Settings...", "设置..."),
     ("app.settings", "General...", "常规..."),
     ("app.settings", "Startup & Repair...", "启动和修复..."),
@@ -487,10 +508,10 @@ const SIMPLIFIED_CHINESE: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "视频..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "脚本和表达式..."),
-    ("app.hide", "Hide EffectCraft", "隐藏 EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "隐藏 ADD Effect"),
     ("app.hideOthers", "Hide Others", "隐藏其他"),
     ("app.showAll", "Show All", "全部显示"),
-    ("app.quit", "Quit EffectCraft", "退出 EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "退出 ADD Effect"),
     ("", "File", "文件"),
     ("", "New", "新建"),
     ("file.newProject", "New Project", "新建项目"),
@@ -515,7 +536,7 @@ const SIMPLIFIED_CHINESE: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Adobe Premiere Pro 项目..."),
     ("file.importAep", "Adobe After Effects Project...", "Adobe After Effects 项目..."),
     ("file.exportAep", "Adobe After Effects Project...", "Adobe After Effects 项目..."),
-    ("file.importProject", "EffectCraft Project...", "EffectCraft 项目..."),
+    ("file.importProject", "ADD Effect Project...", "ADD Effect 项目..."),
     ("file.importPlaceholder", "Placeholder...", "占位符..."),
     ("file.importSolid", "Solid...", "纯色..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -1086,7 +1107,7 @@ const SIMPLIFIED_CHINESE: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "从路径创建空对象"),
     ("window.panel", "VR Comp Editor", "VR 合成编辑器"),
     ("", "Help", "帮助"),
-    ("help.docs", "EffectCraft Help...", "EffectCraft 帮助..."),
+    ("help.docs", "ADD Effect Help...", "ADD Effect 帮助..."),
     ("help.docs", "Scripting Help...", "脚本帮助..."),
     ("help.docs", "Expression Reference...", "表达式引用..."),
     ("help.docs", "Effect Reference...", "效果参考..."),
@@ -1097,18 +1118,15 @@ const SIMPLIFIED_CHINESE: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "系统兼容性报告..."),
     ("help.enableLogging", "Enable Logging", "启用日志记录"),
     ("help.revealLogFile", "Reveal Logging File", "显示日志记录文件"),
-    ("help.discord", "Join the ArtCraft Discord...", "加入 ArtCraft 的 Discord 社区..."),
     ("help.reportIssue", "Provide Feedback...", "提供反馈..."),
-    ("help.website", "ArtCraft Website", "ArtCraft 网站"),
-    ("help.appPage", "EffectCraft Home Page", "EffectCraft 主页"),
-    ("help.github", "EffectCraft on GitHub", "GitHub 上的 EffectCraft"),
+    ("help.github", "ADD Effect on GitHub", "GitHub 上的 ADD Effect"),
     ("file.openDemoProject", "Open Demo Project", "打开示例项目"),
 ];
 
 /// Swedish (`sv`), written from the English source.
 const SWEDISH: &[(&str, &str, &str)] = &[
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "Om EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "Om ADD Effect..."),
     ("", "Settings...", "Inställningar..."),
     ("app.settings", "General...", "Allmänt..."),
     ("app.settings", "Startup & Repair...", "Start och reparation..."),
@@ -1127,10 +1145,10 @@ const SWEDISH: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Video..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Skript och uttryck..."),
-    ("app.hide", "Hide EffectCraft", "Dölj EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "Dölj ADD Effect"),
     ("app.hideOthers", "Hide Others", "Göm övriga"),
     ("app.showAll", "Show All", "Visa alla"),
-    ("app.quit", "Quit EffectCraft", "Avsluta EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "Avsluta ADD Effect"),
     ("", "File", "Arkiv"),
     ("", "New", "Nytt"),
     ("file.newProject", "New Project", "Nytt projekt"),
@@ -1155,7 +1173,7 @@ const SWEDISH: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Adobe Premiere Pro-projekt..."),
     ("file.importAep", "Adobe After Effects Project...", "Adobe After Effects-projekt..."),
     ("file.exportAep", "Adobe After Effects Project...", "Adobe After Effects-projekt..."),
-    ("file.importProject", "EffectCraft Project...", "EffectCraft-projekt..."),
+    ("file.importProject", "ADD Effect Project...", "ADD Effect-projekt..."),
     ("file.importPlaceholder", "Placeholder...", "Platshållare..."),
     ("file.importSolid", "Solid...", "Enfärgad..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -1722,7 +1740,7 @@ const SWEDISH: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Skapa nullobjekt från banor"),
     ("window.panel", "VR Comp Editor", "VR-kompositionsredigerare"),
     ("", "Help", "Hjälp"),
-    ("help.docs", "EffectCraft Help...", "EffectCraft-hjälp..."),
+    ("help.docs", "ADD Effect Help...", "ADD Effect-hjälp..."),
     ("help.docs", "Scripting Help...", "Hjälp för skript..."),
     ("help.docs", "Expression Reference...", "Uttrycksreferens..."),
     ("help.docs", "Effect Reference...", "Effektreferens..."),
@@ -1733,11 +1751,8 @@ const SWEDISH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Systemkompatibilitetsrapport..."),
     ("help.enableLogging", "Enable Logging", "Aktivera loggning"),
     ("help.revealLogFile", "Reveal Logging File", "Visa loggfil"),
-    ("help.discord", "Join the ArtCraft Discord...", "Gå med i ArtCraft på Discord..."),
     ("help.reportIssue", "Provide Feedback...", "Ge återkoppling..."),
-    ("help.website", "ArtCraft Website", "ArtCrafts webbplats"),
-    ("help.appPage", "EffectCraft Home Page", "EffectCrafts startsida"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft på GitHub"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect på GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Öppna demoprojekt"),
     ("", "Recent Script Files", "Senaste skriptfiler"),
     ("layer.newPrimitive", "3D Primitive...", "3D-primitiv..."),
@@ -1749,8 +1764,8 @@ const SWEDISH: &[(&str, &str, &str)] = &[
 /// entry per fixed menu row of the engine's menu tree, mirroring `SIMPLIFIED_CHINESE` in the
 /// vocabulary the sibling Craft apps' zh-hant catalogs use.
 const TRADITIONAL_CHINESE: &[(&str, &str, &str)] = &[
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "關於 EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "關於 ADD Effect..."),
     ("", "Settings...", "設定..."),
     ("app.settings", "General...", "一般..."),
     ("app.settings", "Startup & Repair...", "啟動和修復..."),
@@ -1769,10 +1784,10 @@ const TRADITIONAL_CHINESE: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "視訊..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "指令碼和運算式..."),
-    ("app.hide", "Hide EffectCraft", "隱藏 EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "隱藏 ADD Effect"),
     ("app.hideOthers", "Hide Others", "隱藏其他"),
     ("app.showAll", "Show All", "全部顯示"),
-    ("app.quit", "Quit EffectCraft", "結束 EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "結束 ADD Effect"),
     ("", "File", "檔案"),
     ("", "New", "新增"),
     ("file.newProject", "New Project", "新增專案"),
@@ -1797,7 +1812,7 @@ const TRADITIONAL_CHINESE: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Adobe Premiere Pro 專案..."),
     ("file.importAep", "Adobe After Effects Project...", "Adobe After Effects 專案..."),
     ("file.exportAep", "Adobe After Effects Project...", "Adobe After Effects 專案..."),
-    ("file.importProject", "EffectCraft Project...", "EffectCraft 專案..."),
+    ("file.importProject", "ADD Effect Project...", "ADD Effect 專案..."),
     ("file.importPlaceholder", "Placeholder...", "預留位置..."),
     ("file.importSolid", "Solid...", "純色..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -2368,7 +2383,7 @@ const TRADITIONAL_CHINESE: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "從路徑建立空物件"),
     ("window.panel", "VR Comp Editor", "VR 合成編輯器"),
     ("", "Help", "說明"),
-    ("help.docs", "EffectCraft Help...", "EffectCraft 說明..."),
+    ("help.docs", "ADD Effect Help...", "ADD Effect 說明..."),
     ("help.docs", "Scripting Help...", "指令碼說明..."),
     ("help.docs", "Expression Reference...", "運算式參考..."),
     ("help.docs", "Effect Reference...", "效果參考..."),
@@ -2379,17 +2394,14 @@ const TRADITIONAL_CHINESE: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "系統相容性報告..."),
     ("help.enableLogging", "Enable Logging", "啟用日誌記錄"),
     ("help.revealLogFile", "Reveal Logging File", "顯示日誌檔案"),
-    ("help.discord", "Join the ArtCraft Discord...", "加入 ArtCraft 的 Discord 社群..."),
     ("help.reportIssue", "Provide Feedback...", "提供意見..."),
-    ("help.website", "ArtCraft Website", "ArtCraft 網站"),
-    ("help.appPage", "EffectCraft Home Page", "EffectCraft 首頁"),
-    ("help.github", "EffectCraft on GitHub", "GitHub 上的 EffectCraft"),
+    ("help.github", "ADD Effect on GitHub", "GitHub 上的 ADD Effect"),
     ("file.openDemoProject", "Open Demo Project", "開啟範例專案"),
 ];
 
 const JAPANESE: &[(&str, &str, &str)] = &[
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "EffectCraftについて..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "ADD Effectについて..."),
     ("", "Settings...", "設定..."),
     ("app.settings", "General...", "一般..."),
     ("app.settings", "Startup & Repair...", "起動と修復..."),
@@ -2408,10 +2420,10 @@ const JAPANESE: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "ビデオ..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "スクリプトとエクスプレッション..."),
-    ("app.hide", "Hide EffectCraft", "EffectCraftを隠す"),
+    ("app.hide", "Hide ADD Effect", "ADD Effectを隠す"),
     ("app.hideOthers", "Hide Others", "ほかを隠す"),
     ("app.showAll", "Show All", "すべてを表示"),
-    ("app.quit", "Quit EffectCraft", "EffectCraftを終了"),
+    ("app.quit", "Quit ADD Effect", "ADD Effectを終了"),
     ("", "File", "ファイル"),
     ("", "New", "新規"),
     ("file.newProject", "New Project", "新規プロジェクト"),
@@ -2439,7 +2451,7 @@ const JAPANESE: &[(&str, &str, &str)] = &[
     ("file.importPlaceholder", "Placeholder...", "プレースホルダー..."),
     ("file.importSolid", "Solid...", "平面..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
-    ("file.importProject", "EffectCraft Project...", "EffectCraftプロジェクト..."),
+    ("file.importProject", "ADD Effect Project...", "ADD Effectプロジェクト..."),
     ("file.importVanishingPoint", "Vanishing Point (.vpe)...", "Vanishing Point (.vpe)..."),
     ("essential.importTemplate", "Essential Graphics Template...", "エッセンシャルグラフィックステンプレート..."),
     ("", "Import Recent Footage", "最近使用したフッテージを読み込み"),
@@ -3007,7 +3019,7 @@ const JAPANESE: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "パスからヌルを作成"),
     ("window.panel", "VR Comp Editor", "VRコンポジションエディター"),
     ("", "Help", "ヘルプ"),
-    ("help.docs", "EffectCraft Help...", "EffectCraftヘルプ..."),
+    ("help.docs", "ADD Effect Help...", "ADD Effectヘルプ..."),
     ("help.docs", "Scripting Help...", "スクリプトヘルプ..."),
     ("help.docs", "Expression Reference...", "エクスプレッションリファレンス..."),
     ("help.docs", "Effect Reference...", "エフェクトリファレンス..."),
@@ -3018,11 +3030,8 @@ const JAPANESE: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "システム互換性レポート..."),
     ("help.enableLogging", "Enable Logging", "ログ記録を有効化"),
     ("help.revealLogFile", "Reveal Logging File", "ログファイルを表示"),
-    ("help.discord", "Join the ArtCraft Discord...", "ArtCraft Discordに参加..."),
     ("help.reportIssue", "Provide Feedback...", "フィードバックを送信..."),
-    ("help.website", "ArtCraft Website", "ArtCraftウェブサイト"),
-    ("help.appPage", "EffectCraft Home Page", "EffectCraftホームページ"),
-    ("help.github", "EffectCraft on GitHub", "GitHubのEffectCraft"),
+    ("help.github", "ADD Effect on GitHub", "GitHubのADD Effect"),
     ("file.openDemoProject", "Open Demo Project", "デモプロジェクトを開く"),
 ];
 
@@ -3030,8 +3039,8 @@ const JAPANESE: &[(&str, &str, &str)] = &[
 /// Ukrainian motion-graphics vocabulary. Product names and technical identifiers stay verbatim.
 /// The (command, source) keys match the other catalogs; no proprietary localization was used.
 const UKRAINIAN: &[(&str, &str, &str)] = &[
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "Про EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "Про ADD Effect..."),
     ("", "Settings...", "Налаштування..."),
     ("app.settings", "General...", "Загальні..."),
     ("app.settings", "Startup & Repair...", "Запуск і відновлення..."),
@@ -3050,10 +3059,10 @@ const UKRAINIAN: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Відео..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Скрипти та вирази..."),
-    ("app.hide", "Hide EffectCraft", "Приховати EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "Приховати ADD Effect"),
     ("app.hideOthers", "Hide Others", "Приховати решту"),
     ("app.showAll", "Show All", "Показати все"),
-    ("app.quit", "Quit EffectCraft", "Вийти з EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "Вийти з ADD Effect"),
     ("", "File", "Файл"),
     ("", "New", "Створити"),
     ("file.newProject", "New Project", "Новий проєкт"),
@@ -3078,7 +3087,7 @@ const UKRAINIAN: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Проєкт Adobe Premiere Pro..."),
     ("file.importAep", "Adobe After Effects Project...", "Проєкт Adobe After Effects..."),
     ("file.exportAep", "Adobe After Effects Project...", "Проєкт Adobe After Effects..."),
-    ("file.importProject", "EffectCraft Project...", "Проєкт EffectCraft..."),
+    ("file.importProject", "ADD Effect Project...", "Проєкт ADD Effect..."),
     ("file.importPlaceholder", "Placeholder...", "Заповнювач..."),
     ("file.importSolid", "Solid...", "Суцільний колір..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -3649,7 +3658,7 @@ const UKRAINIAN: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Створення нульових об’єктів із контурів"),
     ("window.panel", "VR Comp Editor", "Редактор композицій VR"),
     ("", "Help", "Довідка"),
-    ("help.docs", "EffectCraft Help...", "Довідка EffectCraft..."),
+    ("help.docs", "ADD Effect Help...", "Довідка ADD Effect..."),
     ("help.docs", "Scripting Help...", "Довідка зі скриптів..."),
     ("help.docs", "Expression Reference...", "Довідник виразів..."),
     ("help.docs", "Effect Reference...", "Довідник ефектів..."),
@@ -3660,11 +3669,8 @@ const UKRAINIAN: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Звіт про сумісність системи..."),
     ("help.enableLogging", "Enable Logging", "Увімкнути журналювання"),
     ("help.revealLogFile", "Reveal Logging File", "Показати файл журналу"),
-    ("help.discord", "Join the ArtCraft Discord...", "Приєднатися до Discord ArtCraft..."),
     ("help.reportIssue", "Provide Feedback...", "Надіслати відгук..."),
-    ("help.website", "ArtCraft Website", "Вебсайт ArtCraft"),
-    ("help.appPage", "EffectCraft Home Page", "Домашня сторінка EffectCraft"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft на GitHub"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect на GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Відкрити демонстраційний проєкт"),
 ];
 
@@ -3673,8 +3679,8 @@ const UKRAINIAN: &[(&str, &str, &str)] = &[
 /// Wording follows Adobe's Spanish After Effects documentation (helpx.adobe.com/es) where it
 /// names the feature, and macOS Spanish for the app menu.
 const SPANISH: &[(&str, &str, &str)] = &[
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "Acerca de EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "Acerca de ADD Effect..."),
     ("", "Settings...", "Ajustes..."),
     ("app.settings", "General...", "General..."),
     ("app.settings", "Startup & Repair...", "Inicio y reparación..."),
@@ -3693,10 +3699,10 @@ const SPANISH: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Vídeo..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Scripts y expresiones..."),
-    ("app.hide", "Hide EffectCraft", "Ocultar EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "Ocultar ADD Effect"),
     ("app.hideOthers", "Hide Others", "Ocultar otros"),
     ("app.showAll", "Show All", "Mostrar todo"),
-    ("app.quit", "Quit EffectCraft", "Salir de EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "Salir de ADD Effect"),
     ("", "File", "Archivo"),
     ("", "New", "Nuevo"),
     ("file.newProject", "New Project", "Nuevo proyecto"),
@@ -3721,7 +3727,7 @@ const SPANISH: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Proyecto de Adobe Premiere Pro..."),
     ("file.importAep", "Adobe After Effects Project...", "Proyecto de Adobe After Effects..."),
     ("file.exportAep", "Adobe After Effects Project...", "Proyecto de Adobe After Effects..."),
-    ("file.importProject", "EffectCraft Project...", "Proyecto de EffectCraft..."),
+    ("file.importProject", "ADD Effect Project...", "Proyecto de ADD Effect..."),
     ("file.importPlaceholder", "Placeholder...", "Marcador de posición..."),
     ("file.importSolid", "Solid...", "Sólido..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -4292,7 +4298,7 @@ const SPANISH: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Crear nulos a partir de trazados"),
     ("window.panel", "VR Comp Editor", "Editor de composición de RV"),
     ("", "Help", "Ayuda"),
-    ("help.docs", "EffectCraft Help...", "Ayuda de EffectCraft..."),
+    ("help.docs", "ADD Effect Help...", "Ayuda de ADD Effect..."),
     ("help.docs", "Scripting Help...", "Ayuda de scripts..."),
     ("help.docs", "Expression Reference...", "Referencia de expresiones..."),
     ("help.docs", "Effect Reference...", "Referencia de efectos..."),
@@ -4303,19 +4309,16 @@ const SPANISH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Informe de compatibilidad del sistema..."),
     ("help.enableLogging", "Enable Logging", "Habilitar registro"),
     ("help.revealLogFile", "Reveal Logging File", "Mostrar archivo de registro"),
-    ("help.discord", "Join the ArtCraft Discord...", "Unirse al Discord de ArtCraft..."),
     ("help.reportIssue", "Provide Feedback...", "Enviar comentarios..."),
-    ("help.website", "ArtCraft Website", "Sitio web de ArtCraft"),
-    ("help.appPage", "EffectCraft Home Page", "Página de inicio de EffectCraft"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft en GitHub"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect en GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Abrir proyecto de demostración"),
 ];
 
 /// Brazilian Portuguese: the same (command, English label) keys as `JAPANESE`, one entry
 /// per fixed menu row of the engine's menu tree.
 const PORTUGUESE: &[(&str, &str, &str)] = &[
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "Sobre o EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "Sobre o ADD Effect..."),
     ("", "Settings...", "Configurações..."),
     ("app.settings", "General...", "Geral..."),
     ("app.settings", "Startup & Repair...", "Inicialização e reparo..."),
@@ -4334,10 +4337,10 @@ const PORTUGUESE: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Vídeo..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Scripts e expressões..."),
-    ("app.hide", "Hide EffectCraft", "Ocultar EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "Ocultar ADD Effect"),
     ("app.hideOthers", "Hide Others", "Ocultar outros"),
     ("app.showAll", "Show All", "Mostrar tudo"),
-    ("app.quit", "Quit EffectCraft", "Sair do EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "Sair do ADD Effect"),
     ("", "File", "Arquivo"),
     ("", "New", "Novo"),
     ("file.newProject", "New Project", "Novo projeto"),
@@ -4362,7 +4365,7 @@ const PORTUGUESE: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Projeto do Adobe Premiere Pro..."),
     ("file.importAep", "Adobe After Effects Project...", "Projeto do Adobe After Effects..."),
     ("file.exportAep", "Adobe After Effects Project...", "Projeto do Adobe After Effects..."),
-    ("file.importProject", "EffectCraft Project...", "Projeto do EffectCraft..."),
+    ("file.importProject", "ADD Effect Project...", "Projeto do ADD Effect..."),
     ("file.importPlaceholder", "Placeholder...", "Espaço reservado..."),
     ("file.importSolid", "Solid...", "Sólido..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -4933,7 +4936,7 @@ const PORTUGUESE: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Criar nulls a partir de caminhos"),
     ("window.panel", "VR Comp Editor", "Editor de composição VR"),
     ("", "Help", "Ajuda"),
-    ("help.docs", "EffectCraft Help...", "Ajuda do EffectCraft..."),
+    ("help.docs", "ADD Effect Help...", "Ajuda do ADD Effect..."),
     ("help.docs", "Scripting Help...", "Ajuda de scripting..."),
     ("help.docs", "Expression Reference...", "Referência de expressões..."),
     ("help.docs", "Effect Reference...", "Referência de efeitos..."),
@@ -4944,11 +4947,8 @@ const PORTUGUESE: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Relatório de compatibilidade do sistema..."),
     ("help.enableLogging", "Enable Logging", "Ativar registro em log"),
     ("help.revealLogFile", "Reveal Logging File", "Revelar arquivo de log"),
-    ("help.discord", "Join the ArtCraft Discord...", "Entrar no Discord do ArtCraft..."),
     ("help.reportIssue", "Provide Feedback...", "Enviar comentários..."),
-    ("help.website", "ArtCraft Website", "Site do ArtCraft"),
-    ("help.appPage", "EffectCraft Home Page", "Página inicial do EffectCraft"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft no GitHub"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect no GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Abrir projeto de demonstração"),
 ];
 
@@ -4963,8 +4963,8 @@ const RUSSIAN: &[(&str, &str, &str)] = &[
     ("", "Side", "Боковая грань"),
     ("", "Back", "Задняя грань"),
     ("layer.addTextAnimator", "Color", "Цвет"),
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "О EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "О ADD Effect..."),
     ("", "Settings...", "Настройки..."),
     ("app.settings", "General...", "Общие..."),
     ("app.settings", "Startup & Repair...", "Запуск и восстановление..."),
@@ -4983,10 +4983,10 @@ const RUSSIAN: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Видео..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Скрипты и выражения..."),
-    ("app.hide", "Hide EffectCraft", "Скрыть EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "Скрыть ADD Effect"),
     ("app.hideOthers", "Hide Others", "Скрыть остальные"),
     ("app.showAll", "Show All", "Показать все"),
-    ("app.quit", "Quit EffectCraft", "Выйти из EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "Выйти из ADD Effect"),
     ("", "File", "Файл"),
     ("", "New", "Создать"),
     ("file.newProject", "New Project", "Новый проект"),
@@ -5011,7 +5011,7 @@ const RUSSIAN: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Проект Adobe Premiere Pro..."),
     ("file.importAep", "Adobe After Effects Project...", "Проект Adobe After Effects..."),
     ("file.exportAep", "Adobe After Effects Project...", "Проект Adobe After Effects..."),
-    ("file.importProject", "EffectCraft Project...", "Проект EffectCraft..."),
+    ("file.importProject", "ADD Effect Project...", "Проект ADD Effect..."),
     ("file.importPlaceholder", "Placeholder...", "Заполнитель..."),
     ("file.importSolid", "Solid...", "Сплошной цвет..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -5576,7 +5576,7 @@ const RUSSIAN: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Создание нулевых объектов из контуров"),
     ("window.panel", "VR Comp Editor", "Редактор VR-композиций"),
     ("", "Help", "Справка"),
-    ("help.docs", "EffectCraft Help...", "Справка EffectCraft..."),
+    ("help.docs", "ADD Effect Help...", "Справка ADD Effect..."),
     ("help.docs", "Scripting Help...", "Справка по скриптам..."),
     ("help.docs", "Expression Reference...", "Справочник по выражениям..."),
     ("help.docs", "Effect Reference...", "Справочник по эффектам..."),
@@ -5587,11 +5587,8 @@ const RUSSIAN: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Отчет о совместимости системы..."),
     ("help.enableLogging", "Enable Logging", "Включить ведение журнала"),
     ("help.revealLogFile", "Reveal Logging File", "Показать файл журнала"),
-    ("help.discord", "Join the ArtCraft Discord...", "Присоединяйтесь к Discord ArtCraft..."),
     ("help.reportIssue", "Provide Feedback...", "Оставить отзыв..."),
-    ("help.website", "ArtCraft Website", "Сайт ArtCraft"),
-    ("help.appPage", "EffectCraft Home Page", "Главная страница EffectCraft"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft на GitHub"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect на GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Открыть демонстрационный проект"),
 ];
 
@@ -5604,8 +5601,8 @@ const FRENCH: &[(&str, &str, &str)] = &[
     ("", "Side", "Côté"),
     ("", "Back", "Arrière"),
     ("layer.addTextAnimator", "Color", "Couleur"),
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "À propos d’EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "À propos d’ADD Effect..."),
     ("", "Settings...", "Préférences..."),
     ("app.settings", "General...", "Général..."),
     ("app.settings", "Startup & Repair...", "Démarrage et réparation..."),
@@ -5624,10 +5621,10 @@ const FRENCH: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Vidéo..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Scripts et expressions..."),
-    ("app.hide", "Hide EffectCraft", "Masquer EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "Masquer ADD Effect"),
     ("app.hideOthers", "Hide Others", "Masquer les autres"),
     ("app.showAll", "Show All", "Tout afficher"),
-    ("app.quit", "Quit EffectCraft", "Quitter EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "Quitter ADD Effect"),
     ("", "File", "Fichier"),
     ("", "New", "Nouveau"),
     ("file.newProject", "New Project", "Nouveau projet"),
@@ -5652,7 +5649,7 @@ const FRENCH: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Projet Adobe Premiere Pro..."),
     ("file.importAep", "Adobe After Effects Project...", "Projet Adobe After Effects..."),
     ("file.exportAep", "Adobe After Effects Project...", "Projet Adobe After Effects..."),
-    ("file.importProject", "EffectCraft Project...", "Projet EffectCraft..."),
+    ("file.importProject", "ADD Effect Project...", "Projet ADD Effect..."),
     ("file.importPlaceholder", "Placeholder...", "Espace réservé..."),
     ("file.importSolid", "Solid...", "Solide..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -6217,7 +6214,7 @@ const FRENCH: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Créer des nuls à partir des tracés"),
     ("window.panel", "VR Comp Editor", "Éditeur de composition VR"),
     ("", "Help", "Aide"),
-    ("help.docs", "EffectCraft Help...", "Aide EffectCraft..."),
+    ("help.docs", "ADD Effect Help...", "Aide ADD Effect..."),
     ("help.docs", "Scripting Help...", "Aide sur les scripts..."),
     ("help.docs", "Expression Reference...", "Référence des expressions..."),
     ("help.docs", "Effect Reference...", "Référence des effets..."),
@@ -6228,11 +6225,8 @@ const FRENCH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Rapport de compatibilité du système..."),
     ("help.enableLogging", "Enable Logging", "Activer la journalisation"),
     ("help.revealLogFile", "Reveal Logging File", "Révéler le fichier journal"),
-    ("help.discord", "Join the ArtCraft Discord...", "Rejoindre le Discord ArtCraft..."),
     ("help.reportIssue", "Provide Feedback...", "Envoyer des commentaires..."),
-    ("help.website", "ArtCraft Website", "Site web ArtCraft"),
-    ("help.appPage", "EffectCraft Home Page", "Page d’accueil EffectCraft"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft sur GitHub"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect sur GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Ouvrir le projet de démonstration"),
 ];
 
@@ -6245,8 +6239,8 @@ const GERMAN: &[(&str, &str, &str)] = &[
     ("", "Side", "Seite"),
     ("", "Back", "Rückseite"),
     ("layer.addTextAnimator", "Color", "Farbe"),
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "Über EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "Über ADD Effect..."),
     ("", "Settings...", "Voreinstellungen..."),
     ("app.settings", "General...", "Allgemein..."),
     ("app.settings", "Startup & Repair...", "Start und Reparatur..."),
@@ -6265,10 +6259,10 @@ const GERMAN: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Video..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Skripting und Ausdrücke..."),
-    ("app.hide", "Hide EffectCraft", "EffectCraft ausblenden"),
+    ("app.hide", "Hide ADD Effect", "ADD Effect ausblenden"),
     ("app.hideOthers", "Hide Others", "Andere ausblenden"),
     ("app.showAll", "Show All", "Alle einblenden"),
-    ("app.quit", "Quit EffectCraft", "EffectCraft beenden"),
+    ("app.quit", "Quit ADD Effect", "ADD Effect beenden"),
     ("", "File", "Datei"),
     ("", "New", "Neu"),
     ("file.newProject", "New Project", "Neues Projekt"),
@@ -6293,7 +6287,7 @@ const GERMAN: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Adobe Premiere Pro-Projekt..."),
     ("file.importAep", "Adobe After Effects Project...", "Adobe After Effects-Projekt..."),
     ("file.exportAep", "Adobe After Effects Project...", "Adobe After Effects-Projekt..."),
-    ("file.importProject", "EffectCraft Project...", "EffectCraft-Projekt..."),
+    ("file.importProject", "ADD Effect Project...", "ADD Effect-Projekt..."),
     ("file.importPlaceholder", "Placeholder...", "Platzhalter..."),
     ("file.importSolid", "Solid...", "Farbfläche..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -6858,7 +6852,7 @@ const GERMAN: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Null-Objekte aus Pfaden erstellen"),
     ("window.panel", "VR Comp Editor", "VR-Kompositionseditor"),
     ("", "Help", "Hilfe"),
-    ("help.docs", "EffectCraft Help...", "EffectCraft-Hilfe..."),
+    ("help.docs", "ADD Effect Help...", "ADD Effect-Hilfe..."),
     ("help.docs", "Scripting Help...", "Hilfe zu Skripts..."),
     ("help.docs", "Expression Reference...", "Ausdrucksreferenz..."),
     ("help.docs", "Effect Reference...", "Effektreferenz..."),
@@ -6869,11 +6863,8 @@ const GERMAN: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Bericht zur Systemkompatibilität..."),
     ("help.enableLogging", "Enable Logging", "Protokollierung aktivieren"),
     ("help.revealLogFile", "Reveal Logging File", "Protokolldatei anzeigen"),
-    ("help.discord", "Join the ArtCraft Discord...", "ArtCraft-Discord beitreten..."),
     ("help.reportIssue", "Provide Feedback...", "Feedback senden..."),
-    ("help.website", "ArtCraft Website", "ArtCraft-Website"),
-    ("help.appPage", "EffectCraft Home Page", "EffectCraft-Startseite"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft auf GitHub"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect auf GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Demoprojekt öffnen"),
 ];
 
@@ -6886,8 +6877,8 @@ const POLISH: &[(&str, &str, &str)] = &[
     ("", "Side", "Bok"),
     ("", "Back", "Tył"),
     ("layer.addTextAnimator", "Color", "Kolor"),
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "O programie EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "O programie ADD Effect..."),
     ("", "Settings...", "Ustawienia..."),
     ("app.settings", "General...", "Ogólne..."),
     ("app.settings", "Startup & Repair...", "Uruchamianie i naprawa..."),
@@ -6906,10 +6897,10 @@ const POLISH: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Wideo..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Skrypty i wyrażenia..."),
-    ("app.hide", "Hide EffectCraft", "Ukryj EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "Ukryj ADD Effect"),
     ("app.hideOthers", "Hide Others", "Ukryj pozostałe"),
     ("app.showAll", "Show All", "Pokaż wszystko"),
-    ("app.quit", "Quit EffectCraft", "Zakończ EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "Zakończ ADD Effect"),
     ("", "File", "Plik"),
     ("", "New", "Nowy"),
     ("file.newProject", "New Project", "Nowy projekt"),
@@ -6934,7 +6925,7 @@ const POLISH: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Projekt Adobe Premiere Pro..."),
     ("file.importAep", "Adobe After Effects Project...", "Projekt Adobe After Effects..."),
     ("file.exportAep", "Adobe After Effects Project...", "Projekt Adobe After Effects..."),
-    ("file.importProject", "EffectCraft Project...", "Projekt EffectCraft..."),
+    ("file.importProject", "ADD Effect Project...", "Projekt ADD Effect..."),
     ("file.importPlaceholder", "Placeholder...", "Element zastępczy..."),
     ("file.importSolid", "Solid...", "Plansza..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -7496,7 +7487,7 @@ const POLISH: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Utwórz obiekty zerowe ze ścieżek"),
     ("window.panel", "VR Comp Editor", "Edytor kompozycji VR"),
     ("", "Help", "Pomoc"),
-    ("help.docs", "EffectCraft Help...", "Pomoc EffectCraft..."),
+    ("help.docs", "ADD Effect Help...", "Pomoc ADD Effect..."),
     ("help.docs", "Scripting Help...", "Pomoc dotycząca skryptów..."),
     ("help.docs", "Expression Reference...", "Dokumentacja wyrażeń..."),
     ("help.docs", "Effect Reference...", "Dokumentacja efektów..."),
@@ -7507,11 +7498,8 @@ const POLISH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Raport zgodności systemu..."),
     ("help.enableLogging", "Enable Logging", "Włącz rejestrowanie"),
     ("help.revealLogFile", "Reveal Logging File", "Pokaż plik dziennika"),
-    ("help.discord", "Join the ArtCraft Discord...", "Dołącz do Discorda ArtCraft..."),
     ("help.reportIssue", "Provide Feedback...", "Prześlij opinię..."),
-    ("help.website", "ArtCraft Website", "Witryna ArtCraft"),
-    ("help.appPage", "EffectCraft Home Page", "Strona główna EffectCraft"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft w serwisie GitHub"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect w serwisie GitHub"),
     ("file.openDemoProject", "Open Demo Project", "Otwórz projekt demonstracyjny"),
     ("", "Recent Script Files", "Ostatnie pliki skryptów"),
     ("layer.newPrimitive", "3D Primitive...", "Bryła podstawowa 3D..."),
@@ -7524,8 +7512,8 @@ const CZECH: &[(&str, &str, &str)] = &[
     ("", "Side", "Boční strana"),
     ("", "Back", "Zadní strana"),
     ("layer.addTextAnimator", "Color", "Barva"),
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "O aplikaci EffectCraft..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "O aplikaci ADD Effect..."),
     ("", "Settings...", "Nastavení..."),
     ("app.settings", "General...", "Obecné..."),
     ("app.settings", "Startup & Repair...", "Spuštění a oprava..."),
@@ -7544,10 +7532,10 @@ const CZECH: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "Video..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "Skripty a výrazy..."),
-    ("app.hide", "Hide EffectCraft", "Skrýt EffectCraft"),
+    ("app.hide", "Hide ADD Effect", "Skrýt ADD Effect"),
     ("app.hideOthers", "Hide Others", "Skrýt ostatní"),
     ("app.showAll", "Show All", "Zobrazit vše"),
-    ("app.quit", "Quit EffectCraft", "Ukončit EffectCraft"),
+    ("app.quit", "Quit ADD Effect", "Ukončit ADD Effect"),
     ("", "File", "Soubor"),
     ("", "New", "Nový"),
     ("file.newProject", "New Project", "Nový projekt"),
@@ -7572,7 +7560,7 @@ const CZECH: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Projekt Adobe Premiere Pro..."),
     ("file.importAep", "Adobe After Effects Project...", "Projekt Adobe After Effects..."),
     ("file.exportAep", "Adobe After Effects Project...", "Projekt Adobe After Effects..."),
-    ("file.importProject", "EffectCraft Project...", "Projekt EffectCraft..."),
+    ("file.importProject", "ADD Effect Project...", "Projekt ADD Effect..."),
     ("file.importPlaceholder", "Placeholder...", "Zástupný záznam..."),
     ("file.importSolid", "Solid...", "Plná vrstva..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -8138,7 +8126,7 @@ const CZECH: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "Vytvořit prázdné objekty z cest"),
     ("window.panel", "VR Comp Editor", "Editor kompozice VR"),
     ("", "Help", "Nápověda"),
-    ("help.docs", "EffectCraft Help...", "Nápověda k EffectCraft..."),
+    ("help.docs", "ADD Effect Help...", "Nápověda k ADD Effect..."),
     ("help.docs", "Scripting Help...", "Nápověda ke skriptování..."),
     ("help.docs", "Expression Reference...", "Referenční příručka výrazů..."),
     ("help.docs", "Effect Reference...", "Referenční příručka efektů..."),
@@ -8149,11 +8137,8 @@ const CZECH: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "Zpráva o kompatibilitě systému..."),
     ("help.enableLogging", "Enable Logging", "Povolit protokolování"),
     ("help.revealLogFile", "Reveal Logging File", "Zobrazit soubor protokolu"),
-    ("help.discord", "Join the ArtCraft Discord...", "Připojit se na Discord ArtCraft..."),
     ("help.reportIssue", "Provide Feedback...", "Poskytnout zpětnou vazbu..."),
-    ("help.website", "ArtCraft Website", "Web ArtCraft"),
-    ("help.appPage", "EffectCraft Home Page", "Domovská stránka EffectCraft"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft na GitHubu"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect na GitHubu"),
     ("file.openDemoProject", "Open Demo Project", "Otevřít ukázkový projekt"),
 ];
 
@@ -8162,8 +8147,8 @@ const CZECH: &[(&str, &str, &str)] = &[
 /// the other Craft apps' Georgian catalogs (შრე, საკვანძო კადრი, კომპოზიცია, ნიღაბი); commands are
 /// verbal nouns (შენახვა, გახსნა) and Georgian has no capital letters.
 const GEORGIAN: &[(&str, &str, &str)] = &[
-    ("", "EffectCraft", "EffectCraft"),
-    ("app.about", "About EffectCraft...", "EffectCraft-ის შესახებ..."),
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "ADD Effect-ის შესახებ..."),
     ("", "Settings...", "პარამეტრები..."),
     ("app.settings", "General...", "ზოგადი..."),
     ("app.settings", "Startup & Repair...", "გაშვება და აღდგენა..."),
@@ -8182,10 +8167,10 @@ const GEORGIAN: &[(&str, &str, &str)] = &[
     ("app.settings", "Video...", "ვიდეო..."),
     ("app.settings", "3D...", "3D..."),
     ("app.settings", "Scripting & Expressions...", "სკრიპტები და ექსპრესიები..."),
-    ("app.hide", "Hide EffectCraft", "EffectCraft-ის დამალვა"),
+    ("app.hide", "Hide ADD Effect", "ADD Effect-ის დამალვა"),
     ("app.hideOthers", "Hide Others", "სხვების დამალვა"),
     ("app.showAll", "Show All", "ყველას ჩვენება"),
-    ("app.quit", "Quit EffectCraft", "EffectCraft-იდან გასვლა"),
+    ("app.quit", "Quit ADD Effect", "ADD Effect-იდან გასვლა"),
     ("", "File", "ფაილი"),
     ("", "New", "ახალი"),
     ("file.newProject", "New Project", "ახალი პროექტი"),
@@ -8210,7 +8195,7 @@ const GEORGIAN: &[(&str, &str, &str)] = &[
     ("file.importTimeline", "Adobe Premiere Pro Project...", "Adobe Premiere Pro-ს პროექტი..."),
     ("file.importAep", "Adobe After Effects Project...", "Adobe After Effects-ის პროექტი..."),
     ("file.exportAep", "Adobe After Effects Project...", "Adobe After Effects-ის პროექტი..."),
-    ("file.importProject", "EffectCraft Project...", "EffectCraft-ის პროექტი..."),
+    ("file.importProject", "ADD Effect Project...", "ADD Effect-ის პროექტი..."),
     ("file.importPlaceholder", "Placeholder...", "ჩანაცვლების ობიექტი..."),
     ("file.importSolid", "Solid...", "სოლიდი..."),
     ("file.importLottie", "Lottie...", "Lottie..."),
@@ -8780,7 +8765,7 @@ const GEORGIAN: &[(&str, &str, &str)] = &[
     ("window.panel", "Create Nulls From Paths", "ნულოვანი ობიექტების შექმნა ტრაექტორიებიდან"),
     ("window.panel", "VR Comp Editor", "VR კომპოზიციის რედაქტორი"),
     ("", "Help", "დახმარება"),
-    ("help.docs", "EffectCraft Help...", "EffectCraft-ის დახმარება..."),
+    ("help.docs", "ADD Effect Help...", "ADD Effect-ის დახმარება..."),
     ("help.docs", "Scripting Help...", "სკრიპტების დახმარება..."),
     ("help.docs", "Expression Reference...", "ექსპრესიების ცნობარი..."),
     ("help.docs", "Effect Reference...", "ეფექტების ცნობარი..."),
@@ -8791,18 +8776,667 @@ const GEORGIAN: &[(&str, &str, &str)] = &[
     ("help.systemReport", "System Compatibility Report...", "სისტემის თავსებადობის ანგარიში..."),
     ("help.enableLogging", "Enable Logging", "ჟურნალის ჩართვა"),
     ("help.revealLogFile", "Reveal Logging File", "ჟურნალის ფაილის ჩვენება"),
-    ("help.discord", "Join the ArtCraft Discord...", "შემოუერთდით ArtCraft-ის Discord-ს..."),
     ("help.reportIssue", "Provide Feedback...", "გამოხმაურების გაგზავნა..."),
-    ("help.website", "ArtCraft Website", "ArtCraft-ის ვებსაიტი"),
-    ("help.appPage", "EffectCraft Home Page", "EffectCraft-ის საწყისი გვერდი"),
-    ("help.github", "EffectCraft on GitHub", "EffectCraft GitHub-ზე"),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect GitHub-ზე"),
     ("file.openDemoProject", "Open Demo Project", "სადემონსტრაციო პროექტის გახსნა"),
+];
+
+/// Romanian (`ro`): every menu row of the other complete catalogs, in formal address
+/// (dumneavoastră), with ș and ț written with the comma below.
+const ROMANIAN: &[(&str, &str, &str)] = &[
+    ("", "ADD Effect", "ADD Effect"),
+    ("app.about", "About ADD Effect...", "Despre ADD Effect..."),
+    ("", "Settings...", "Setări..."),
+    ("app.settings", "General...", "Generale..."),
+    ("app.settings", "Startup & Repair...", "Pornire și reparare..."),
+    ("app.settings", "Project...", "Proiect..."),
+    ("app.settings", "Composition...", "Compoziție..."),
+    ("app.settings", "Previews...", "Previzualizări..."),
+    ("app.settings", "Appearance...", "Aspect..."),
+    ("app.settings", "Grids & Guides...", "Grile și ghidaje..."),
+    ("app.settings", "Labels...", "Etichete..."),
+    ("app.settings", "Type...", "Tipografie..."),
+    ("app.settings", "Import...", "Importare..."),
+    ("app.settings", "Export...", "Exportare..."),
+    ("app.settings", "Audio...", "Audio..."),
+    ("app.settings", "Disk...", "Disc..."),
+    ("app.settings", "Memory & CPU...", "Memorie și CPU..."),
+    ("app.settings", "Video...", "Video..."),
+    ("app.settings", "3D...", "3D..."),
+    ("app.settings", "Scripting & Expressions...", "Scriptare și expresii..."),
+    ("app.hide", "Hide ADD Effect", "Ascundere ADD Effect"),
+    ("app.hideOthers", "Hide Others", "Ascundere celelalte"),
+    ("app.showAll", "Show All", "Afișare toate"),
+    ("app.quit", "Quit ADD Effect", "Ieșire din ADD Effect"),
+    ("", "File", "Fișier"),
+    ("", "New", "Nou"),
+    ("file.newProject", "New Project", "Proiect nou"),
+    ("file.newFromTemplate", "New Project from Template...", "Proiect nou din șablon..."),
+    ("project.newFolder", "New Folder", "Dosar nou"),
+    ("file.open", "Open Project...", "Deschidere proiect..."),
+    ("", "Open Recent", "Deschidere recente"),
+    ("file.clearRecent", "Clear Recent Projects", "Golire proiecte recente"),
+    ("file.close", "Close", "Închidere"),
+    ("file.closeProject", "Close Project", "Închidere proiect"),
+    ("file.save", "Save", "Salvare"),
+    ("", "Save As", "Salvare ca"),
+    ("file.saveAs", "Save As...", "Salvare ca..."),
+    ("file.saveCopy", "Save a Copy...", "Salvare copie..."),
+    ("file.saveCopyAsXml", "Save a Copy As XML...", "Salvare copie ca XML..."),
+    ("templates.saveAs", "Save as Template...", "Salvare ca șablon..."),
+    ("file.incrementAndSave", "Increment and Save", "Salvare cu număr incrementat"),
+    ("file.revert", "Revert", "Revenire"),
+    ("", "Import", "Importare"),
+    ("file.import", "File...", "Fișier..."),
+    ("file.importMultiple", "Multiple Files...", "Mai multe fișiere..."),
+    ("file.importTimeline", "Adobe Premiere Pro Project...", "Proiect Adobe Premiere Pro..."),
+    ("file.importAep", "Adobe After Effects Project...", "Proiect Adobe After Effects..."),
+    ("file.exportAep", "Adobe After Effects Project...", "Proiect Adobe After Effects..."),
+    ("file.importProject", "ADD Effect Project...", "Proiect ADD Effect..."),
+    ("file.importPlaceholder", "Placeholder...", "Substituent..."),
+    ("file.importSolid", "Solid...", "Solid..."),
+    ("file.importLottie", "Lottie...", "Lottie..."),
+    ("file.importVanishingPoint", "Vanishing Point (.vpe)...", "Punct de fugă (.vpe)..."),
+    ("essential.importTemplate", "Essential Graphics Template...", "Șablon de grafică esențială..."),
+    ("", "Import Recent Footage", "Importare material recent"),
+    ("file.clearRecentFootage", "Clear Recent Footage", "Golire material recent"),
+    ("", "Export", "Exportare"),
+    ("renderQueue.add", "Add to Render Queue", "Adăugare în coada de randare"),
+    ("file.exportTimeline", "Adobe Premiere Pro Project...", "Proiect Adobe Premiere Pro..."),
+    ("file.exportLottie", "Lottie JSON...", "Lottie JSON..."),
+    ("essential.exportTemplate", "Essential Graphics Template...", "Șablon de grafică esențială..."),
+    ("app.find", "Find", "Căutare"),
+    ("layer.addItem", "Add Footage to Comp", "Adăugare material în compoziție"),
+    ("file.newCompFromSelection", "New Comp from Selection...", "Compoziție nouă din selecție..."),
+    ("", "Dependencies", "Dependențe"),
+    ("file.collectFiles", "Collect Files...", "Colectare fișiere..."),
+    ("file.consolidateFootage", "Consolidate All Footage", "Consolidare tot materialul"),
+    ("file.removeUnusedFootage", "Remove Unused Footage", "Eliminare material neutilizat"),
+    ("file.reduceProject", "Reduce Project", "Reducere proiect"),
+    ("file.findMissing", "Find Missing Effects", "Căutare efecte lipsă"),
+    ("file.findMissing", "Find Missing Fonts", "Căutare fonturi lipsă"),
+    ("file.findMissing", "Find Missing Footage", "Căutare material lipsă"),
+    ("file.relinkFootage", "Relink Missing Footage...", "Reconectare material lipsă..."),
+    ("file.watchFolder", "Watch Folder...", "Dosar monitorizat..."),
+    ("", "Scripts", "Scripturi"),
+    ("file.installScript", "Install Script File...", "Instalare fișier script..."),
+    ("file.installScriptUIPanel", "Install ScriptUI Panel...", "Instalare panou ScriptUI..."),
+    ("file.runScript", "Run Script File...", "Rulare fișier script..."),
+    ("", "Create Proxy", "Creare proxy"),
+    ("file.createProxy", "Still...", "Imagine statică..."),
+    ("file.createProxy", "Movie...", "Film..."),
+    ("", "Set Proxy", "Setare proxy"),
+    ("file.setProxy", "File...", "Fișier..."),
+    ("file.setProxyNone", "None", "Niciunul"),
+    ("", "Interpret Footage", "Interpretare material"),
+    ("file.interpretFootage", "Main...", "Principal..."),
+    ("file.interpretProxy", "Proxy...", "Proxy..."),
+    ("file.rememberInterpretation", "Remember Interpretation", "Memorare interpretare"),
+    ("file.applyInterpretation", "Apply Interpretation", "Aplicare interpretare"),
+    ("", "Replace Footage", "Înlocuire material"),
+    ("file.replaceFootage", "File...", "Fișier..."),
+    ("file.replaceWithPlaceholder", "Placeholder...", "Substituent..."),
+    ("file.replaceWithSolid", "Solid...", "Solid..."),
+    ("file.replaceWithLayeredComp", "With Layered Comp", "Cu compoziție stratificată"),
+    ("file.reloadFootage", "Reload Footage", "Reîncărcare material"),
+    ("file.revealInFinder", "Reveal in Finder", "Afișare în Finder"),
+    ("file.projectSettings", "Project Settings...", "Setări proiect..."),
+    ("app.quit", "Exit", "Ieșire"),
+    ("", "Edit", "Editare"),
+    ("edit.undo", "Undo", "Anulare"),
+    ("edit.redo", "Redo", "Refacere"),
+    ("", "History", "Istoric"),
+    ("app.commandPalette", "Quick Apply...", "Aplicare rapidă..."),
+    ("edit.cut", "Cut", "Decupare"),
+    ("edit.copy", "Copy", "Copiere"),
+    ("edit.copyWithPropertyLinks", "Copy with Property Links", "Copiere cu legături de proprietăți"),
+    ("edit.copyWithRelativePropertyLinks", "Copy with Relative Property Links", "Copiere cu legături relative de proprietăți"),
+    ("edit.copyExpressionOnly", "Copy Expression Only", "Copiere doar expresie"),
+    ("edit.paste", "Paste", "Lipire"),
+    ("edit.pasteReversedKeyframes", "Paste Reversed Keyframes", "Lipire cadre cheie inversate"),
+    ("edit.pasteTextMatchFormatting", "Paste Text and Match Formatting", "Lipire text cu potrivirea formatării"),
+    ("edit.pasteTextFormattingOnly", "Paste Text Formatting Only", "Lipire doar formatare text"),
+    ("edit.clear", "Clear", "Golire"),
+    ("edit.duplicate", "Duplicate", "Duplicare"),
+    ("edit.splitLayer", "Split Layer", "Divizare strat"),
+    ("edit.liftWorkArea", "Lift Work Area", "Ridicare zonă de lucru"),
+    ("edit.extractWorkArea", "Extract Work Area", "Extragere zonă de lucru"),
+    ("edit.selectAll", "Select All", "Selectare totală"),
+    ("edit.deselectAll", "Deselect All", "Deselectare totală"),
+    ("", "Label", "Etichetă"),
+    ("edit.selectLabelGroup", "Select Label Group", "Selectare grup de etichete"),
+    ("edit.label", "None", "Niciuna"),
+    ("edit.label", "Red", "Roșu"),
+    ("edit.label", "Yellow", "Galben"),
+    ("edit.label", "Aqua", "Acvamarin"),
+    ("edit.label", "Pink", "Roz"),
+    ("edit.label", "Lavender", "Lavandă"),
+    ("edit.label", "Peach", "Piersică"),
+    ("edit.label", "Sea Foam", "Spumă de mare"),
+    ("edit.label", "Blue", "Albastru"),
+    ("edit.label", "Green", "Verde"),
+    ("edit.label", "Purple", "Violet"),
+    ("edit.label", "Orange", "Portocaliu"),
+    ("edit.label", "Brown", "Maro"),
+    ("edit.label", "Fuchsia", "Fucsia"),
+    ("edit.label", "Cyan", "Cyan"),
+    ("edit.label", "Sandstone", "Gresie"),
+    ("edit.label", "Dark Green", "Verde închis"),
+    ("app.settings", "Edit Label Colors...", "Editare culori etichete..."),
+    ("", "Select Keyframe Label Group", "Selectare grup de etichete pentru cadre cheie"),
+    ("keys.selectLabelGroup", "On Selected Layers", "Pe straturile selectate"),
+    ("keys.selectLabelGroup", "On All Layers", "Pe toate straturile"),
+    ("keys.selectLabelGroup", "Visible Keyframes on Selected Layers", "Cadre cheie vizibile pe straturile selectate"),
+    ("keys.selectLabelGroup", "Visible Keyframes on All Layers", "Cadre cheie vizibile pe toate straturile"),
+    ("", "Purge", "Golire"),
+    ("edit.purge", "All Cache...", "Toată memoria cache..."),
+    ("edit.purge", "All Memory & Disk Cache...", "Toată memoria și cache-ul pe disc..."),
+    ("edit.purge", "All Memory", "Toată memoria"),
+    ("edit.purge", "All Disk Cache...", "Tot cache-ul pe disc..."),
+    ("edit.purge", "All 3D Cache...", "Tot cache-ul 3D..."),
+    ("edit.purgeUndo", "Undo", "Istoric de anulare"),
+    ("edit.purge", "Image Cache Memory", "Memorie cache pentru imagini"),
+    ("edit.purge", "Snapshot", "Instantaneu"),
+    ("edit.editOriginal", "Edit Original...", "Editare original..."),
+    ("", "Templates", "Șabloane"),
+    ("app.templates", "Render Settings...", "Setări de randare..."),
+    ("app.templates", "Output Module...", "Modul de ieșire..."),
+    ("app.keyboardShortcuts", "Keyboard Shortcuts", "Comenzi rapide de la tastatură"),
+    ("", "Preferences", "Preferințe"),
+    ("", "Composition", "Compoziție"),
+    ("comp.new", "New Composition...", "Compoziție nouă..."),
+    ("comp.settings", "Composition Settings...", "Setări compoziție..."),
+    ("comp.setPosterTime", "Set Poster Time", "Setare timp pentru imaginea de prezentare"),
+    ("comp.trimToWorkArea", "Trim Comp to Work Area", "Scurtare compoziție la zona de lucru"),
+    ("comp.cropToRegionOfInterest", "Crop Comp to Region of Interest", "Trunchiere compoziție la regiunea de interes"),
+    ("comp.cropToLayerBounds", "Crop Comp to Selected Layer(s) Bounds", "Trunchiere compoziție la limitele straturilor selectate (unul sau mai multe)"),
+    ("render.addOutputModule", "Add Output Module", "Adăugare modul de ieșire"),
+    ("", "Preview", "Previzualizare"),
+    ("playback.toggle", "Play Current Preview", "Redare previzualizare curentă"),
+    ("playback.cacheWhenIdle", "Cache Frames When Idle", "Stocare cadre în cache la inactivitate"),
+    ("playback.audio", "Audio", "Audio"),
+    ("", "Save Frame As", "Salvare cadru ca"),
+    ("comp.saveFrameAs", "File...", "Fișier..."),
+    ("comp.saveFrameAsPsd", "Photoshop Layers...", "Straturi Photoshop..."),
+    ("comp.saveFrameAsExr", "ProEXR...", "ProEXR..."),
+    ("comp.copyFrame", "Copy Frame to Clipboard", "Copiere cadru în clipboard"),
+    ("render.preRender", "Pre-render...", "Prerandare..."),
+    ("render.saveCurrentPreview", "Save Current Preview...", "Salvare previzualizare curentă..."),
+    ("comp.openInEssentialGraphics", "Open in Essential Graphics", "Deschidere în Grafică esențială"),
+    ("", "Responsive Design — Time", "Design adaptiv — timp"),
+    ("comp.responsiveTime", "Create Intro", "Creare introducere"),
+    ("comp.responsiveTime", "Create Outro", "Creare încheiere"),
+    ("comp.responsiveTime", "Create Protected Region from Work Area", "Creare regiune protejată din zona de lucru"),
+    ("comp.flowchart", "Composition Flowchart", "Diagramă de flux a compoziției"),
+    ("comp.miniFlowchart", "Composition Mini-Flowchart", "Minidiagramă de flux a compoziției"),
+    ("", "VR", "VR"),
+    ("comp.vr.createEnvironment", "Create VR Environment...", "Creare mediu VR..."),
+    ("comp.vr.extractCubemap", "Extract Cubemap...", "Extragere hartă cubică..."),
+    ("", "Layer", "Strat"),
+    ("layer.newText", "Text", "Text"),
+    ("layer.newSolid", "Solid...", "Strat solid..."),
+    ("layer.newLight", "Light...", "Lumină..."),
+    ("layer.newCamera", "Camera...", "Cameră..."),
+    ("layer.newNull", "Null Object", "Obiect nul"),
+    ("layer.newShape", "Shape Layer", "Strat de formă"),
+    ("layer.newAdjustment", "Adjustment Layer", "Strat de ajustare"),
+    ("layer.newContentAwareFill", "Content-Aware Fill Layer...", "Strat de umplere în funcție de conținut..."),
+    ("layer.new3dPrimitive", "Cube", "Cub"),
+    ("layer.new3dPrimitive", "Sphere", "Sferă"),
+    ("layer.new3dPrimitive", "Plane", "Plan"),
+    ("layer.new3dPrimitive", "Torus", "Tor"),
+    ("layer.new3dPrimitive", "Cone", "Con"),
+    ("layer.new3dPrimitive", "Cylinder", "Cilindru"),
+    ("layer.settings", "Layer Settings...", "Setări strat..."),
+    ("layer.openLayer", "Open Layer", "Deschidere strat"),
+    ("layer.openSource", "Open Layer Source", "Deschidere sursă strat"),
+    ("layer.revealInFinder", "Reveal in Finder", "Afișare în Finder"),
+    ("", "Mask", "Mască"),
+    ("layer.addMask", "New Mask", "Mască nouă"),
+    ("layer.mask.shape", "Mask Shape...", "Formă mască..."),
+    ("layer.mask.set", "Mask Feather...", "Difuzie mască..."),
+    ("layer.mask.set", "Mask Opacity...", "Opacitate mască..."),
+    ("layer.mask.set", "Mask Expansion...", "Extindere mască..."),
+    ("layer.mask.reset", "Reset Mask", "Resetare mască"),
+    ("layer.mask.remove", "Remove Mask", "Eliminare mască"),
+    ("layer.mask.removeAll", "Remove All Masks", "Eliminare toate măștile"),
+    ("track.mask", "Track Mask", "Urmărire mască"),
+    ("", "Mode", "Mod"),
+    ("layer.mask.mode", "None", "Niciunul"),
+    ("layer.mask.mode", "Add", "Adunare"),
+    ("layer.mask.mode", "Subtract", "Scădere"),
+    ("layer.mask.mode", "Intersect", "Intersecție"),
+    ("layer.mask.mode", "Lighten", "Iluminare"),
+    ("layer.mask.mode", "Darken", "Întunecare"),
+    ("layer.mask.mode", "Difference", "Diferență"),
+    ("layer.mask.invert", "Inverted", "Inversată"),
+    ("layer.mask.lock", "Locked", "Blocată"),
+    ("", "Motion Blur", "Estompare de mișcare"),
+    ("layer.mask.motionBlur", "Same As Layer", "La fel ca stratul"),
+    ("layer.mask.motionBlur", "On", "Activată"),
+    ("layer.mask.motionBlur", "Off", "Dezactivată"),
+    ("", "Feather Falloff", "Atenuare difuzie"),
+    ("layer.mask.featherFalloff", "Smooth", "Lină"),
+    ("layer.mask.featherFalloff", "Linear", "Liniară"),
+    ("layer.mask.unlockAll", "Unlock All Masks", "Deblocare toate măștile"),
+    ("layer.mask.lockOthers", "Lock Other Masks", "Blocare celelalte măști"),
+    ("layer.mask.hideLocked", "Hide Locked Masks", "Ascundere măști blocate"),
+    ("", "Mask and Shape Path", "Traseu mască și formă"),
+    ("path.rotoBezier", "RotoBezier", "RotoBezier"),
+    ("path.toggleClosed", "Closed", "Închis"),
+    ("path.convertToBezier", "Convert To Bezier Path", "Conversie în traseu Bezier"),
+    ("path.setFirstVertex", "Set First Vertex", "Setare primul vârf"),
+    ("path.freeTransform", "Free Transform Points", "Transformare liberă a punctelor"),
+    ("", "Quality", "Calitate"),
+    ("layer.quality", "Best", "Optimă"),
+    ("layer.quality", "Draft", "Ciornă"),
+    ("layer.quality", "Wireframe", "Schelet de sârmă"),
+    ("layer.sampling", "Bilinear", "Biliniară"),
+    ("layer.sampling", "Bicubic", "Bicubică"),
+    ("", "Switches", "Comutatoare"),
+    ("layer.hideOtherVideo", "Hide Other Video", "Ascundere video la celelalte straturi"),
+    ("layer.showAllVideo", "Show All Video", "Afișare video la toate straturile"),
+    ("layer.unlockAll", "Unlock All Layers", "Deblocare toate straturile"),
+    ("layer.expressions", "Enable Expressions", "Activare expresii"),
+    ("layer.expressions", "Disable Expressions", "Dezactivare expresii"),
+    ("layer.setSwitch", "Shy", "Ascuns"),
+    ("layer.setSwitch", "Lock", "Blocare"),
+    ("layer.setSwitch", "Audio", "Audio"),
+    ("layer.setSwitch", "Video", "Video"),
+    ("layer.setSwitch", "Solo", "Solo"),
+    ("layer.setSwitch", "Effect", "Efect"),
+    ("layer.setSwitch", "Collapse", "Restrângere"),
+    ("layer.setSwitch", "Motion Blur", "Estompare de mișcare"),
+    ("layer.setSwitch", "Adjustment Layer", "Strat de ajustare"),
+    ("", "Transform", "Transformare"),
+    ("layer.transform", "Reset", "Resetare"),
+    ("layer.setTransform", "Anchor Point...", "Punct de ancorare..."),
+    ("layer.setTransform", "Position...", "Poziție..."),
+    ("layer.setTransform", "Scale...", "Scalare..."),
+    ("layer.setTransform", "Orientation...", "Orientare..."),
+    ("layer.setTransform", "Rotation...", "Rotire..."),
+    ("layer.setTransform", "Opacity...", "Opacitate..."),
+    ("layer.transform", "Flip Horizontal", "Răsturnare orizontală"),
+    ("layer.transform", "Flip Vertical", "Răsturnare verticală"),
+    ("layer.transform", "Center In View", "Centrare în vizualizare"),
+    ("layer.centerAnchor", "Center Anchor Point in Layer Content", "Centrare punct de ancorare în conținutul stratului"),
+    ("layer.transform", "Fit to Comp", "Încadrare în compoziție"),
+    ("layer.transform", "Fit to Comp Width", "Încadrare la lățimea compoziției"),
+    ("layer.transform", "Fit to Comp Height", "Încadrare la înălțimea compoziției"),
+    ("layer.autoOrient", "Auto-Orient...", "Orientare automată..."),
+    ("", "Time", "Timp"),
+    ("layer.enableTimeRemap", "Enable Time Remapping", "Activare remapare timp"),
+    ("layer.timeReverse", "Time-Reverse Layer", "Inversare timp strat"),
+    ("layer.timeStretch", "Time Stretch...", "Întindere timp..."),
+    ("layer.freezeFrame", "Freeze Frame", "Înghețare cadru"),
+    ("layer.freezeOnLastFrame", "Freeze On Last Frame", "Înghețare pe ultimul cadru"),
+    ("layer.alignVideoToData", "Align Video to Data", "Aliniere video la date"),
+    ("", "Frame Blending", "Amestec de cadre"),
+    ("layer.frameBlending", "Off", "Dezactivat"),
+    ("layer.frameBlending", "Frame Mix", "Mixare cadre"),
+    ("layer.frameBlending", "Pixel Motion", "Mișcare pixeli"),
+    ("layer.setSwitch", "3D Layer", "Strat 3D"),
+    ("layer.setSwitch", "Guide Layer", "Strat ghid"),
+    ("layer.environment", "Environment Layer", "Strat de mediu"),
+    ("", "Markers", "Marcaje"),
+    ("layer.addMarker", "Add Marker", "Adăugare marcaj"),
+    ("layer.updateMarkersFromSource", "Update Markers From Source", "Actualizare marcaje din sursă"),
+    ("layer.markersLock", "Lock Markers", "Blocare marcaje"),
+    ("layer.deleteAllMarkers", "Delete All Markers", "Ștergere toate marcajele"),
+    ("layer.setSwitch", "Preserve Transparency", "Păstrare transparență"),
+    ("", "Blending Mode", "Mod de amestecare"),
+    ("layer.setBlendMode", "Normal", "Normal"),
+    ("layer.setBlendMode", "Dissolve", "Dizolvare"),
+    ("layer.setBlendMode", "Dancing Dissolve", "Dizolvare dansantă"),
+    ("layer.setBlendMode", "Darken", "Întunecare"),
+    ("layer.setBlendMode", "Multiply", "Multiplicare"),
+    ("layer.setBlendMode", "Color Burn", "Ardere culoare"),
+    ("layer.setBlendMode", "Classic Color Burn", "Ardere culoare clasică"),
+    ("layer.setBlendMode", "Linear Burn", "Ardere liniară"),
+    ("layer.setBlendMode", "Darker Color", "Culoare mai închisă"),
+    ("layer.setBlendMode", "Add", "Adunare"),
+    ("layer.setBlendMode", "Lighten", "Iluminare"),
+    ("layer.setBlendMode", "Screen", "Ecran"),
+    ("layer.setBlendMode", "Color Dodge", "Albire culoare"),
+    ("layer.setBlendMode", "Classic Color Dodge", "Albire culoare clasică"),
+    ("layer.setBlendMode", "Linear Dodge", "Albire liniară"),
+    ("layer.setBlendMode", "Lighter Color", "Culoare mai deschisă"),
+    ("layer.setBlendMode", "Overlay", "Suprapunere"),
+    ("layer.setBlendMode", "Soft Light", "Lumină difuză"),
+    ("layer.setBlendMode", "Hard Light", "Lumină puternică"),
+    ("layer.setBlendMode", "Linear Light", "Lumină liniară"),
+    ("layer.setBlendMode", "Vivid Light", "Lumină intensă"),
+    ("layer.setBlendMode", "Pin Light", "Lumină punctuală"),
+    ("layer.setBlendMode", "Hard Mix", "Amestec dur"),
+    ("layer.setBlendMode", "Difference", "Diferență"),
+    ("layer.setBlendMode", "Classic Difference", "Diferență clasică"),
+    ("layer.setBlendMode", "Exclusion", "Excludere"),
+    ("layer.setBlendMode", "Subtract", "Scădere"),
+    ("layer.setBlendMode", "Divide", "Împărțire"),
+    ("layer.setBlendMode", "Hue", "Nuanță"),
+    ("layer.setBlendMode", "Saturation", "Saturație"),
+    ("layer.setBlendMode", "Color", "Culoare"),
+    ("layer.setBlendMode", "Luminosity", "Luminozitate"),
+    ("layer.setBlendMode", "Stencil Alpha", "Șablon alfa"),
+    ("layer.setBlendMode", "Stencil Luma", "Șablon luminanță"),
+    ("layer.setBlendMode", "Silhouette Alpha", "Siluetă alfa"),
+    ("layer.setBlendMode", "Silhouette Luma", "Siluetă luminanță"),
+    ("layer.setBlendMode", "Alpha Add", "Adunare alfa"),
+    ("layer.setBlendMode", "Luminescent Premul", "Premultiplicare luminescentă"),
+    ("layer.setBlendMode", "Next Blending Mode", "Mod de amestecare următor"),
+    ("layer.setBlendMode", "Previous Blending Mode", "Mod de amestecare anterior"),
+    ("", "Track Matte", "Mască de transparență din strat"),
+    ("layer.trackMatte", "No Track Matte", "Fără mască de transparență din strat"),
+    ("layer.trackMatte", "Alpha Matte", "Mască alfa"),
+    ("layer.trackMatte", "Alpha Inverted Matte", "Mască alfa inversată"),
+    ("layer.trackMatte", "Luma Matte", "Mască de luminanță"),
+    ("layer.trackMatte", "Luma Inverted Matte", "Mască de luminanță inversată"),
+    ("layer.trackMatte", "Matte with Layer Above", "Mască din stratul de deasupra"),
+    ("layer.trackMatte", "Matte with Layer Below", "Mască din stratul de dedesubt"),
+    ("", "Layer Styles", "Stiluri de strat"),
+    ("layer.style.options", "Layer Style Options...", "Opțiuni stil de strat..."),
+    ("layer.style.convertToEditable", "Convert to Editable Styles", "Conversie în stiluri editabile"),
+    ("layer.style.showAll", "Show All", "Afișare toate"),
+    ("layer.style.removeAll", "Remove All", "Eliminare toate"),
+    ("layer.style.dropShadow", "Drop Shadow", "Umbră proiectată"),
+    ("layer.style.innerShadow", "Inner Shadow", "Umbră interioară"),
+    ("layer.style.outerGlow", "Outer Glow", "Strălucire exterioară"),
+    ("layer.style.innerGlow", "Inner Glow", "Strălucire interioară"),
+    ("layer.style.bevelEmboss", "Bevel and Emboss", "Teșitură și relief"),
+    ("layer.style.satin", "Satin", "Satin"),
+    ("layer.style.colorOverlay", "Color Overlay", "Suprapunere de culoare"),
+    ("layer.style.gradientOverlay", "Gradient Overlay", "Suprapunere de degrade"),
+    ("layer.style.stroke", "Stroke", "Contur"),
+    ("path.groupShapes", "Group Shapes", "Grupare forme"),
+    ("path.ungroupShapes", "Ungroup Shapes", "Degrupare forme"),
+    ("", "Arrange", "Aranjare"),
+    ("layer.arrange", "Bring Layer to Front", "Aducere strat în față"),
+    ("layer.arrange", "Bring Layer Forward", "Aducere strat un nivel înainte"),
+    ("layer.arrange", "Send Layer Backward", "Trimitere strat un nivel înapoi"),
+    ("layer.arrange", "Send Layer to Back", "Trimitere strat în spate"),
+    ("", "Reveal", "Afișare"),
+    ("layer.revealSource", "Reveal Layer Source in Project", "Afișare sursă strat în proiect"),
+    ("comp.flowchart", "Reveal Layer in Project Flowchart", "Afișare strat în diagrama de flux a proiectului"),
+    ("comp.revealInProject", "Reveal Composition in Project", "Afișare compoziție în proiect"),
+    ("layer.revealExpressionErrors", "Reveal Expression Errors", "Afișare erori de expresii"),
+    ("", "Create", "Creare"),
+    ("layer.create", "Convert to Editable Text", "Conversie în text editabil"),
+    ("layer.create", "Create Shapes from Text", "Creare forme din text"),
+    ("layer.create", "Create Masks from Text", "Creare măști din text"),
+    ("layer.create", "Create Shapes from Vector Layer", "Creare forme din strat vectorial"),
+    ("layer.create", "Create Keyframes from Data", "Creare cadre cheie din date"),
+    ("layer.create", "Null Controllers for Positional Points", "Obiecte nule de control pentru punctele de poziție"),
+    ("layer.create", "Null Controllers for Path Points", "Obiecte nule de control pentru punctele traseului"),
+    ("layer.create", "Nulls Following Path Points", "Obiecte nule care urmează punctele traseului"),
+    ("layer.create", "Null Tracing Along Path", "Obiect nul care parcurge traseul"),
+    ("layer.create", "Create 3D Layer Instance", "Creare instanță de strat 3D"),
+    ("", "Camera", "Cameră"),
+    ("camera.fromView", "Create Camera from 3D View", "Creare cameră din vizualizarea 3D"),
+    ("camera.stereoRig", "Create Stereo 3D Rig", "Creare ansamblu stereo 3D"),
+    ("camera.orbitNull", "Create Orbit Null", "Creare obiect nul de orbitare"),
+    ("camera.fromModel", "Create Cameras from 3D Model", "Creare camere din model 3D"),
+    ("camera.linkFocusToPoi", "Link Focus Distance to Point of Interest", "Legare distanță de focalizare la punctul de interes"),
+    ("camera.linkFocusToLayer", "Link Focus Distance to Layer", "Legare distanță de focalizare la strat"),
+    ("camera.setFocusToLayer", "Set Focus Distance to Layer", "Setare distanță de focalizare la strat"),
+    ("layer.cameraSettings", "Camera Settings...", "Setări cameră..."),
+    ("view.reset3DView", "Reset 3D View", "Resetare vizualizare 3D"),
+    ("", "Light", "Lumină"),
+    ("light.fromModel", "Create Lights from 3D Model", "Creare lumini din model 3D"),
+    ("light.controlWithCamera", "Control Light with Camera", "Controlare lumină cu camera"),
+    ("light.environmentBackground", "Create Environment Light Background Layer", "Creare strat de fundal pentru lumina de mediu"),
+    ("", "Material", "Material 3D"),
+    ("material.revealSource", "Reveal Material Source in Project", "Afișare sursă material 3D în proiect"),
+    ("material.reset", "Reset Material", "Resetare material 3D"),
+    ("material.duplicateAssign", "Duplicate and Assign Material", "Duplicare și atribuire material 3D"),
+    ("layer.autoTrace", "Auto-trace...", "Trasare automată..."),
+    ("layer.precompose", "Pre-compose...", "Precompunere..."),
+    ("layer.sceneEditDetection", "Scene Edit Detection...", "Detectare schimbări de scenă..."),
+    ("", "Effect", "Efect"),
+    ("window.panel", "Effect Controls", "Controale efect"),
+    ("effect.applyLast", "Last Effect", "Ultimul efect"),
+    ("effect.removeAll", "Remove All", "Eliminare toate"),
+    ("effect.manage", "Manage Effects...", "Gestionare efecte..."),
+    ("effect.plugins.load", "Load Effect Plug-in...", "Încărcare plugin de efect..."),
+    ("effect.helpers.load", "Load Plug-ins Through Helper...", "Încărcare pluginuri prin program auxiliar..."),
+    ("effect.helpers.scan", "Scan for Effect Helpers", "Căutare programe auxiliare pentru efecte"),
+    ("", "Animation", "Animație"),
+    ("anim.savePreset", "Save Animation Preset...", "Salvare presetare de animație..."),
+    ("anim.applyPreset", "Apply Animation Preset...", "Aplicare presetare de animație..."),
+    ("", "Recent Animation Presets", "Presetări de animație recente"),
+    ("anim.clearRecentPresets", "Clear Recent Presets", "Golire presetări recente"),
+    ("anim.browsePresets", "Browse Presets...", "Răsfoire presetări..."),
+    ("", "Text Animation Presets", "Presetări de animație pentru text"),
+    ("layer.applyTextPreset", "Typewriter", "Mașină de scris"),
+    ("layer.applyTextPreset", "Fade Up Characters", "Apariție treptată a caracterelor"),
+    ("layer.applyTextPreset", "Bounce In Words", "Intrare cu salt a cuvintelor"),
+    ("layer.applyTextPreset", "Tracking In", "Strângere spațiere între litere"),
+    ("layer.applyTextPreset", "Scramble", "Amestecare caractere"),
+    ("layer.applyTextPreset", "Blur In", "Apariție din estompare"),
+    ("layer.applyTextPreset", "Jitter", "Tremur"),
+    ("layer.applyTextPreset", "Drop In Lines", "Cădere de rânduri"),
+    ("anim.addKeyframe", "Add Keyframe", "Adăugare cadru cheie"),
+    ("keys.toggleHold", "Toggle Hold Keyframe", "Comutare cadru cheie de menținere"),
+    ("keys.interpolation", "Keyframe Interpolation...", "Interpolare cadre cheie..."),
+    ("keys.velocity", "Keyframe Velocity...", "Viteză cadre cheie..."),
+    ("", "Keyframe Assistant", "Asistent cadre cheie"),
+    ("keys.audioToKeyframes", "Convert Audio to Keyframes", "Conversie audio în cadre cheie"),
+    ("prop.convertExpressionToKeyframes", "Convert Expression to Keyframes", "Conversie expresie în cadre cheie"),
+    ("keys.easyEase", "Easy Ease", "Atenuare ușoară"),
+    ("keys.easyEaseIn", "Easy Ease In", "Atenuare ușoară la intrare"),
+    ("keys.easyEaseOut", "Easy Ease Out", "Atenuare ușoară la ieșire"),
+    ("keys.exponentialScale", "Exponential Scale", "Scalare exponențială"),
+    ("keys.rpfCameraImport", "RPF Camera Import", "Importare cameră RPF"),
+    ("layer.sequence", "Sequence Layers...", "Secvențiere straturi..."),
+    ("keys.timeReverse", "Time-Reverse Keyframes", "Inversare timp cadre cheie"),
+    ("", "Animate Text", "Animare text"),
+    ("layer.enablePerChar3D", "Enable Per-character 3D", "Activare 3D per caracter"),
+    ("layer.addTextAnimator", "Anchor Point", "Punct de ancorare"),
+    ("layer.addTextAnimator", "Position", "Poziție"),
+    ("layer.addTextAnimator", "Scale", "Scalare"),
+    ("layer.addTextAnimator", "Skew", "Înclinare"),
+    ("layer.addTextAnimator", "Rotation", "Rotire"),
+    ("layer.addTextAnimator", "Opacity", "Opacitate"),
+    ("layer.addTextAnimator", "All Transform Properties", "Toate proprietățile de transformare"),
+    ("", "Fill Color", "Culoare umplere"),
+    ("layer.addTextAnimator", "RGB", "RGB"),
+    ("layer.addTextAnimator", "Hue", "Nuanță"),
+    ("layer.addTextAnimator", "Saturation", "Saturație"),
+    ("layer.addTextAnimator", "Brightness", "Luminozitate"),
+    ("", "Stroke Color", "Culoare contur"),
+    ("layer.addTextAnimator", "Stroke Width", "Lățime contur"),
+    ("", "Front", "Față"),
+    ("", "Bevel", "Teșitură"),
+    ("", "Side", "Lateral"),
+    ("", "Back", "Spate"),
+    ("layer.addTextAnimator", "Color", "Culoare"),
+    ("layer.addTextAnimator", "Tracking", "Spațiere între litere"),
+    ("layer.addTextAnimator", "Line Anchor", "Ancoră de rând"),
+    ("layer.addTextAnimator", "Line Spacing", "Spațiere între rânduri"),
+    ("layer.addTextAnimator", "Character Offset", "Decalaj caractere"),
+    ("layer.addTextAnimator", "Character Value", "Valoare caracter"),
+    ("layer.addTextAnimator", "Blur", "Estompare"),
+    ("text.animatorFontAxes", "Variable Font Axes", "Axe font variabil"),
+    ("", "Add Text Selector", "Adăugare selector de text"),
+    ("text.addSelector", "Range", "Interval"),
+    ("text.addSelector", "Wiggly", "Aleatoriu"),
+    ("text.addSelector", "Expression", "Expresie"),
+    ("text.removeAllAnimators", "Remove All Text Animators", "Eliminare toți animatorii de text"),
+    ("prop.setExpression", "Add Expression", "Adăugare expresie"),
+    ("essential.addProperty", "Add Property to Essential Graphics", "Adăugare proprietate la grafica esențială"),
+    ("prop.separateDimensions", "Separate Dimensions", "Separare dimensiuni"),
+    ("track.camera", "Track Camera", "Urmărire cameră"),
+    ("track.warpStabilizer", "Warp Stabilizer VFX", "Stabilizator prin deformare VFX"),
+    ("track.motion", "Track Motion", "Urmărire mișcare"),
+    ("track.stabilize", "Stabilize Motion", "Stabilizare mișcare"),
+    ("track.property", "Track this Property", "Urmărire pentru această proprietate"),
+    ("anim.reveal", "Reveal Properties with Keyframes", "Afișare proprietăți cu cadre cheie"),
+    ("anim.reveal", "Reveal Properties with Animation", "Afișare proprietăți cu animație"),
+    ("anim.reveal", "Reveal All Modified Properties", "Afișare toate proprietățile modificate"),
+    ("", "View", "Vizualizare"),
+    ("view.newViewer", "New Viewer", "Vizualizator nou"),
+    ("view.splitLockedViewer", "Split with New Locked Viewer", "Divizare cu vizualizator nou blocat"),
+    ("view.zoomIn", "Zoom In", "Mărire"),
+    ("view.zoomOut", "Zoom Out", "Micșorare"),
+    ("", "Resolution", "Rezoluție"),
+    ("view.res.full", "Full", "Completă"),
+    ("view.res.half", "Half", "Jumătate"),
+    ("view.res.third", "Third", "O treime"),
+    ("view.res.quarter", "Quarter", "Un sfert"),
+    ("view.res.custom", "Custom...", "Personalizată..."),
+    ("view.displayColorManagement", "Use Display Color Management", "Utilizare gestionarea culorilor pentru afișaj"),
+    ("", "Simulate Output", "Simulare ieșire"),
+    ("view.simulateOutput", "No Output Simulation", "Fără simulare ieșire"),
+    ("view.simulateOutput", "HDTV (Rec. 709)", "HDTV (Rec. 709)"),
+    ("view.simulateOutput", "SDTV NTSC", "SDTV NTSC"),
+    ("view.simulateOutput", "SDTV PAL", "SDTV PAL"),
+    ("view.simulateOutput", "Legacy Macintosh RGB (Gamma 1.8)", "RGB Macintosh vechi (gamma 1,8)"),
+    ("view.simulateOutput", "Internet Standard RGB (sRGB)", "RGB standard pentru internet (sRGB)"),
+    ("view.simulateOutput", "UHDTV (Rec. 2020)", "UHDTV (Rec. 2020)"),
+    ("view.simulateOutput", "Display P3", "Display P3"),
+    ("view.simulateOutput", "Linear (1.0 Gamma)", "Liniar (gamma 1,0)"),
+    ("view.customRgb", "My Custom RGB...", "RGB-ul meu personalizat..."),
+    ("view.simulateOutput", "Custom...", "Personalizată..."),
+    ("view.rulers", "Show Rulers", "Afișare rigle"),
+    ("", "Panel Background Color", "Culoare fundal panou"),
+    ("view.panelBackground", "Black", "Negru"),
+    ("view.panelBackground", "Dark Gray", "Gri închis"),
+    ("view.panelBackground", "Medium Gray (Default)", "Gri mediu (implicit)"),
+    ("view.panelBackground", "Light Gray", "Gri deschis"),
+    ("view.panelBackground", "White", "Alb"),
+    ("view.panelBackground", "Custom", "Personalizată"),
+    ("view.panelBackground", "Select Custom Background Color...", "Selectare culoare de fundal personalizată..."),
+    ("view.guides", "Show Guides", "Afișare ghidaje"),
+    ("view.snapToGuides", "Snap to Guides", "Aliniere automată la ghidaje"),
+    ("view.lockGuides", "Lock Guides", "Blocare ghidaje"),
+    ("view.addGuide", "Add Guide...", "Adăugare ghidaj..."),
+    ("view.addPercentGuide", "Add Percentage Guide...", "Adăugare ghidaj procentual..."),
+    ("view.convertGuides", "Convert Guides to Percentage", "Conversie ghidaje în procente"),
+    ("view.convertGuides", "Convert Guides to Pixels", "Conversie ghidaje în pixeli"),
+    ("view.clearGuides", "Clear Guides", "Eliminare ghidaje"),
+    ("view.importGuides", "Import Guides...", "Importare ghidaje..."),
+    ("view.exportGuides", "Export Guides...", "Exportare ghidaje..."),
+    ("view.grid", "Show Grid", "Afișare grilă"),
+    ("view.snapToGrid", "Snap to Grid", "Aliniere automată la grilă"),
+    ("view.snapping", "Snapping", "Aliniere automată"),
+    ("view.options", "View Options...", "Opțiuni de vizualizare..."),
+    ("view.layerControls", "Show Layer Controls", "Afișare controale strat"),
+    ("", "Switch View Layout", "Comutare dispunere vizualizări"),
+    ("view.layout", "1 View", "1 vizualizare"),
+    ("view.layout", "2 Views", "2 vizualizări"),
+    ("view.layout", "4 Views", "4 vizualizări"),
+    ("view.shareViewOptions", "Share View Options", "Partajare opțiuni de vizualizare"),
+    ("", "Switch 3D View", "Comutare vizualizare 3D"),
+    ("view.3d.activeCamera", "Active Camera", "Cameră activă"),
+    ("view.3d.default", "Default", "Implicită"),
+    ("view.3d.front", "Front", "Față"),
+    ("view.3d.left", "Left", "Stânga"),
+    ("view.3d.top", "Top", "Sus"),
+    ("view.3d.back", "Back", "Spate"),
+    ("view.3d.right", "Right", "Dreapta"),
+    ("view.3d.bottom", "Bottom", "Jos"),
+    ("view.3d.custom1", "Custom View 1", "Vizualizare personalizată 1"),
+    ("view.3d.custom2", "Custom View 2", "Vizualizare personalizată 2"),
+    ("view.3d.custom3", "Custom View 3", "Vizualizare personalizată 3"),
+    ("", "Assign Shortcut to 3D View", "Atribuire comandă rapidă pentru vizualizarea 3D"),
+    ("view.3d.last", "Switch to Last 3D View", "Comutare la ultima vizualizare 3D"),
+    ("view.lookAtSelected", "Look at Selected Layers", "Orientare spre straturile selectate"),
+    ("view.lookAtAll", "Look at All Layers", "Orientare spre toate straturile"),
+    ("time.set", "Go to Time...", "Salt la un anumit moment..."),
+    ("view.fullScreen", "Enter Full Screen", "Intrare în modul ecran complet"),
+    ("", "Window", "Fereastră"),
+    ("", "Workspace", "Spațiu de lucru"),
+    ("window.workspace", "Default", "Implicit"),
+    ("window.workspace", "Review", "Revizuire"),
+    ("window.workspace", "Learn", "Învățare"),
+    ("window.workspace", "Small Screen", "Ecran mic"),
+    ("window.workspace", "Standard", "Standard"),
+    ("window.workspace", "All Panels", "Toate panourile"),
+    ("window.workspace", "Animation", "Animație"),
+    ("window.workspace", "Color", "Culoare"),
+    ("window.workspace", "Effects", "Efecte"),
+    ("window.workspace", "Essential Graphics", "Grafică esențială"),
+    ("window.workspace", "Minimal", "Minimal"),
+    ("window.workspace", "Motion Tracking", "Urmărire mișcare"),
+    ("window.workspace", "Paint", "Pictură"),
+    ("window.workspace", "Text", "Text"),
+    ("window.workspace", "Undocked Panels", "Panouri detașate"),
+    ("window.resetWorkspace", "Reset to Saved Layout", "Resetare la dispunerea salvată"),
+    ("window.saveWorkspace", "Save Changes to this Workspace", "Salvare modificări în acest spațiu de lucru"),
+    ("window.saveWorkspaceAs", "Save as New Workspace...", "Salvare ca spațiu de lucru nou..."),
+    ("window.editWorkspaces", "Edit Workspaces...", "Editare spații de lucru..."),
+    ("", "Assign Shortcut to Workspace", "Atribuire comandă rapidă pentru spațiul de lucru"),
+    ("window.panel", "Align", "Aliniere"),
+    ("window.panel", "Audio", "Audio"),
+    ("window.panel", "Brushes", "Pensule"),
+    ("window.panel", "Character", "Caracter"),
+    ("window.panel", "Content-Aware Fill", "Umplere în funcție de conținut"),
+    ("window.panel", "Effects & Presets", "Efecte și presetări"),
+    ("window.panel", "Essential Graphics", "Grafică esențială"),
+    ("window.panel", "Info", "Informații"),
+    ("help.inAppTutorials", "Learn", "Învățare"),
+    ("window.panel", "Video Scopes", "Instrumente de măsurare video"),
+    ("window.panel", "Mask Interpolation", "Interpolare mască"),
+    ("window.panel", "Media Browser", "Navigator media"),
+    ("window.panel", "Metadata", "Metadate"),
+    ("window.panel", "Motion Sketch", "Schiță de mișcare"),
+    ("window.panel", "Paint", "Pictură"),
+    ("window.panel", "Paragraph", "Paragraf"),
+    ("window.panel", "Preview", "Previzualizare"),
+    ("window.panel", "Progress", "Progres"),
+    ("window.panel", "Properties", "Proprietăți"),
+    ("window.panel", "Script Console", "Consolă de scripturi"),
+    ("window.panel", "Smoother", "Netezire"),
+    ("window.panel", "Tools", "Instrumente"),
+    ("window.panel", "Tracker", "Urmăritor"),
+    ("window.panel", "Wiggler", "Variație aleatorie"),
+    ("window.panel", "Composition", "Compoziție"),
+    ("window.panel", "Flowchart", "Diagramă de flux"),
+    ("window.panel", "Footage", "Material"),
+    ("window.panel", "Layer", "Strat"),
+    ("window.panel", "Project", "Proiect"),
+    ("window.panel", "Render Queue", "Coadă de randare"),
+    ("window.panel", "Timeline", "Cronologie"),
+    ("window.panel", "Create Nulls From Paths", "Creare obiecte nule din trasee"),
+    ("window.panel", "VR Comp Editor", "Editor de compoziții VR"),
+    ("", "Help", "Ajutor"),
+    ("help.docs", "ADD Effect Help...", "Ajutor ADD Effect..."),
+    ("help.docs", "Scripting Help...", "Ajutor pentru scriptare..."),
+    ("help.docs", "Expression Reference...", "Referință expresii..."),
+    ("help.docs", "Effect Reference...", "Referință efecte..."),
+    ("anim.browsePresets", "Animation Presets...", "Presetări de animație..."),
+    ("app.keyboardShortcuts", "Keyboard Shortcuts...", "Comenzi rapide de la tastatură..."),
+    ("help.inAppTutorials", "In-App Tutorials...", "Tutoriale în aplicație..."),
+    ("help.onlineTutorials", "Online Tutorials...", "Tutoriale online..."),
+    ("help.systemReport", "System Compatibility Report...", "Raport de compatibilitate a sistemului..."),
+    ("help.enableLogging", "Enable Logging", "Activare jurnalizare"),
+    ("help.revealLogFile", "Reveal Logging File", "Afișare fișier jurnal"),
+    ("help.reportIssue", "Provide Feedback...", "Trimitere feedback..."),
+    ("help.github", "ADD Effect on GitHub", "ADD Effect pe GitHub"),
+    ("file.openDemoProject", "Open Demo Project", "Deschidere proiect demonstrativ"),
+    ("", "Recent Script Files", "Fișiere script recente"),
+    ("layer.newPrimitive", "3D Primitive...", "Primitivă 3D..."),
+    ("keys.setMuted", "Mute Keyframes", "Dezactivare cadre cheie"),
+    ("keys.setMuted", "Unmute Keyframes", "Reactivare cadre cheie"),
+    ("", "Quick Set Anchor", "Setare rapidă punct de ancorare"),
+    ("layer.quickSetAnchor", "Top Left", "Stânga sus"),
+    ("layer.quickSetAnchor", "Top", "Sus"),
+    ("layer.quickSetAnchor", "Top Right", "Dreapta sus"),
+    ("layer.quickSetAnchor", "Left", "Stânga"),
+    ("layer.quickSetAnchor", "Center", "Centru"),
+    ("layer.quickSetAnchor", "Right", "Dreapta"),
+    ("layer.quickSetAnchor", "Bottom Left", "Stânga jos"),
+    ("layer.quickSetAnchor", "Bottom", "Jos"),
+    ("layer.quickSetAnchor", "Bottom Right", "Dreapta jos"),
+    ("layer.unprecompose", "Un-precompose", "Desfacere precompoziție"),
+    ("effect.plugins.install", "Install Effect Plug-in...", "Instalare plugin de efect..."),
+    ("effect.plugins.install", "Install Effect Plug-in Bundle (Folder)...", "Instalare pachet de pluginuri de efect (dosar)..."),
+    ("prefs.open", "Plug-in Library...", "Biblioteca de pluginuri..."),
 ];
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use effectcraft_engine::menus::{MenuNode, TREE, parse};
+    use add_effect_engine::menus::{MenuNode, TREE, parse};
     use serde_json::json;
     use std::collections::BTreeSet;
 
@@ -8888,7 +9522,7 @@ mod tests {
 
     #[test]
     fn swedish_translates_menus_without_changing_bindings_or_user_names() {
-        let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
         app.session.execute("prefs.set", json!({"key": "general.language", "value": "en"})).unwrap();
         app.session.prefs.push_recent("File.ecproj");
         let en = crate::native_menu::build(&app);
@@ -8933,6 +9567,58 @@ mod tests {
                 assert_eq!(label(&app, command, source), translated);
                 assert_eq!(label(&app, "file.openRecent", source), source);
             }
+        }
+        app.session.history.undo.clear();
+        app.session.execute("prefs.set", json!({"key": "general.language", "value": "en"})).unwrap();
+        assert_eq!(crate::native_menu::build(&app), en);
+    }
+
+    /// Romanian draws every menu in Romanian without changing a binding, keeps the user's own
+    /// names (recent files, workspaces, undo steps) as typed, and writes ș and ț with the comma
+    /// below: the cedilla forms are a different letter to spell checkers, search and screen readers.
+    #[test]
+    fn romanian_translates_menus_without_changing_bindings_or_user_names() {
+        for (command, english, translated) in ROMANIAN {
+            assert!(!translated.contains(['ş', 'ţ', 'Ş', 'Ţ']), "{command} / {english}: {translated} uses a cedilla");
+        }
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
+        app.session.execute("prefs.set", json!({"key": "general.language", "value": "en"})).unwrap();
+        app.session.prefs.push_recent("File.ecproj");
+        let en = crate::native_menu::build(&app);
+        app.session.execute("prefs.set", json!({"key": "general.language", "value": "ro"})).unwrap();
+        let ro = crate::native_menu::build(&app);
+        assert_eq!(language(&app), "ro");
+        assert!(romanian(&app));
+        assert!(!swedish(&app));
+        let bindings = |menu: &crate::native_menu::NativeMenu| {
+            menu.items().into_iter().map(|i| (i.id.clone(), i.command.clone(), i.params.clone(), i.shortcut.clone(), i.enabled, i.checked)).collect::<Vec<_>>()
+        };
+        assert_eq!(bindings(&en), bindings(&ro));
+        let drawn = |menu: &crate::native_menu::NativeMenu, command: &str| menu.items().into_iter().find(|i| i.command == command).map(|i| i.label.clone());
+        for command in ["comp.new", "keys.easyEase", "layer.newSolid"] {
+            assert!(drawn(&ro, command).is_some_and(|label| Some(&label) != drawn(&en, command).as_ref()), "{command} is drawn in English");
+        }
+        assert_eq!(drawn(&ro, "file.openRecent"), drawn(&en, "file.openRecent"), "a recent file keeps its name");
+        for source in ["File", "Edit", "Composition", "Layer", "Window", "Help"] {
+            assert_ne!(label(&app, "", source), source, "{source} is drawn in English");
+        }
+        assert_eq!(label(&app, "unknown.command", "Text"), "Text");
+        let named = submenu(&app, "Assign Shortcut to Workspace", "Assign Shortcut to “File Ana” Workspace".into());
+        assert!(named.ends_with("„File Ana”") && !named.contains("Assign"), "{named}");
+        let view = submenu(&app, "Assign Shortcut to 3D View", "Assign Shortcut to “Top”".into());
+        assert!(view.ends_with("„Top”") && !view.contains("Assign"), "{view}");
+        let undo = MenuEntry { label: "Undo".into(), command: "edit.undo".into(), params: json!({}), shortcut: None, alt_shortcuts: vec![] };
+        let nothing = entry(&app, &undo, "Can't Undo".into());
+        assert_ne!(nothing, "Can't Undo");
+        app.session.history.undo.push(("File Ana".into(), app.session.project.clone()));
+        let step = entry(&app, &undo, "Undo File Ana".into());
+        assert!(step.ends_with(" File Ana") && step != nothing && !step.starts_with("Undo"), "{step}");
+        for command in ["file.revealInFinder", "layer.revealInFinder"] {
+            let sources = ["Reveal in Finder", "Reveal in Explorer", "Reveal in File Manager"];
+            let labels: BTreeSet<&str> = sources.iter().map(|source| label(&app, command, source)).collect();
+            assert_eq!(labels.len(), sources.len(), "{command}: each platform names its own file manager");
+            assert!(sources.iter().all(|source| !labels.contains(source)), "{command}: {labels:?}");
+            assert_eq!(label(&app, "file.openRecent", "Reveal in Explorer"), "Reveal in Explorer");
         }
         app.session.history.undo.clear();
         app.session.execute("prefs.set", json!({"key": "general.language", "value": "en"})).unwrap();
@@ -9036,7 +9722,7 @@ mod tests {
     /// Windows/Linux catalog miss, while filenames and unrelated commands stay untouched.
     #[test]
     fn ukrainian_reveal_labels_follow_the_platform_file_manager() {
-        let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
         app.session.execute("prefs.set", json!({"key": "general.language", "value": "uk"})).unwrap();
         for command in ["file.revealInFinder", "layer.revealInFinder"] {
             for (source, translated) in [
@@ -9059,7 +9745,7 @@ mod tests {
 
     #[test]
     fn language_changes_native_labels_without_changing_commands_or_parameters() {
-        let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
         app.session.execute("prefs.set", json!({"key":"general.language", "value":"en"})).unwrap();
         let en = crate::native_menu::build(&app);
         let state = crate::native_menu::state_key(&app);
@@ -9082,7 +9768,7 @@ mod tests {
     /// English (#1450).
     #[test]
     fn the_reveal_command_names_the_file_manager_in_every_catalog() {
-        let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
         for (code, explorer, manager) in REVEAL_FINDER {
             app.session.execute("prefs.set", json!({"key":"general.language", "value": code})).unwrap();
             assert_eq!(label(&app, "file.revealInFinder", "Reveal in Explorer"), *explorer, "{code}");
@@ -9116,10 +9802,10 @@ mod tests {
             ("fr", "Annuler", "Impossible d'annuler", "Rétablir", "Impossible de rétablir"),
             ("de", "Rückgängig", "Rückgängig nicht möglich", "Wiederholen", "Wiederholen nicht möglich"),
         ] {
-            let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+            let mut app = AddEffectApp::new(add_effect_engine::Session::default());
             app.session.execute("prefs.set", json!({"key": "general.language", "value": language})).unwrap();
-            let entry_of = |app: &EffectcraftApp, command: &str| {
-                let (_, e) = effectcraft_engine::menus::entries().into_iter().find(|(_, e)| e.command == command).unwrap();
+            let entry_of = |app: &AddEffectApp, command: &str| {
+                let (_, e) = add_effect_engine::menus::entries().into_iter().find(|(_, e)| e.command == command).unwrap();
                 entry(app, e, e.label.clone())
             };
             assert_eq!(entry_of(&app, "edit.undo"), no_undo, "{language}");
@@ -9182,6 +9868,10 @@ mod tests {
             (Some("sv-SE"), "sv"),
             (Some("sv-FI"), "sv"),
             (Some("sv_SE.UTF-8"), "sv"),
+            (Some("ro"), "ro"),
+            (Some("ro-RO"), "ro"),
+            (Some("ro-MD"), "ro"),
+            (Some("ro_RO.UTF-8"), "ro"),
             (Some("en-US"), "en"),
             (Some("jv-ID"), "en"),
             (Some("nl-NL"), "en"),
@@ -9189,7 +9879,7 @@ mod tests {
         ] {
             assert_eq!(supported(locale), language, "{locale:?}");
         }
-        let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
         assert_eq!(app.session.prefs.general.language, "system", "the default");
         assert_eq!(system_language(), "en", "test builds pin Match System to English (#3244)");
         assert_eq!(language(&app), "en");
@@ -9204,6 +9894,7 @@ mod tests {
             (polish(&app), "pl"),
             (georgian(&app), "ka"),
             (swedish(&app), "sv"),
+            (romanian(&app), "ro"),
         ] {
             assert!(!flag, "Match System shows {name} in a test build");
         }
@@ -9242,9 +9933,10 @@ mod tests {
             ("pl", POLISH),
             ("ka", GEORGIAN),
             ("sv", SWEDISH),
+            ("ro", ROMANIAN),
         ] {
             for id in ["file.importAep", "file.exportAep"] {
-                let drawn = effectcraft_engine::menus::entries().into_iter().find(|(_, e)| e.command == id).map(|(_, e)| e.label.clone()).unwrap_or_default();
+                let drawn = add_effect_engine::menus::entries().into_iter().find(|(_, e)| e.command == id).map(|(_, e)| e.label.clone()).unwrap_or_default();
                 assert!(catalog.iter().any(|(command, english, _)| *command == id && *english == drawn), "{code} has no {id} row for {drawn:?}");
             }
         }
@@ -9262,6 +9954,7 @@ mod tests {
             ("pl", POLISH),
             ("ka", GEORGIAN),
             ("sv", SWEDISH),
+            ("ro", ROMANIAN),
         ] {
             for (command, en, translated) in catalog {
                 assert_eq!(en.contains("..."), translated.contains("..."), "{code} {command} / {en}: {translated}");
@@ -9303,9 +9996,9 @@ mod tests {
 
     #[test]
     fn ukrainian_catalog_matches_the_settings_registry() {
-        let codes: Vec<_> = effectcraft_engine::prefs::LANGUAGES.iter().map(|(_, code)| *code).filter(|code| !matches!(*code, "system" | "en")).collect();
+        let codes: Vec<_> = add_effect_engine::prefs::LANGUAGES.iter().map(|(_, code)| *code).filter(|code| !matches!(*code, "system" | "en")).collect();
         assert_eq!(codes, CATALOG_CODES);
-        assert!(effectcraft_engine::prefs::LANGUAGES.contains(&("Українська", "uk")));
+        assert!(add_effect_engine::prefs::LANGUAGES.contains(&("Українська", "uk")));
         assert_eq!(code("uk"), "uk");
         assert_eq!(code("unknown"), "en");
     }
@@ -9315,7 +10008,7 @@ mod tests {
     /// English (#1449).
     #[test]
     fn every_catalog_language_translates_menu_entries() {
-        let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
         let menu_entry = |command: &str, label: &str| MenuEntry {
             label: label.into(),
             command: command.into(),
@@ -9345,7 +10038,7 @@ mod tests {
 
     #[test]
     fn general_settings_exposes_the_language_automation_id() {
-        let mut app = EffectcraftApp::new(effectcraft_engine::Session::default());
+        let mut app = AddEffectApp::new(add_effect_engine::Session::default());
         let ctx = egui::Context::default();
         crate::framework::install_headless(&ctx);
         let tokens = crate::theme::Tokens::for_kind(crate::theme::ThemeKind::Dark);

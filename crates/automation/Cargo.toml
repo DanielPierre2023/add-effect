@@ -1,6 +1,6 @@
 [package]
-name = "effectcraft-automation"
-description = "EffectCraft MCP server (JSON-RPC 2.0 over stdio) over a headless session or bridged to the running app's control channel"
+name = "add-effect-automation"
+description = "ADD Effect MCP server (JSON-RPC 2.0 over stdio) over a headless session or bridged to the running app's control channel"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -12,13 +12,13 @@ workspace = true
 [dependencies]
 craft-jsonrpc = { workspace = true }
 craft-mime = { workspace = true }
-effectcraft-engine = { workspace = true }
+add-effect-engine = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
 image = { workspace = true }
-effectcraft-model = { workspace = true }
+add-effect-model = { workspace = true }
 
 [dev-dependencies]
-effectcraft-script = { workspace = true }
-effectcraft-host = { workspace = true }
+add-effect-script = { workspace = true }
+add-effect-host = { workspace = true }
 tempfile = { workspace = true }

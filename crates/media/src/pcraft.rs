@@ -1,8 +1,8 @@
 //! PhotoCraft's saved composite and canvas-sized raster or cached layer pixels.
 
+use add_effect_project::{AlphaMode, Footage};
+use add_effect_raster::Image;
 use craft_doc::{Layer, RenditionKind, Samples};
-use effectcraft_project::{AlphaMode, Footage};
-use effectcraft_raster::Image;
 
 use crate::convert::{AlphaOp, dynamic_to_image};
 use crate::{MediaError, Result};
@@ -13,7 +13,7 @@ const MAX_PIXELS: u64 = 16 << 20;
 // (16 B), two blur images (32 B) and output (16 B), even where lifetimes do not
 // overlap. Twelve Mi pixels fit within a 1 GiB working-buffer budget (84 B/pixel).
 const MAX_LAYER_PIXELS: u64 = 12 << 20;
-pub(crate) const MAX_INPUT_BYTES: u64 = effectcraft_project::PCRAFT_MAX_INPUT;
+pub(crate) const MAX_INPUT_BYTES: u64 = add_effect_project::PCRAFT_MAX_INPUT;
 
 pub(crate) fn sniff(path: &str, bytes: &[u8]) -> bool {
     path.to_ascii_lowercase().ends_with(".pcraft") || craft_doc::sniff(bytes) == Some(craft_doc::Kind::PhotoCraft)
@@ -133,10 +133,10 @@ pub(crate) fn decode(path: &str, bytes: &[u8], footage: &Footage, op: AlphaOp) -
         let mut alpha = mask_image(path, w, h, mask.alpha)?;
         let sigma = if mask.feather.is_finite() { f64::from(mask.feather.clamp(0.0, 1000.0)) } else { 0.0 };
         if sigma > 0.0 {
-            alpha = if effectcraft_raster::gaussian_is_exact(sigma, sigma) {
-                effectcraft_raster::gaussian_blur_exact(&alpha, sigma, sigma, true)
+            alpha = if add_effect_raster::gaussian_is_exact(sigma, sigma) {
+                add_effect_raster::gaussian_blur_exact(&alpha, sigma, sigma, true)
             } else {
-                effectcraft_raster::gaussian_blur(&alpha, sigma, sigma, true)
+                add_effect_raster::gaussian_blur(&alpha, sigma, sigma, true)
             };
         }
         let density = if mask.density.is_finite() { mask.density.clamp(0.0, 1.0) } else { 1.0 };

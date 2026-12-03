@@ -10,12 +10,12 @@ gpu = { max-threads = 1 }
 # UI harnesses can create a device lazily when rendering a screenshot, so include
 # the whole UI package instead of an incomplete list of GPU-named tests.
 [[profile.default.overrides]]
-filter = 'package(effectcraft-gpu) | package(effectcraft-ui-egui) | package(effectcraft-sam2) | (package(effectcraft-cli) & test(/^cli::gpu_adapter_name_/))'
+filter = 'package(add-effect-gpu) | package(add-effect-ui-egui) | package(add-effect-sam2) | (package(add-effect-cli) & test(/^cli::gpu_adapter_name_/))'
 test-group = 'gpu'
 
 # This sub-second test can stall indefinitely. Keep its assertions and surface the last
 # flushed stage on timeout instead of waiting for the whole job to be cancelled.
 [[profile.default.overrides]]
-filter = 'binary_id(=effectcraft-export::it) & test(=roundtrip::prores_mov_roundtrip)'
+filter = 'binary_id(=add-effect-export::it) & test(=roundtrip::prores_mov_roundtrip)'
 slow-timeout = { period = "60s", terminate-after = 2, on-timeout = "fail" }
 failure-output = "immediate"

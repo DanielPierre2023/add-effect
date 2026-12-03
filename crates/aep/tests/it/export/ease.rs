@@ -4,10 +4,10 @@
 //! Effects' in time, interpolation and ease.
 
 use crate::export::helpers::*;
-use effectcraft_aep::export::LossCategory;
-use effectcraft_aep::import::{ImportOptions, import};
-use effectcraft_aep::{Body, Chunk, parse};
-use effectcraft_project::Project;
+use add_effect_aep::export::LossCategory;
+use add_effect_aep::import::{ImportOptions, import};
+use add_effect_aep::{Body, Chunk, parse};
+use add_effect_project::Project;
 
 /// The key records (`ldat`) of the first property named `name` below a layer, split into records.
 fn key_records(bytes: &[u8], name: &str) -> Vec<Vec<u8>> {

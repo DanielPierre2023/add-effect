@@ -5,10 +5,10 @@
 //! burning film, bump-mapped glass / plastic surfaces lit by an effect light, hexagonal tiling,
 //! a colour map sampled from the image itself); the maths is our own.
 
-use effectcraft_color::rgb_to_hsl;
-use effectcraft_keyframe::Value;
-use effectcraft_project::ParamUi;
-use effectcraft_raster::{Image, Px};
+use add_effect_color::rgb_to_hsl;
+use add_effect_keyframe::Value;
+use add_effect_project::ParamUi;
+use add_effect_raster::{Image, Px};
 use rayon::prelude::*;
 
 use crate::noise::fbm;
@@ -196,7 +196,7 @@ fn height_field(ctx: &EffectCtx, b: &Buf) -> Plane {
             1 => c[1],
             2 => c[2],
             3 => return a,
-            4 => effectcraft_color::luminance(c[0], c[1], c[2]),
+            4 => add_effect_color::luminance(c[0], c[1], c[2]),
             _ => rgb_to_hsl(c[0], c[1], c[2]).2,
         };
         v * a
@@ -432,7 +432,7 @@ fn smoothie(ctx: &EffectCtx, mut b: Buf) -> Buf {
             1 => c[1],
             2 => c[2],
             3 => a,
-            4 => effectcraft_color::luminance(c[0], c[1], c[2]),
+            4 => add_effect_color::luminance(c[0], c[1], c[2]),
             5 => rgb_to_hsl(c[0], c[1], c[2]).2,
             6 => rgb_to_hsl(c[0], c[1], c[2]).0,
             _ => rgb_to_hsl(c[0], c[1], c[2]).1,

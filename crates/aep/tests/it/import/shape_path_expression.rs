@@ -4,10 +4,10 @@
 //! nothing. It keeps the path, empty, with its expression; an empty path without one is still
 //! reported.
 
-use effectcraft_aep::import::{ImportOptions, LossCategory, import};
-use effectcraft_aep::{AepFile, Body, Chunk, parse, write};
-use effectcraft_keyframe::Value;
-use effectcraft_project::Project;
+use add_effect_aep::import::{ImportOptions, LossCategory, import};
+use add_effect_aep::{AepFile, Body, Chunk, parse, write};
+use add_effect_keyframe::Value;
+use add_effect_project::Project;
 
 const CASE: &str = "240-shape-custom-path-tangents.aep";
 const EXPRESSION: &str = "createPath([[0,0],[100,0],[100,50],[0,50]], [], [], true)";
@@ -72,7 +72,7 @@ fn empty_path(expression: Option<&str>) -> Option<Vec<u8>> {
     Some(write(&file).unwrap())
 }
 
-fn import_allowing(bytes: &[u8]) -> (Project, effectcraft_aep::import::ImportResult) {
+fn import_allowing(bytes: &[u8]) -> (Project, add_effect_aep::import::ImportResult) {
     let mut project = Project::default();
     let none = |_: &str| false;
     let r = import(&mut project, bytes, &ImportOptions { allow_losses: true, ..ImportOptions::new(&none) }).unwrap();

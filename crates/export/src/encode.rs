@@ -4,10 +4,10 @@
 
 use std::io::Write;
 
+use add_effect_project::render_queue::{AudioFormat, Channels, OutputFormat, ProResProfile};
+use add_effect_project::{Comp, ProjectSettings};
+use add_effect_time::{FrameRate, Tick};
 use craft_media::isobmff::{Brand, ColorInfo, FourCc, Mp4Writer, PcmConfig, SampleEntry, TrackConfig, WriteSample, WriterOptions};
-use effectcraft_project::render_queue::{AudioFormat, Channels, OutputFormat, ProResProfile};
-use effectcraft_project::{Comp, ProjectSettings};
-use effectcraft_time::{FrameRate, Tick};
 use rayon::prelude::*;
 use web_time::Instant;
 
@@ -35,7 +35,7 @@ pub(crate) struct Codes {
 }
 
 pub(crate) fn output_codes(settings: &ProjectSettings, channels: Channels) -> Codes {
-    use effectcraft_project::ColorSpace as Space;
+    use add_effect_project::ColorSpace as Space;
     let output = settings.working_space.and(settings.output_space).filter(|_| channels != Channels::Alpha);
     let (primaries, transfer) = match output {
         None | Some(Space::Srgb | Space::Rec709) => (1, 1),
@@ -185,7 +185,7 @@ impl VideoEncoder for H264 {
     }
 }
 
-pub(crate) use effectcraft_raster::yuv::rgba_to_yuv420;
+pub(crate) use add_effect_raster::yuv::rgba_to_yuv420;
 
 // ---------------------------------------------------------------- ProRes
 
@@ -318,8 +318,8 @@ fn deinterleave(buf: &[f32], channels: usize) -> Vec<Vec<f32>> {
 
 /// The comp's audio over `n` samples from `start`, interleaved with the module's channel count
 /// (mono = the average of left and right).
-pub(crate) fn mix(cx: &Cx, start: effectcraft_time::Tick, n: usize, sr: u32) -> Vec<f32> {
-    let st = effectcraft_render::audio::mix_comp(&cx.project, cx.footage, cx.expr, cx.comp, start, n, sr);
+pub(crate) fn mix(cx: &Cx, start: add_effect_time::Tick, n: usize, sr: u32) -> Vec<f32> {
+    let st = add_effect_render::audio::mix_comp(&cx.project, cx.footage, cx.expr, cx.comp, start, n, sr);
     if cx.output.audio_channels == 1 { st.as_chunks::<2>().0.iter().map(|p| (p[0] + p[1]) * 0.5).collect() } else { st }
 }
 
@@ -370,7 +370,7 @@ pub(crate) async fn movie(job: &Cx<'_>, comp: &Comp, w: u32, h: u32, st: &mut St
     let brand = if matches!(fmt, OutputFormat::ProRes | OutputFormat::Uncompressed) { Brand::Mov } else { Brand::Mp4 };
     let batch = batch_size();
     let yuv = venc.takes_yuv420();
-    let render = |_: u64, img: effectcraft_raster::Image| -> Pixels {
+    let render = |_: u64, img: add_effect_raster::Image| -> Pixels {
         let px = job.pixels(&img, comp, channels, w, h);
         if yuv { Pixels::Yuv420(Yuv420::from_rgba(&px, w as usize, h as usize)) } else { Pixels::Rgba(px) }
     };
@@ -519,7 +519,7 @@ pub(crate) async fn movie(job: &Cx<'_>, comp: &Comp, w: u32, h: u32, st: &mut St
 
 #[cfg(test)]
 mod tests {
-    use effectcraft_raster::yuv::{UNIT8, round_pos};
+    use add_effect_raster::yuv::{UNIT8, round_pos};
 
     use super::*;
 
@@ -637,14 +637,14 @@ mod tests {
     /// encoding), also when the destination refuses it.
     #[test]
     fn an_audio_mux_write_counts_as_writing() {
-        use effectcraft_project::render_queue::{OutputModule, RenderSettings};
-        let (project, settings, output) = (effectcraft_project::Project::default(), RenderSettings::default(), OutputModule::for_format(OutputFormat::ProRes));
+        use add_effect_project::render_queue::{OutputModule, RenderSettings};
+        let (project, settings, output) = (add_effect_project::Project::default(), RenderSettings::default(), OutputModule::for_format(OutputFormat::ProRes));
         let job = crate::Job {
             project: &project,
-            footage: &effectcraft_render::NoFootage,
+            footage: &add_effect_render::NoFootage,
             expr: None,
             accel: None,
-            comp: effectcraft_project::ItemId(0),
+            comp: add_effect_project::ItemId(0),
             settings: &settings,
             output: &output,
             path: "/a/movie.mov",

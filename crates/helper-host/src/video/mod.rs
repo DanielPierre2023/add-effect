@@ -1,4 +1,4 @@
-//! EffectCraft's side of hardware video helpers (`docs/video-helper-protocol.md`, RFC-0031): the
+//! ADD Effect's side of hardware video helpers (`docs/video-helper-protocol.md`, RFC-0031): the
 //! messages ([`wire`]), the rules for each reply ([`jobs`]), the running helper and its encode
 //! jobs ([`client`]), and here, finding the program and checking its `hello`.
 
@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 use crate::protocol::PROTOCOL_VERSION;
 use wire::{VIDEO_VERSION, VideoHello, VideoReply};
 
-pub const PROGRAM_NAME: &str = "effectcraft-helper-video";
+pub const PROGRAM_NAME: &str = "add-effect-helper-video";
 
 pub fn program_file_name() -> String {
     if cfg!(windows) { format!("{PROGRAM_NAME}.exe") } else { PROGRAM_NAME.to_string() }
@@ -24,7 +24,7 @@ pub fn is_video_program(path: &Path) -> bool {
 }
 
 /// Only `helpers/` next to the executable (`Contents/Helpers` in a macOS bundle), never the
-/// settings folder, `EFFECTCRAFT_HELPER_PATH`, `PATH` or the current folder: a user-writable
+/// settings folder, `ADD_EFFECT_HELPER_PATH`, `PATH` or the current folder: a user-writable
 /// folder must not be able to supply the program that gets the GPU.
 pub fn find_video_helper() -> Option<PathBuf> {
     let exe = std::env::current_exe().ok()?;
@@ -57,7 +57,7 @@ pub fn check_hello(reply: VideoReply, app_version: &str) -> Result<VideoHello, S
     let who = format!("{name} {helper_version}");
     if version != PROTOCOL_VERSION {
         return Err(format!(
-            "the video helper {who} speaks helper protocol {version}, this EffectCraft {app_version} speaks {PROTOCOL_VERSION}: install the video helper built for EffectCraft {app_version}"
+            "the video helper {who} speaks helper protocol {version}, this ADD Effect {app_version} speaks {PROTOCOL_VERSION}: install the video helper built for ADD Effect {app_version}"
         ));
     }
     let Some(video) = video else {
@@ -65,7 +65,7 @@ pub fn check_hello(reply: VideoReply, app_version: &str) -> Result<VideoHello, S
     };
     if video.version != VIDEO_VERSION {
         return Err(format!(
-            "the video helper {who} speaks video protocol {}, this EffectCraft {app_version} speaks {VIDEO_VERSION}: install the video helper built for EffectCraft {app_version}",
+            "the video helper {who} speaks video protocol {}, this ADD Effect {app_version} speaks {VIDEO_VERSION}: install the video helper built for ADD Effect {app_version}",
             video.version
         ));
     }
@@ -74,7 +74,7 @@ pub fn check_hello(reply: VideoReply, app_version: &str) -> Result<VideoHello, S
     };
     if app < min {
         return Err(format!(
-            "the video helper {who} needs EffectCraft {} or newer, this is {app_version}: update EffectCraft or install an older video helper",
+            "the video helper {who} needs ADD Effect {} or newer, this is {app_version}: update ADD Effect or install an older video helper",
             video.app_min
         ));
     }
@@ -153,15 +153,15 @@ mod tests {
 
     #[test]
     fn only_an_app_bundle_has_a_helpers_folder_beside_its_executable_folder() {
-        assert_eq!(bundle_helpers(Path::new("/Apps/EffectCraft.app/Contents/MacOS")), Some(PathBuf::from("/Apps/EffectCraft.app/Contents/Helpers")));
-        assert_eq!(bundle_helpers(Path::new("/opt/effectcraft/bin")), None);
+        assert_eq!(bundle_helpers(Path::new("/Apps/ADD Effect.app/Contents/MacOS")), Some(PathBuf::from("/Apps/ADD Effect.app/Contents/Helpers")));
+        assert_eq!(bundle_helpers(Path::new("/opt/add-effect/bin")), None);
         assert_eq!(bundle_helpers(Path::new("/opt/MacOS")), None);
     }
 
     #[test]
     fn effect_helper_scans_skip_the_video_helper() {
         let dir = scratch("scan");
-        let effect = dir.join(if cfg!(windows) { "effectcraft-helper-ofx.exe" } else { "effectcraft-helper-ofx" });
+        let effect = dir.join(if cfg!(windows) { "add-effect-helper-ofx.exe" } else { "add-effect-helper-ofx" });
         std::fs::write(&effect, b"").unwrap();
         std::fs::write(dir.join(program_file_name()), b"").unwrap();
         assert_eq!(crate::find_helpers(std::slice::from_ref(&dir)), vec![effect.clone()]);

@@ -1,14 +1,14 @@
 //! Text layers ↔ Lottie text data (`t`: document keys `d`, animators `a`, more options `m`),
 //! and text converted to glyph shapes.
 
+use add_effect_keyframe::{Justify, TextDoc, Value};
+use add_effect_project::build::{self, Ids};
+use add_effect_project::{Layer, Node, PropGroup};
+use add_effect_time::Tick;
 use craft_lottie::model::{
     Font, Map, Path, Shape, ShapeKind, TextAlign, TextData, TextDocKey, TextDocs, TextDocument, TextFollowPath, TextRange, TextSelector, TextStyle,
 };
 use craft_lottie::{Animated, Json};
-use effectcraft_keyframe::{Justify, TextDoc, Value};
-use effectcraft_project::build::{self, Ids};
-use effectcraft_project::{Layer, Node, PropGroup};
-use effectcraft_time::Tick;
 use serde_json::json;
 
 use crate::anim::{self, Ex, Im, export_prop, import_prop};
@@ -381,7 +381,7 @@ pub(crate) fn import_text(im: &mut Im, ids: &mut Ids, t: &TextData, tg: &mut Pro
         }
         if docs.len() > 1 {
             // Moved into the keys, not cloned: the documents are not kept twice.
-            st.keys = docs.into_iter().map(|(f, d)| effectcraft_keyframe::Keyframe::new(im.tb.tick(f), Value::Text(Box::new(d))).hold()).collect();
+            st.keys = docs.into_iter().map(|(f, d)| add_effect_keyframe::Keyframe::new(im.tb.tick(f), Value::Text(Box::new(d))).hold()).collect();
         }
     }
     if let Some(m) = &t.alignment
@@ -482,11 +482,11 @@ pub(crate) fn glyph_shapes(ex: &mut Ex, layer: &Layer) -> Vec<Shape> {
     if st.keys.len() > 1 || tg.sub("animators").is_some_and(|a| !a.children.is_empty()) {
         ex.warn(format!("{}: text exported as static glyph shapes (Source Text keys and animators are baked at time 0)", layer.name));
     }
-    let lay = effectcraft_text::layout_doc(&doc);
+    let lay = add_effect_text::layout_doc(&doc);
     let mut items = vec![];
     for g in &lay.glyphs {
         let p = kurbo::Affine::translate((g.origin.x, g.origin.y)) * g.path.clone();
-        for sp in effectcraft_path::from_kurbo(&p) {
+        for sp in add_effect_path::from_kurbo(&p) {
             let path = Path { direction: Some(1), path: Some(fixed(shapes::shape_json(&sp))), closed: None };
             items.push(Shape { name: Some(g.ch.to_string()), kind: ShapeKind::Path(path), ..Default::default() });
         }

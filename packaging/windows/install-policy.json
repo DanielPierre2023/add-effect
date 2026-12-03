@@ -1,41 +1,41 @@
 {
-  "id": "effectcraft",
-  "name": "EffectCraft",
-  "upgradeCode": "AACA8593-C6ED-40A8-BA6C-CB325D8529F9",
+  "id": "add-effect",
+  "name": "ADD Effect",
+  "upgradeCode": "72044AF1-A984-49DC-B226-2F9EB74EB691",
   "sources": [
-    "effectcraft.wxs",
+    "add-effect.wxs",
     "installer-ui.wxs"
   ],
-  "icon": "assets/app-icon/effectcraft.ico",
+  "icon": "assets/app-icon/add-effect.ico",
   "localization": [],
   "extensions": [],
   "payloads": [
     "NOTICE",
-    "effectcraft-cli.exe",
-    "effectcraft.exe"
+    "add-effect-cli.exe",
+    "add-effect.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\effectcraft.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\add-effect.exe",
       "",
-      "[#EffectcraftExe]"
+      "[#AddEffectExe]"
     ],
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\effectcraft.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\add-effect.exe",
       "Path",
       "[INSTALLFOLDER]"
     ],
     [
       "-1",
-      "Software\\EffectCraft",
+      "Software\\ADD Effect",
       "DesktopShortcut",
       "[DESKTOPSHORTCUT]"
     ],
     [
       "-1",
-      "Software\\EffectCraft",
+      "Software\\ADD Effect",
       "DesktopShortcut",
       "1"
     ]

@@ -8,63 +8,63 @@ version = "0.25.1"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/storytold/effectcraft"
+repository = "https://github.com/DanielPierre2023/add-effect"
 
 [workspace.dependencies]
-craft-timeline = { git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false }
-craft-mime = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.1.0", default-features = false, features = ["read"] }
-craft-docpath = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-jsonrpc = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-ecproj-format = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-dpx = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-ps = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["read"] }
-craft-exr = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-gif = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-tga = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-psd = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-codepage = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-svg = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-webp = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-lottie = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-mesh = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["stl", "obj", "gltf", "fbx"] }
-craft-aep = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-doc = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-vectorcraft-format = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-timeline = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false }
+craft-mime = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-pdf = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.1.0", default-features = false, features = ["read"] }
+craft-docpath = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-jsonrpc = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-ecproj-format = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-dpx = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-ps = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["read"] }
+craft-exr = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-gif = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-tga = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-psd = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-codepage = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-svg = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-webp = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-lottie = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-mesh = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", default-features = false, features = ["stl", "obj", "gltf", "fbx"] }
+craft-aep = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-doc = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-vectorcraft-format = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # craft-update: app-specific pretend versions apply to startup and manual checks.
-craft-update = { git = "https://github.com/storytold/craft-libs", version = "=0.1.0", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["ui"] }
+craft-update = { git = "https://github.com/DanielPierre2023/craft-libs", version = "=0.1.0", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", features = ["ui"] }
 # internal
-effectcraft-time = { path = "crates/time" }
-effectcraft-geom = { path = "crates/geom" }
-effectcraft-color = { path = "crates/color" }
-effectcraft-raster = { path = "crates/raster" }
-effectcraft-path = { path = "crates/path" }
-effectcraft-keyframe = { path = "crates/keyframe" }
-effectcraft-project = { path = "crates/project" }
-effectcraft-text = { path = "crates/text" }
-effectcraft-effects = { path = "crates/effects" }
-effectcraft-track = { path = "crates/track" }
-effectcraft-segment = { path = "crates/segment" }
-effectcraft-sam2 = { path = "crates/sam2" }
-effectcraft-model = { path = "crates/model" }
-effectcraft-render = { path = "crates/render" }
-effectcraft-gpu = { path = "crates/gpu" }
-effectcraft-media = { path = "crates/media" }
-effectcraft-export = { path = "crates/export" }
-effectcraft-expr = { path = "crates/expr" }
-effectcraft-lottie = { path = "crates/lottie" }
-effectcraft-interchange = { path = "crates/interchange" }
-effectcraft-pdf = { path = "crates/pdf" }
-effectcraft-psd = { path = "crates/psd" }
-effectcraft-aep = { path = "crates/aep" }
-effectcraft-svg = { path = "crates/svg" }
-effectcraft-engine = { path = "crates/engine" }
-effectcraft-host = { path = "crates/host" }
-effectcraft-ui-egui = { path = "crates/ui-egui" }
-effectcraft-automation = { path = "crates/automation" }
-effectcraft-script = { path = "crates/script" }
-effectcraft-plugin = { path = "crates/plugin" }
-effectcraft-helper-host = { path = "crates/helper-host" }
+add-effect-time = { path = "crates/time" }
+add-effect-geom = { path = "crates/geom" }
+add-effect-color = { path = "crates/color" }
+add-effect-raster = { path = "crates/raster" }
+add-effect-path = { path = "crates/path" }
+add-effect-keyframe = { path = "crates/keyframe" }
+add-effect-project = { path = "crates/project" }
+add-effect-text = { path = "crates/text" }
+add-effect-effects = { path = "crates/effects" }
+add-effect-track = { path = "crates/track" }
+add-effect-segment = { path = "crates/segment" }
+add-effect-sam2 = { path = "crates/sam2" }
+add-effect-model = { path = "crates/model" }
+add-effect-render = { path = "crates/render" }
+add-effect-gpu = { path = "crates/gpu" }
+add-effect-media = { path = "crates/media" }
+add-effect-export = { path = "crates/export" }
+add-effect-expr = { path = "crates/expr" }
+add-effect-lottie = { path = "crates/lottie" }
+add-effect-interchange = { path = "crates/interchange" }
+add-effect-pdf = { path = "crates/pdf" }
+add-effect-psd = { path = "crates/psd" }
+add-effect-aep = { path = "crates/aep" }
+add-effect-svg = { path = "crates/svg" }
+add-effect-engine = { path = "crates/engine" }
+add-effect-host = { path = "crates/host" }
+add-effect-ui-egui = { path = "crates/ui-egui" }
+add-effect-automation = { path = "crates/automation" }
+add-effect-script = { path = "crates/script" }
+add-effect-plugin = { path = "crates/plugin" }
+add-effect-helper-host = { path = "crates/helper-host" }
 
 # foundation
 thiserror = "2"
@@ -98,13 +98,13 @@ tempfile = "3.27"
 
 # codecs + containers shared by the Craft apps (crates/media, crates/export); keep all in sync, with
 # filmcraft-media's craft-libs rev: their types cross between the two.
-craft-media = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false, features = ["isobmff", "matroska"] }
-craft-media-source = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-frame = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-color = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-time = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
-craft-audio = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false, features = ["aac-decode", "aac-encode", "alac-decode", "opus-decode", "opus-encode", "ac3-decode", "mp3-decode", "mpa-decode"] }
-craft-video = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", features = ["h264-decode", "h264-encode", "prores", "hevc-encode", "vp9-encode", "av1", "threads"] }
+craft-media = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false, features = ["isobmff", "matroska"] }
+craft-media-source = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-frame = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-color = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-time = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-audio = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", default-features = false, features = ["aac-decode", "aac-encode", "alac-decode", "opus-decode", "opus-encode", "ac3-decode", "mp3-decode", "mpa-decode"] }
+craft-video = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d", features = ["h264-decode", "h264-encode", "prores", "hevc-encode", "vp9-encode", "av1", "threads"] }
 
 # footage decoding: FilmCraft's pure-Rust crates, pinned to a revision (plan/adr/0001).
 # Only `crates/media`, `crates/export` and `crates/interchange` may depend on these.
@@ -127,12 +127,12 @@ half = "2.7"
 # ui
 # Shared frontend components; keep this dependency above the engine boundary.
 # Shared UI and the complete egui family select reviewed immutable commits below.
-craft-ui = { version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-behavior = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-host = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
-craft-window = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-ui = { version = "0.1.0", git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-behavior = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-host = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-keymap = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-theme = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
+craft-window = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21" }
 # `default_fonts` and `monochrome_emoji_fonts` are explicit: the app's `FontDefinitions::default()`
 # and its `✔`/`▣` chrome glyphs need both, and kittest's own dev-dependencies do not propagate.
 egui = { version = "0.37", default-features = false, features = ["default_fonts", "monochrome_emoji_fonts"] }
@@ -182,28 +182,28 @@ inherits = "dev"
 debug = true
 
 # Pixel hot loops: keep debug builds interactive.
-[profile.dev.package.effectcraft-raster]
+[profile.dev.package.add-effect-raster]
 opt-level = 3
 
-[profile.dev.package.effectcraft-render]
+[profile.dev.package.add-effect-render]
 opt-level = 3
 
-[profile.dev.package.effectcraft-gpu]
+[profile.dev.package.add-effect-gpu]
 opt-level = 3
 
-[profile.dev.package.effectcraft-effects]
+[profile.dev.package.add-effect-effects]
 opt-level = 3
 
-[profile.dev.package.effectcraft-track]
+[profile.dev.package.add-effect-track]
 opt-level = 3
 
-[profile.dev.package.effectcraft-path]
+[profile.dev.package.add-effect-path]
 opt-level = 3
 
-[profile.dev.package.effectcraft-media]
+[profile.dev.package.add-effect-media]
 opt-level = 3
 
-[profile.dev.package.effectcraft-export]
+[profile.dev.package.add-effect-export]
 opt-level = 3
 
 # craft-libs codec hot loops.
@@ -237,8 +237,8 @@ lto = "thin"
 codegen-units = 1
 
 [patch.crates-io]
-hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.7.2" }
-hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.3.0" }
+hayro-syntax = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.7.2" }
+hayro-jbig2 = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "8fa4db64a9bb943520259ea95331a303ba788f21", version = "=0.3.0" }
 ecolor = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
 emath = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
 epaint = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f304896f9658d239a7b29cf8af1564" }
@@ -253,3 +253,24 @@ eframe = { git = "https://github.com/storytold/egui.git", rev = "b9770908e0f3048
 # Patch a crate only together with the dependency that needs it: an unused patch makes the Nix
 # build, which uses vendored sources, fail (`cargo xtask lock-patches`).
 winit = { git = "https://github.com/storytold/winit.git", rev = "a517b3846ee8457d84ee4975110bfda6797c44dc" }
+
+# FilmCraft's crates name storytold/craft-libs; ADD Effect builds every craft-libs crate from ADD's
+# fork at the same revision, so their types are the ones the workspace uses (crates/media, export).
+[patch."https://github.com/storytold/craft-libs"]
+craft-aaf = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-audio = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-cfb = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-dpx = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-exr = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-hdr = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-jpeg = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-media = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-media-source = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-psd = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-raw = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-sniff = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-tga = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-tiff = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-timeline = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-video = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }
+craft-y4m = { git = "https://github.com/DanielPierre2023/craft-libs", rev = "33be35625e252cc4f06aa375b3b428521faea37d" }

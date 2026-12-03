@@ -393,7 +393,7 @@ fn hvcc_layout() {
 }
 
 /// Speed / size / quality report on ffmpeg-generated 1080p test content:
-/// `cargo test -p effectcraft-export --test it hevc_encoder::bench_1080p -- --ignored --nocapture`
+/// `cargo test -p add-effect-export --test it hevc_encoder::bench_1080p -- --ignored --nocapture`
 /// (`HEVCENC_BENCH_SRC` selects another lavfi source).
 #[test]
 #[ignore]

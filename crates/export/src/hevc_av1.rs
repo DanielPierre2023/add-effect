@@ -2,9 +2,9 @@
 //! movie writer (`hvc1` / `av01` sample entries) and AV1 in WebM, configured from the Output
 //! Module's [`VideoCodecOptions`].
 
+use add_effect_project::render_queue::{CodecProfile, OutputModule, RateControlMode, VideoCodecOptions};
+use add_effect_time::FrameRate;
 use craft_media::isobmff::{Av1Config, CodecConfig, FourCc, HevcConfig, SampleEntry};
-use effectcraft_project::render_queue::{CodecProfile, OutputModule, RateControlMode, VideoCodecOptions};
-use effectcraft_time::FrameRate;
 use rayon::prelude::*;
 
 use crate::encode::{Codes, Packet, VideoEncoder};
@@ -188,7 +188,7 @@ mod tests {
 
     #[test]
     fn codec_options_map_to_encoder_settings() {
-        let mut om = OutputModule::for_format(effectcraft_project::render_queue::OutputFormat::Hevc);
+        let mut om = OutputModule::for_format(add_effect_project::render_queue::OutputFormat::Hevc);
         om.codec.profile = CodecProfile::Main10;
         om.codec.level = Some(41);
         om.codec.rate_control = RateControlMode::Quality;

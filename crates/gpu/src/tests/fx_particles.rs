@@ -2,10 +2,10 @@
 //! plan is shared, the raster runs on each side. Direct on a buffer (full and half resolution)
 //! and composited at 8 and 32 bpc (`tests_fx_sim`'s harness).
 
-use effectcraft_keyframe::Value;
-use effectcraft_project::{BitDepth, LayerSource, build};
-use effectcraft_render::RenderOpts;
-use effectcraft_time::Tick;
+use add_effect_keyframe::Value;
+use add_effect_project::{BitDepth, LayerSource, build};
+use add_effect_render::RenderOpts;
+use add_effect_time::Tick;
 
 use crate::tests::fx_sim::{case, composited, e, off, on};
 use crate::tests::{Scene, check, compare_at, n, opts, set};

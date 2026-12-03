@@ -15,7 +15,7 @@ fn run_in_child(variable: &str, test: &str) {
 #[test]
 #[cfg(not(target_arch = "wasm32"))]
 fn cjk_requests_keep_their_language_and_cache_entries() {
-    const CHILD: &str = "EFFECTCRAFT_TEST_ISOLATED_CJK";
+    const CHILD: &str = "ADD_EFFECT_TEST_ISOLATED_CJK";
     if std::env::var_os(CHILD).is_none() {
         run_in_child(CHILD, "fonts::tests::cjk_requests_keep_their_language_and_cache_entries");
         return;
@@ -84,7 +84,7 @@ fn cjk_requests_keep_their_language_and_cache_entries() {
 #[test]
 #[cfg(not(target_arch = "wasm32"))]
 fn zh_hans_han_fallback_puts_the_chinese_family_first() {
-    const CHILD: &str = "EFFECTCRAFT_TEST_ZH_HANS_ORDER";
+    const CHILD: &str = "ADD_EFFECT_TEST_ZH_HANS_ORDER";
     if std::env::var_os(CHILD).is_none() {
         run_in_child(CHILD, "fonts::tests::zh_hans_han_fallback_puts_the_chinese_family_first");
         return;
@@ -479,7 +479,7 @@ fn microsoft_families_resolve_to_metric_compatible_substitutes() {
 #[test]
 #[cfg(not(target_arch = "wasm32"))]
 fn an_installed_microsoft_family_wins_over_its_substitute() {
-    const CHILD: &str = "EFFECTCRAFT_TEST_ISOLATED_CALIBRI";
+    const CHILD: &str = "ADD_EFFECT_TEST_ISOLATED_CALIBRI";
     if std::env::var_os(CHILD).is_none() {
         run_in_child(CHILD, "fonts::tests::an_installed_microsoft_family_wins_over_its_substitute");
         return;
@@ -593,7 +593,7 @@ struct Scratch(std::path::PathBuf);
 impl Scratch {
     fn new(tag: &str) -> Self {
         let d = (0u32..)
-            .map(|n| std::env::temp_dir().join(format!("effectcraft-{tag}-{}-{n}", std::process::id())))
+            .map(|n| std::env::temp_dir().join(format!("add-effect-{tag}-{}-{n}", std::process::id())))
             .find_map(|d| match std::fs::create_dir(&d) {
                 Ok(()) => Some(d),
                 Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => None,

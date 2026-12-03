@@ -17,8 +17,8 @@ use std::io::{Read, Seek};
 use std::ops::Range;
 use std::sync::Arc;
 
+use add_effect_render::reads::FileStamp;
 use craft_exr::seek;
-use effectcraft_render::reads::FileStamp;
 
 use crate::exr_index::ExrIndex;
 
@@ -179,7 +179,7 @@ pub(crate) struct ReadRequest {
     /// Every 2^level-th row and column of the display window (0: full resolution).
     pub(crate) level: u32,
     /// The most bytes of planes the read may allocate (the caller's own limit; `usize::MAX`: only
-    /// the system's, [`effectcraft_render::memory::decode_limit`]).
+    /// the system's, [`add_effect_render::memory::decode_limit`]).
     pub(crate) max_bytes: usize,
     /// The fixed limit the system's memory may raise ([`MAX_DECODE_BYTES`]).
     pub(crate) floor: usize,
@@ -223,7 +223,7 @@ pub(crate) enum ReadError {
 /// The most bytes of planes one read allocates at least (every requested channel is a
 /// display-window plane of f32): a header can ask for far more than the file holds, and a file's
 /// size on disk says nothing about it. With more memory in the machine the limit is higher
-/// ([`effectcraft_render::memory::decode_limit`], #3749).
+/// ([`add_effect_render::memory::decode_limit`], #3749).
 #[cfg(target_pointer_width = "64")]
 pub(crate) const MAX_DECODE_BYTES: usize = 8 << 30;
 #[cfg(not(target_pointer_width = "64"))]
@@ -289,10 +289,10 @@ fn too_large(w: usize, h: usize, need: usize, most: usize) -> ReadError {
 /// Refuse a request whose planes together, those already in hand (held in memory or read back
 /// from the disk cache) and those still to read, `planes` of a `w` × `h` display window, need
 /// more memory than one file may use: the limit is for what a file's request ends with, not
-/// for the part of it read just now ([`effectcraft_render::memory::decode_limit`], #3749).
+/// for the part of it read just now ([`add_effect_render::memory::decode_limit`], #3749).
 pub(crate) fn check_total(w: usize, h: usize, planes: usize, max_bytes: usize) -> Result<(), ReadError> {
     let need = w.saturating_mul(h).saturating_mul(planes).saturating_mul(std::mem::size_of::<f32>());
-    let most = max_bytes.min(effectcraft_render::memory::decode_limit(MAX_DECODE_BYTES, need));
+    let most = max_bytes.min(add_effect_render::memory::decode_limit(MAX_DECODE_BYTES, need));
     if need > most {
         return Err(too_large(w, h, need, most));
     }
@@ -307,7 +307,7 @@ fn read(src: &mut dyn ReadSeek, index: &ExrIndex, req: &ReadRequest) -> Result<(
     // (the limit is decided here and handed to `craft-exr` as the read's `max_bytes`: the planes
     // it reserves, fallibly, follow it; one decompressed block stays at the fixed floor however
     // much memory the machine has, see `MAX_BLOCK_BYTES`)
-    let most = req.max_bytes.min(effectcraft_render::memory::decode_limit(req.floor, need));
+    let most = req.max_bytes.min(add_effect_render::memory::decode_limit(req.floor, need));
     if need > most {
         return Err(too_large(w, h, need, most));
     }

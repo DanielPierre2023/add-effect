@@ -10,9 +10,9 @@ use std::io::Cursor;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use add_effect_media::{MediaPool, probe, probe_bytes};
+use add_effect_time::Tick;
 use craft_audio::aac::{AudioSpecificConfig, Encoder, EncoderConfig};
-use effectcraft_media::{MediaPool, probe, probe_bytes};
-use effectcraft_time::Tick;
 
 const RATE: u32 = 48_000;
 /// Tone frequencies by channel; an LFE gets [`LFE_TONE`], which its element can carry.
@@ -169,7 +169,7 @@ fn mkv_after(empty: Option<(Vec<u8>, u32)>, asc: Vec<u8>, channels: u32, units: 
 
 /// The fixture written to disk as `name`.
 fn write(name: &str, bytes: &[u8]) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("effectcraft-aac-layout-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("add-effect-aac-layout-{}", std::process::id()));
     std::fs::create_dir_all(&dir).expect("mkdir");
     let p = dir.join(name);
     std::fs::write(&p, bytes).expect("write");
@@ -189,7 +189,7 @@ fn amp(s: &[f32], side: usize, freq: u32) -> f64 {
 }
 
 /// Stereo of one second from 0.5 s in, through the media pool as footage reads it.
-fn mix(pool: &MediaPool, footage: &effectcraft_project::Footage) -> Vec<f32> {
+fn mix(pool: &MediaPool, footage: &add_effect_project::Footage) -> Vec<f32> {
     pool.audio_samples(footage, Tick::from_seconds_f64(0.5), RATE as usize, RATE)
 }
 

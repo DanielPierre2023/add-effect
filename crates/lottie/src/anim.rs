@@ -1,13 +1,13 @@
-//! Animated properties: EffectCraft keyframes ↔ Lottie keyframes, through `craft-lottie`'s
+//! Animated properties: ADD Effect keyframes ↔ Lottie keyframes, through `craft-lottie`'s
 //! property encoding ([`craft_lottie::read_prop`], [`craft_lottie::write_prop`]) and its
 //! conversion between a segment's normalised Bezier ease and After Effects' speed and influence
 //! ([`Tangents`]). Spatial properties ease along the motion path (Δv = arc length, one
 //! dimension) and carry `to`/`ti` spatial tangents.
 
+use add_effect_keyframe::{self as kf, Ease, Interp, Keyframe, Value};
+use add_effect_project::{Expression, Property};
 pub(crate) use craft_lottie::nums;
 use craft_lottie::{Animated, Json, KeyOut, PropValue, Tangents, read_prop, round6};
-use effectcraft_keyframe::{self as kf, Ease, Interp, Keyframe, Value};
-use effectcraft_project::{Expression, Property};
 use serde_json::json;
 
 use crate::Timebase;
@@ -48,7 +48,7 @@ impl Im {
     }
 }
 
-fn secs(t: effectcraft_time::Tick) -> f64 {
+fn secs(t: add_effect_time::Tick) -> f64 {
     t.seconds()
 }
 

@@ -122,18 +122,18 @@ pub struct Stroke {
 }
 
 impl Stroke {
-    fn style(&self) -> effectcraft_path::StrokeStyle {
-        effectcraft_path::StrokeStyle {
+    fn style(&self) -> add_effect_path::StrokeStyle {
+        add_effect_path::StrokeStyle {
             width: self.width,
             cap: match self.cap {
-                Cap::Butt => effectcraft_path::Cap::Butt,
-                Cap::Round => effectcraft_path::Cap::Round,
-                Cap::Square => effectcraft_path::Cap::Square,
+                Cap::Butt => add_effect_path::Cap::Butt,
+                Cap::Round => add_effect_path::Cap::Round,
+                Cap::Square => add_effect_path::Cap::Square,
             },
             join: match self.join {
-                Join::Miter => effectcraft_path::Join::Miter,
-                Join::Round => effectcraft_path::Join::Round,
-                Join::Bevel => effectcraft_path::Join::Bevel,
+                Join::Miter => add_effect_path::Join::Miter,
+                Join::Round => add_effect_path::Join::Round,
+                Join::Bevel => add_effect_path::Join::Bevel,
             },
             miter: self.miter,
             dash: self.dash.clone(),

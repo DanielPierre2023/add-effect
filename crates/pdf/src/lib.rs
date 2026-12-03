@@ -1,7 +1,7 @@
 //! Vector footage: PDF, PDF-compatible Illustrator files (`.ai`) and Encapsulated PostScript
 //! (see README.md for what is read and the specifications used).
 //!
-//! Files parse into the same render tree as SVG ([`effectcraft_svg::Doc`]): document pixels are
+//! Files parse into the same render tree as SVG ([`add_effect_svg::Doc`]): document pixels are
 //! PostScript points (1/72 in), y down, so footage rasterises at any scale (Continuously
 //! Rasterize) and converts to shape layers (Create Shapes from Vector Layer). The root group's
 //! children are the document's **layers**: one group per top-level optional-content group
@@ -23,8 +23,8 @@ mod shading;
 mod type1;
 pub mod write;
 
-pub use effectcraft_svg::Doc;
-use effectcraft_svg::{Affine, Group, Node};
+pub use add_effect_svg::Doc;
+use add_effect_svg::{Affine, Group, Node};
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Error {
@@ -229,7 +229,7 @@ fn parse_pdf(bytes: &[u8], index: usize, framing: Framing) -> Result<Doc, Error>
 }
 
 fn eps_fallback_font(name: &[u8]) -> Option<&'static [u8]> {
-    use effectcraft_text::fonts::{INTER_BOLD, INTER_ITALIC, INTER_REGULAR, INTER_SEMIBOLD, JETBRAINS_MONO_REGULAR, NOTO_SERIF_REGULAR};
+    use add_effect_text::fonts::{INTER_BOLD, INTER_ITALIC, INTER_REGULAR, INTER_SEMIBOLD, JETBRAINS_MONO_REGULAR, NOTO_SERIF_REGULAR};
     let name = String::from_utf8_lossy(name).to_ascii_lowercase();
     Some(if name.contains("courier") || name.contains("mono") || name.contains("consol") {
         JETBRAINS_MONO_REGULAR

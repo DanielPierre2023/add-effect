@@ -1,7 +1,7 @@
 //! Effect names in the interface language, keyed by effect id (#821).
 //!
 //! The generated Effect menu, Effect Controls, the Timeline and Effects & Presets draw an
-//! effect's name. The registry (`effectcraft_effects`) keeps the English name: scripts,
+//! effect's name. The registry (`add_effect_effects`) keeps the English name: scripts,
 //! expressions, MCP and the control channel match on it, and the property tree stores it as the
 //! effect group's name. Only the *drawing* goes through this catalog, so a project file stays
 //! identical whichever interface language opens it.
@@ -32,7 +32,7 @@
 //! (26.5.0.89) Simplified Chinese interface, its 21 category folder names included (the `CC` names
 //! came from Adobe's Chinese *documentation*, which names 68 of the 69); `Cryptomatte`,
 //! `EXtractoR`, `IDentifier`, `Key Light` and `Unmult` stay in English as brand names, and
-//! `Face Measurements` / `Face Track Points` are EffectCraft's own effects, so their wording is
+//! `Face Measurements` / `Face Track Points` are ADD Effect's own effects, so their wording is
 //! ours.
 //!
 //! The Traditional Chinese names for Taiwan are written from the meaning of the English ones, with
@@ -91,6 +91,7 @@ fn catalog(language: &str) -> Option<&'static Catalog> {
     static GEORGIAN_CATALOG: Catalog = Catalog { rows: GEORGIAN, categories: GEORGIAN_CATEGORIES, index: OnceLock::new() };
     static SWEDISH_CATALOG: Catalog = Catalog { rows: SWEDISH, categories: SWEDISH_CATEGORIES, index: OnceLock::new() };
     static FRENCH_CATALOG: Catalog = Catalog { rows: FRENCH, categories: FRENCH_CATEGORIES, index: OnceLock::new() };
+    static ROMANIAN_CATALOG: Catalog = Catalog { rows: ROMANIAN, categories: ROMANIAN_CATEGORIES, index: OnceLock::new() };
     match language {
         "zh-hans" => Some(&SIMPLIFIED),
         "zh-hant" => Some(&TRADITIONAL),
@@ -100,6 +101,7 @@ fn catalog(language: &str) -> Option<&'static Catalog> {
         "ka" => Some(&GEORGIAN_CATALOG),
         "sv" => Some(&SWEDISH_CATALOG),
         "fr" => Some(&FRENCH_CATALOG),
+        "ro" => Some(&ROMANIAN_CATALOG),
         _ => None,
     }
 }
@@ -129,9 +131,9 @@ pub(super) fn translated_rows(language: &str) -> usize {
 /// Current and legacy default names (including numeric instance suffixes) draw the current
 /// name. Other names were supplied by the user and stay verbatim. Stored data is never changed.
 pub(crate) fn group(id: &str, stored: &str) -> String {
-    let Some(spec) = effectcraft_engine::effects::find(id) else { return stored.to_string() };
+    let Some(spec) = add_effect_engine::effects::find(id) else { return stored.to_string() };
     let translated = name(id, spec.name);
-    for source in std::iter::once(spec.name).chain(effectcraft_engine::effects::aliases(id).iter().copied()) {
+    for source in std::iter::once(spec.name).chain(add_effect_engine::effects::aliases(id).iter().copied()) {
         if stored == source {
             return translated;
         }
@@ -155,7 +157,7 @@ pub(crate) fn category(source: &str) -> String {
 /// `query` (lowercase)? Both names match, so a translated interface can be searched either way.
 pub(crate) fn matches(id: &str, english: &str, query: &str) -> bool {
     english.to_lowercase().contains(query)
-        || effectcraft_engine::effects::find(id).is_some_and(|spec| effectcraft_engine::effects::name_matches(spec, query))
+        || add_effect_engine::effects::find(id).is_some_and(|spec| add_effect_engine::effects::name_matches(spec, query))
         || catalog(current()).and_then(|c| c.row(id)).is_some_and(|(_, translated)| translated.to_lowercase().contains(query))
 }
 
@@ -164,8 +166,8 @@ pub(crate) fn matches(id: &str, english: &str, query: &str) -> bool {
 #[cfg(test)]
 pub(super) fn missing(language: &str) -> Vec<String> {
     let table = catalog(language);
-    let effects = effectcraft_engine::effects::registry().iter().filter(|spec| table.and_then(|c| c.row(spec.id)).is_none()).map(|spec| spec.name.to_string());
-    let categories = effectcraft_engine::effects::categories()
+    let effects = add_effect_engine::effects::registry().iter().filter(|spec| table.and_then(|c| c.row(spec.id)).is_none()).map(|spec| spec.name.to_string());
+    let categories = add_effect_engine::effects::categories()
         .into_iter()
         .filter(|source| table.and_then(|c| c.category(source)).is_none())
         .map(|source| format!("{source} (category)"));
@@ -807,7 +809,7 @@ const TRADITIONAL_CHINESE: &[Row] = &[
 /// (`Cryptomatte`, `EXtractoR`, `IDentifier` and `Key Light`) repeat that English name here rather
 /// than being left out; the `VR` and `OCIO` sets take a Japanese tail instead, and `Unmult` keeps
 /// its English name in both catalogs. An effect with no row draws its English name anyway, which
-/// is what `Twirl (Legacy)` and the two EffectCraft-only effects would do without their rows.
+/// is what `Twirl (Legacy)` and the two ADD Effect-only effects would do without their rows.
 ///
 /// The rows of the effects this cleanup did not rename come from AE 2026's Japanese interface
 /// where it was read directly (its Effect menu and its Effects & Presets panel) and from Adobe's
@@ -2227,11 +2229,348 @@ const SWEDISH_CATEGORIES: &[(&str, &str)] = &[
     ("Utility", "Verktyg"),
 ];
 
+/// Romanian (`ro`): one row per effect in the registry.
+const ROMANIAN: &[Row] = &[
+    ("ec.3d.channelextract", "3D Channel Extract", "Extragere canal 3D"),
+    ("ec.3d.cryptomatte", "Cryptomatte", "Cryptomatte"),
+    ("ec.3d.depthmatte", "Depth Matte", "Mască de transparență după adâncime"),
+    ("ec.3d.depthoffield", "Depth of Field", "Adâncime de câmp"),
+    ("ec.3d.extractor", "EXtractoR", "EXtractoR"),
+    ("ec.3d.fog3d", "Fog 3D", "Ceață 3D"),
+    ("ec.3d.identifier", "IDentifier", "IDentifier"),
+    ("ec.3d.idmatte", "ID Matte", "Mască de transparență după ID"),
+    ("ec.audio.backwards", "Backwards", "Redare inversă"),
+    ("ec.audio.basstreble", "Bass & Treble", "Bas și înalte"),
+    ("ec.audio.compressor", "Compressor", "Compresor"),
+    ("ec.audio.delay", "Delay", "Întârziere"),
+    ("ec.audio.distortion", "Distortion", "Distorsiune"),
+    ("ec.audio.flangechorus", "Flange & Chorus", "Flanger și chorus"),
+    ("ec.audio.gate", "Gate", "Poartă de zgomot"),
+    ("ec.audio.highlowpass", "High-Low Pass", "Filtru trece-sus/trece-jos"),
+    ("ec.audio.modulator", "Modulator", "Modulator"),
+    ("ec.audio.parametriceq", "Parametric EQ", "Egalizator parametric"),
+    ("ec.audio.reverb", "Reverb", "Reverberație"),
+    ("ec.audio.stereomixer", "Stereo Mixer", "Mixer stereo"),
+    ("ec.audio.tone", "Tone", "Ton"),
+    ("ec.blur.bilateral", "Bilateral Blur", "Estompare bilaterală"),
+    ("ec.blur.cameralens", "Camera Lens Blur", "Estompare de obiectiv"),
+    ("ec.blur.camerashakedeblur", "Camera-Shake Deblur", "Eliminare estompare cauzată de tremurul camerei"),
+    ("ec.blur.cccross", "Cross Blur", "Estompare în cruce"),
+    ("ec.blur.ccradial", "Variable Radial Blur", "Estompare radială variabilă"),
+    ("ec.blur.ccradialfast", "Fast Radial Blur", "Estompare radială rapidă"),
+    ("ec.blur.ccvector", "Vector Blur", "Estompare vectorială"),
+    ("ec.blur.channel", "Channel Blur", "Estompare pe canale"),
+    ("ec.blur.compound", "Compound Blur", "Estompare compusă"),
+    ("ec.blur.directional", "Directional Blur", "Estompare direcțională"),
+    ("ec.blur.fastbox", "Fast Box Blur", "Estompare rapidă de tip casetă"),
+    ("ec.blur.gaussian", "Gaussian Blur", "Estompare gaussiană"),
+    ("ec.blur.radial", "Radial Blur", "Estompare radială"),
+    ("ec.blur.reduceflicker", "Reduce Interlace Flicker", "Reducere pâlpâire de întrețesere"),
+    ("ec.blur.sharpen", "Sharpen", "Clarificare"),
+    ("ec.blur.smart", "Smart Blur", "Estompare inteligentă"),
+    ("ec.blur.unsharp", "Unsharp Mask", "Mască de neclaritate"),
+    ("ec.channel.arithmetic", "Arithmetic", "Aritmetică"),
+    ("ec.channel.blend", "Blend", "Amestecare"),
+    ("ec.channel.calculations", "Calculations", "Calcule"),
+    ("ec.channel.cccomposite", "Source Composite", "Compunere cu sursa"),
+    ("ec.channel.combiner", "Channel Combiner", "Combinator de canale"),
+    ("ec.channel.compoundarithmetic", "Compound Arithmetic", "Aritmetică compusă"),
+    ("ec.channel.invert", "Invert", "Inversare"),
+    ("ec.channel.minimax", "Minimax", "Minimax"),
+    ("ec.channel.removecolormatting", "Remove Color Matting", "Eliminare culoare de premultiplicare"),
+    ("ec.channel.setchannels", "Set Channels", "Setare canale"),
+    ("ec.channel.setmatte", "Set Matte", "Setare mască de transparență"),
+    ("ec.channel.shiftchannels", "Shift Channels", "Schimbare canale"),
+    ("ec.channel.solidcomposite", "Solid Composite", "Compunere cu culoare solidă"),
+    ("ec.color.autocolor", "Auto Color", "Culoare automată"),
+    ("ec.color.autocontrast", "Auto Contrast", "Contrast automat"),
+    ("ec.color.autolevels", "Auto Levels", "Niveluri automate"),
+    ("ec.color.blackwhite", "Black & White", "Alb-negru"),
+    ("ec.color.brightnesscontrast", "Brightness & Contrast", "Luminozitate și contrast"),
+    ("ec.color.broadcast", "Broadcast Colors", "Culori pentru difuzare"),
+    ("ec.color.cccolorneutralizer", "Color Neutralizer", "Neutralizator de culoare"),
+    ("ec.color.cccoloroffset", "Channel Offset", "Decalaj de canale"),
+    ("ec.color.cckernel", "Convolution Kernel", "Nucleu de convoluție"),
+    ("ec.color.cctoner", "Multi-Tone Tint", "Colorare multitonală"),
+    ("ec.color.changecolor", "Change Color", "Schimbare culoare"),
+    ("ec.color.changetocolor", "Change to Color", "Transformare în culoare"),
+    ("ec.color.channelmixer", "Channel Mixer", "Mixer de canale"),
+    ("ec.color.colorama", "Colorama", "Colorama"),
+    ("ec.color.colorbalance", "Color Balance", "Echilibru de culoare"),
+    ("ec.color.colorbalancehls", "Color Balance (HLS)", "Echilibru de culoare (HLS)"),
+    ("ec.color.colorlink", "Color Link", "Legătură de culoare"),
+    ("ec.color.colorstabilizer", "Color Stabilizer", "Stabilizator de culoare"),
+    ("ec.color.curves", "Curves", "Curbe"),
+    ("ec.color.equalize", "Equalize", "Egalizare"),
+    ("ec.color.exposure", "Exposure", "Expunere"),
+    ("ec.color.gammapedestalgain", "Gamma/Pedestal/Gain", "Gamma/piedestal/amplificare"),
+    ("ec.color.huesaturation", "Hue/Saturation", "Nuanță/saturație"),
+    ("ec.color.leavecolor", "Leave Color", "Păstrare culoare"),
+    ("ec.color.levels", "Levels", "Niveluri"),
+    ("ec.color.levelsic", "Levels (Individual Controls)", "Niveluri (controale individuale)"),
+    ("ec.color.lumetri", "Color Grading", "Etalonare cromatică"),
+    ("ec.color.ociocdl", "OCIO CDL Transform", "OCIO Transformare CDL"),
+    ("ec.color.ociocolorspace", "OCIO Color Space Transform", "OCIO Transformare spațiu de culoare"),
+    ("ec.color.ociodisplay", "OCIO Display Transform", "OCIO Transformare de afișare"),
+    ("ec.color.ociofile", "OCIO File Transform", "OCIO Transformare din fișier"),
+    ("ec.color.ociolook", "OCIO Look Transform", "OCIO Transformare de aspect"),
+    ("ec.color.photofilter", "Photo Filter", "Filtru foto"),
+    ("ec.color.psarbitrarymap", "PS Arbitrary Map", "PS Mapare arbitrară"),
+    ("ec.color.selectivecolor", "Selective Color", "Culoare selectivă"),
+    ("ec.color.shadowhighlight", "Shadow/Highlight", "Umbre/lumini"),
+    ("ec.color.tint", "Tint", "Colorare"),
+    ("ec.color.tritone", "Tritone", "Trei tonuri"),
+    ("ec.color.vibrance", "Vibrance", "Vivacitate"),
+    ("ec.color.videolimiter", "Video Limiter", "Limitator video"),
+    ("ec.control.angle", "Angle Control", "Control unghi"),
+    ("ec.control.checkbox", "Checkbox Control", "Control casetă de selectare"),
+    ("ec.control.color", "Color Control", "Control culoare"),
+    ("ec.control.dropdown", "Dropdown Menu Control", "Control meniu derulant"),
+    ("ec.control.layer", "Layer Control", "Control strat"),
+    ("ec.control.point", "Point Control", "Control punct"),
+    ("ec.control.point3d", "3D Point Control", "Control punct 3D"),
+    ("ec.control.slider", "Slider Control", "Control glisor"),
+    ("ec.control.stereo3d", "Stereo 3D Controls", "Controale 3D stereo"),
+    ("ec.distort.bezierwarp", "Bezier Warp", "Deformare Bézier"),
+    ("ec.distort.bulge", "Bulge", "Bombare"),
+    ("ec.distort.ccbender", "Flexible Bend", "Îndoire flexibilă"),
+    ("ec.distort.ccbendit", "Two-Point Bend", "Îndoire în două puncte"),
+    ("ec.distort.ccblobbylize", "Organic Displacement", "Deplasare organică"),
+    ("ec.distort.ccflomotion", "Dual Lens Warp", "Deformare cu două lentile"),
+    ("ec.distort.ccgriddler", "Tile Grid", "Grilă de dale"),
+    ("ec.distort.cclens", "Lens Distortion", "Distorsiune de lentilă"),
+    ("ec.distort.ccpageturn", "Page Curl", "Întoarcere de pagină"),
+    ("ec.distort.ccpowerpin", "Perspective Pin", "Fixare în perspectivă"),
+    ("ec.distort.ccripplepulse", "Pulsed Ripple", "Unduire pulsatorie"),
+    ("ec.distort.ccslant", "Slant", "Înclinare"),
+    ("ec.distort.ccsmear", "Directional Smear", "Mânjire direcțională"),
+    ("ec.distort.ccsplit", "Split Warp", "Deformare prin despicare"),
+    ("ec.distort.ccsplit2", "Dual Split Warp", "Deformare prin despicare dublă"),
+    ("ec.distort.cctiler", "Scaled Tiles", "Dale scalate"),
+    ("ec.distort.cornerpin", "Corner Pin", "Fixare pe colțuri"),
+    ("ec.distort.displacementmap", "Displacement Map", "Hartă de deplasare"),
+    ("ec.distort.liquify", "Liquify", "Lichefiere"),
+    ("ec.distort.magnify", "Magnify", "Lupă"),
+    ("ec.distort.meshwarp", "Mesh Warp", "Deformare cu plasă"),
+    ("ec.distort.mirror", "Mirror", "Oglindire"),
+    ("ec.distort.offset", "Offset", "Decalaj"),
+    ("ec.distort.opticscompensation", "Optics Compensation", "Compensare optică"),
+    ("ec.distort.polar", "Polar Coordinates", "Coordonate polare"),
+    ("ec.distort.puppet", "Puppet", "Marionetă"),
+    ("ec.distort.reshape", "Reshape", "Remodelare"),
+    ("ec.distort.ripple", "Ripple", "Unduire"),
+    ("ec.distort.rollingshutterrepair", "Rolling Shutter Repair", "Corectare obturator rulant"),
+    ("ec.distort.smear", "Smear", "Mânjire"),
+    ("ec.distort.spherize", "Spherize", "Sferizare"),
+    ("ec.distort.transform", "Transform", "Transformare"),
+    ("ec.distort.turbulentdisplace", "Turbulent Displace", "Deplasare turbulentă"),
+    ("ec.distort.twirl", "Twirl", "Răsucire"),
+    ("ec.distort.twirllegacy", "Twirl (Legacy)", "Răsucire (vechi)"),
+    ("ec.distort.upscale", "Detail-preserving Upscale", "Mărire cu păstrarea detaliilor"),
+    ("ec.distort.warp", "Warp", "Deformare"),
+    ("ec.distort.warpstabilizer", "Warp Stabilizer", "Stabilizator prin deformare"),
+    ("ec.distort.wavewarp", "Wave Warp", "Deformare în valuri"),
+    ("ec.generate.advancedlightning", "Advanced Lightning", "Fulger avansat"),
+    ("ec.generate.audiospectrum", "Audio Spectrum", "Spectru audio"),
+    ("ec.generate.audiowaveform", "Audio Waveform", "Formă de undă audio"),
+    ("ec.generate.beam", "Beam", "Fascicul"),
+    ("ec.generate.ccgluegun", "Paint Beads", "Mărgele de vopsea"),
+    ("ec.generate.cclightburst", "Radial Light Burst", "Explozie radială de lumină"),
+    ("ec.generate.cclightrays", "Light Rays", "Raze de lumină"),
+    ("ec.generate.cclightsweep", "Light Sweep", "Baleiere de lumină"),
+    ("ec.generate.ccthreads", "Woven Threads", "Fire țesute"),
+    ("ec.generate.cellpattern", "Cell Pattern", "Model celular"),
+    ("ec.generate.checkerboard", "Checkerboard", "Tablă de șah"),
+    ("ec.generate.circle", "Circle", "Cerc"),
+    ("ec.generate.ellipse", "Ellipse", "Elipsă"),
+    ("ec.generate.eyedropperfill", "Eyedropper Fill", "Umplere cu pipeta"),
+    ("ec.generate.fill", "Fill", "Umplere"),
+    ("ec.generate.fourcolor", "4-Color Gradient", "Degrade în 4 culori"),
+    ("ec.generate.fractal", "Fractal", "Fractal"),
+    ("ec.generate.gradientramp", "Gradient Ramp", "Rampă de degrade"),
+    ("ec.generate.grid", "Grid", "Grilă"),
+    ("ec.generate.lensflare", "Lens Flare", "Reflexie în obiectiv"),
+    ("ec.generate.paintbucket", "Paint Bucket", "Găleată de vopsea"),
+    ("ec.generate.radiowaves", "Radio Waves", "Unde radio"),
+    ("ec.generate.scribble", "Scribble", "Mâzgălire"),
+    ("ec.generate.stroke", "Stroke", "Contur"),
+    ("ec.generate.vegas", "Vegas", "Vegas"),
+    ("ec.generate.writeon", "Write-on", "Scriere progresivă"),
+    ("ec.key.advancedspill", "Advanced Spill Suppressor", "Suprimator avansat de revărsare"),
+    ("ec.key.ccsimplewireremoval", "Line Removal", "Eliminare linii"),
+    ("ec.key.colordifference", "Color Difference Key", "Cheie prin diferență de culoare"),
+    ("ec.key.colorkey", "Color Key", "Cheie de culoare"),
+    ("ec.key.colorrange", "Color Range", "Gamă de culori"),
+    ("ec.key.differencematte", "Difference Matte", "Mască de transparență prin diferență"),
+    ("ec.key.extract", "Extract", "Extragere"),
+    ("ec.key.innerouter", "Inner/Outer Key", "Cheie interioară/exterioară"),
+    ("ec.key.keycleaner", "Key Cleaner", "Curățare cheie"),
+    ("ec.key.linearcolor", "Linear Color Key", "Cheie de culoare liniară"),
+    ("ec.key.luma", "Luma Key", "Cheie de luminanță"),
+    ("ec.key.screen", "Screen Key", "Cheie de ecran"),
+    ("ec.key.spill", "Spill Suppressor", "Suprimator de revărsare"),
+    ("ec.key.unmult", "Unmult", "Unmult"),
+    ("ec.keying.keylight", "Screen Color Key", "Cheie pe culoarea ecranului"),
+    ("ec.matte.mattechoker", "Matte Choker", "Îngustare mască de transparență"),
+    ("ec.matte.objectmatte", "Object Matte", "Mască de transparență pentru obiect"),
+    ("ec.matte.refinehard", "Refine Hard Matte", "Rafinare mască de transparență dură"),
+    ("ec.matte.refinesoft", "Refine Soft Matte", "Rafinare mască de transparență moale"),
+    ("ec.matte.rotobrush", "Roto Brush & Refine Edge", "Pensulă de rotoscopie și rafinare margine"),
+    ("ec.matte.simplechoker", "Simple Choker", "Îngustare simplă"),
+    ("ec.noise.addgrain", "Add Grain", "Adăugare granulație"),
+    ("ec.noise.curlnoise", "Curl Noise", "Zgomot rotațional"),
+    ("ec.noise.dustscratches", "Dust & Scratches", "Praf și zgârieturi"),
+    ("ec.noise.fractal", "Fractal Noise", "Zgomot fractal"),
+    ("ec.noise.matchgrain", "Match Grain", "Potrivire granulație"),
+    ("ec.noise.median", "Median", "Mediană"),
+    ("ec.noise.medianlegacy", "Median (Legacy)", "Mediană (vechi)"),
+    ("ec.noise.noise", "Noise", "Zgomot"),
+    ("ec.noise.noisealpha", "Noise Alpha", "Zgomot alfa"),
+    ("ec.noise.noisehls", "Noise HLS", "Zgomot HLS"),
+    ("ec.noise.noisehlsauto", "Noise HLS Auto", "Zgomot HLS automat"),
+    ("ec.noise.removegrain", "Remove Grain", "Eliminare granulație"),
+    ("ec.noise.turbulent", "Turbulent Noise", "Zgomot turbulent"),
+    ("ec.obsolete.basic3d", "Basic 3D", "3D de bază"),
+    ("ec.obsolete.basictext", "Basic Text", "Text de bază"),
+    ("ec.obsolete.gaussianlegacy", "Gaussian Blur (Legacy)", "Estompare gaussiană (vechi)"),
+    ("ec.obsolete.lightning", "Lightning", "Fulger"),
+    ("ec.obsolete.mochashape", "Tracked Shape Matte", "Mască de transparență cu formă urmărită"),
+    ("ec.obsolete.pathtext", "Path Text", "Text pe traseu"),
+    ("ec.paint.paint", "Paint", "Pictură"),
+    ("ec.perspective.3dglasses", "3D Glasses", "Ochelari 3D"),
+    ("ec.perspective.bevelalpha", "Bevel Alpha", "Teșire alfa"),
+    ("ec.perspective.beveledges", "Bevel Edges", "Teșire margini"),
+    ("ec.perspective.cameratracker", "3D Camera Tracker", "Urmăritor de cameră 3D"),
+    ("ec.perspective.cccylinder", "Cylinder Wrap", "Înfășurare pe cilindru"),
+    ("ec.perspective.ccenvironment", "Environment Map", "Hartă de mediu"),
+    ("ec.perspective.ccsphere", "Sphere Wrap", "Înfășurare pe sferă"),
+    ("ec.perspective.ccspotlight", "Surface Spotlight", "Reflector pe suprafață"),
+    ("ec.perspective.dropshadow", "Drop Shadow", "Umbră proiectată"),
+    ("ec.perspective.radialshadow", "Radial Shadow", "Umbră radială"),
+    ("ec.sim.carddance", "Card Dance", "Dans de cartonașe"),
+    ("ec.sim.caustics", "Caustics", "Caustice"),
+    ("ec.sim.ccballaction", "Ball Grid", "Grilă de bile"),
+    ("ec.sim.ccbubbles", "Bubbles", "Bule"),
+    ("ec.sim.ccdrizzle", "Water Ripples", "Unde pe apă"),
+    ("ec.sim.cchair", "Surface Fibers", "Fibre de suprafață"),
+    ("ec.sim.ccmrmercury", "Liquid Particles", "Particule lichide"),
+    ("ec.sim.ccparticlesystems2", "Particle Emitter 2D", "Emițător de particule 2D"),
+    ("ec.sim.ccparticleworld", "Particle Emitter 3D", "Emițător de particule 3D"),
+    ("ec.sim.ccpixelpolly", "Pixel Shatter", "Spargere de pixeli"),
+    ("ec.sim.ccrainfall", "Rainfall", "Ploaie"),
+    ("ec.sim.ccscatterize", "Pixel Scatter", "Împrăștiere de pixeli"),
+    ("ec.sim.ccsnowfall", "Snowfall", "Ninsoare"),
+    ("ec.sim.ccstarburst", "Starfield", "Câmp de stele"),
+    ("ec.sim.foam", "Foam", "Spumă"),
+    ("ec.sim.particleplayground", "Particle Playground", "Teren de joacă pentru particule"),
+    ("ec.sim.shatter", "Shatter", "Spargere"),
+    ("ec.sim.waveworld", "Wave World", "Lumea valurilor"),
+    ("ec.stylize.brushstrokes", "Brush Strokes", "Tușe de pensulă"),
+    ("ec.stylize.cartoon", "Cartoon", "Desen animat"),
+    ("ec.stylize.ccblockload", "Block Reveal", "Dezvăluire în blocuri"),
+    ("ec.stylize.ccburnfilm", "Film Burn", "Ardere de peliculă"),
+    ("ec.stylize.ccglass", "Glass Relief", "Relief de sticlă"),
+    ("ec.stylize.cchextile", "Hexagonal Tiles", "Dale hexagonale"),
+    ("ec.stylize.cckaleida", "Kaleidoscope", "Caleidoscop"),
+    ("ec.stylize.ccmrsmoothie", "Palette Map", "Mapare pe paletă"),
+    ("ec.stylize.ccplastic", "Plastic Shading", "Umbrire de tip plastic"),
+    ("ec.stylize.ccrepetile", "Edge Tile Repeat", "Repetare dale la margini"),
+    ("ec.stylize.ccthreshold", "Channel Threshold", "Prag pe canale"),
+    ("ec.stylize.ccthresholdrgb", "RGB Threshold", "Prag RGB"),
+    ("ec.stylize.ccvignette", "Vignette", "Vinietă"),
+    ("ec.stylize.coloremboss", "Color Emboss", "Reliefare color"),
+    ("ec.stylize.emboss", "Emboss", "Reliefare"),
+    ("ec.stylize.findedges", "Find Edges", "Detectare margini"),
+    ("ec.stylize.glow", "Glow", "Strălucire"),
+    ("ec.stylize.mosaic", "Mosaic", "Mozaic"),
+    ("ec.stylize.motiontile", "Motion Tile", "Dale în mișcare"),
+    ("ec.stylize.posterize", "Posterize", "Posterizare"),
+    ("ec.stylize.roughenedges", "Roughen Edges", "Asprire margini"),
+    ("ec.stylize.scatter", "Scatter", "Împrăștiere"),
+    ("ec.stylize.strobe", "Strobe Light", "Lumină stroboscopică"),
+    ("ec.stylize.texturize", "Texturize", "Texturare"),
+    ("ec.stylize.threshold", "Threshold", "Prag"),
+    ("ec.text.numbers", "Numbers", "Numere"),
+    ("ec.text.timecode", "Timecode", "Cod de timp"),
+    ("ec.time.ccforcemotionblur", "Temporal Motion Blur", "Estompare de mișcare temporală"),
+    ("ec.time.ccwidetime", "Temporal Blend", "Amestec temporal"),
+    ("ec.time.echo", "Echo", "Ecou"),
+    ("ec.time.pixelmotionblur", "Pixel Motion Blur", "Estompare de mișcare a pixelilor"),
+    ("ec.time.posterizetime", "Posterize Time", "Posterizare timp"),
+    ("ec.time.timedifference", "Time Difference", "Diferență de timp"),
+    ("ec.time.timedisplacement", "Time Displacement", "Deplasare în timp"),
+    ("ec.time.timewarp", "Timewarp", "Deformare temporală"),
+    ("ec.transition.blockdissolve", "Block Dissolve", "Dizolvare în blocuri"),
+    ("ec.transition.cardwipe", "Card Wipe", "Ștergere cu cartonașe"),
+    ("ec.transition.ccglasswipe", "Glass Wipe", "Ștergere cu sticlă"),
+    ("ec.transition.ccgridwipe", "Grid Wipe", "Ștergere în grilă"),
+    ("ec.transition.ccimagewipe", "Luminance Image Wipe", "Ștergere după luminanța imaginii"),
+    ("ec.transition.ccjaws", "Serrated Wipe", "Ștergere zimțată"),
+    ("ec.transition.cclightwipe", "Light Wipe", "Ștergere cu lumină"),
+    ("ec.transition.cclinesweep", "Line Sweep", "Baleiere cu linie"),
+    ("ec.transition.ccradialscalewipe", "Radial Scale Wipe", "Ștergere cu scalare radială"),
+    ("ec.transition.ccscalewipe", "Scale Wipe", "Ștergere cu scalare"),
+    ("ec.transition.cctwister", "Twist Wipe", "Ștergere cu torsiune"),
+    ("ec.transition.ccwarpomatic", "Warp Dissolve", "Dizolvare cu deformare"),
+    ("ec.transition.gradientwipe", "Gradient Wipe", "Ștergere în degrade"),
+    ("ec.transition.iriswipe", "Iris Wipe", "Ștergere iris"),
+    ("ec.transition.linearwipe", "Linear Wipe", "Ștergere liniară"),
+    ("ec.transition.radialwipe", "Radial Wipe", "Ștergere radială"),
+    ("ec.transition.venetian", "Venetian Blinds", "Jaluzele venețiene"),
+    ("ec.utility.applylut", "Apply Color LUT", "Aplicare LUT de culoare"),
+    ("ec.utility.ccoverbrights", "Out-of-Range Display", "Afișare valori în afara intervalului"),
+    ("ec.utility.cineon", "Cineon Converter", "Convertor Cineon"),
+    ("ec.utility.colorprofileconverter", "Color Profile Converter", "Convertor de profil de culoare"),
+    ("ec.utility.facemeasurements", "Face Measurements", "Măsurători faciale"),
+    ("ec.utility.facetrackpoints", "Face Track Points", "Puncte de urmărire facială"),
+    ("ec.utility.growbounds", "Grow Bounds", "Extindere limite"),
+    ("ec.utility.hdrcompander", "HDR Compander", "Compandor HDR"),
+    ("ec.utility.hdrcompression", "HDR Highlight Compression", "Comprimare lumini HDR"),
+    ("ec.vr.blur", "VR Blur", "VR Estompare"),
+    ("ec.vr.chromaticaberrations", "VR Chromatic Aberrations", "VR Aberații cromatice"),
+    ("ec.vr.colorgradients", "VR Color Gradients", "VR Degradeuri de culoare"),
+    ("ec.vr.converter", "VR Converter", "VR Convertor"),
+    ("ec.vr.denoise", "VR De-Noise", "VR Reducere zgomot"),
+    ("ec.vr.digitalglitch", "VR Digital Glitch", "VR Defect digital"),
+    ("ec.vr.fractalnoise", "VR Fractal Noise", "VR Zgomot fractal"),
+    ("ec.vr.glow", "VR Glow", "VR Strălucire"),
+    ("ec.vr.planetosphere", "VR Plane to Sphere", "VR Plan în sferă"),
+    ("ec.vr.rotatesphere", "VR Rotate Sphere", "VR Rotire sferă"),
+    ("ec.vr.sharpen", "VR Sharpen", "VR Clarificare"),
+    ("ec.vr.spheretoplane", "VR Sphere to Plane", "VR Sferă în plan"),
+    ("ec.3d.instance3d", "3D Layer Instance", "Instanță de strat 3D"),
+];
+
+/// Romanian category labels: one row per category in the registry.
+const ROMANIAN_CATEGORIES: &[(&str, &str)] = &[
+    ("3D Channel", "Canal 3D"),
+    ("Audio", "Audio"),
+    ("Blur & Sharpen", "Estompare și clarificare"),
+    ("Channel", "Canal"),
+    ("Color Correction", "Corecție de culoare"),
+    ("Distort", "Distorsionare"),
+    ("Expression Controls", "Controale pentru expresii"),
+    ("Generate", "Generare"),
+    ("Immersive Video", "Video imersiv"),
+    ("Keying", "Extragere pe culoare"),
+    ("Matte", "Mască de transparență"),
+    ("Noise & Grain", "Zgomot și granulație"),
+    ("Obsolete", "Învechite"),
+    ("Paint", "Pictură"),
+    ("Perspective", "Perspectivă"),
+    ("Simulation", "Simulare"),
+    ("Stylize", "Stilizare"),
+    ("Text", "Text"),
+    ("Time", "Timp"),
+    ("Transition", "Tranziție"),
+    ("Utility", "Utilitare"),
+];
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::i18n::set_current;
-    use effectcraft_engine::effects;
+    use add_effect_engine::effects;
 
     #[test]
     fn legacy_effect_names_draw_current_labels_without_changing_custom_names() {
@@ -2310,7 +2649,7 @@ mod tests {
     /// The languages whose tables are complete: one row per effect in the registry and one row
     /// per category when they were written. A new effect without a row draws its English name (as
     /// in every language), so it does not block other work; the rows are guarded like [`PARTIAL`]'s.
-    const COMPLETE: &[(&str, &[Row])] = &[("zh-hans", SIMPLIFIED_CHINESE), ("zh-hant", TRADITIONAL_CHINESE)];
+    const COMPLETE: &[(&str, &[Row])] = &[("zh-hans", SIMPLIFIED_CHINESE), ("zh-hant", TRADITIONAL_CHINESE), ("ro", ROMANIAN)];
 
     /// The languages whose tables are being filled in: guarded row by row.
     const PARTIAL: &[(&str, &[Row])] = &[("ja", JAPANESE_EFFECTS), ("ka", GEORGIAN), ("sv", SWEDISH), ("fr", FRENCH)];
@@ -2348,6 +2687,7 @@ mod tests {
             ("ka", GEORGIAN_CATEGORIES),
             ("sv", SWEDISH_CATEGORIES),
             ("fr", FRENCH_CATEGORIES),
+            ("ro", ROMANIAN_CATEGORIES),
         ] {
             for (english, translated) in rows {
                 assert!(categories.contains(english), "{language} lists {english}, which is not a category");
@@ -2415,6 +2755,32 @@ mod tests {
         assert_eq!(group("ec.blur.gaussian", "My Blur"), "My Blur");
         assert_eq!(category("Blur & Sharpen"), "Oskärpa och skärpa");
         assert!(matches("ec.blur.gaussian", "Gaussian Blur", "gaussisk"));
+        assert!(matches("ec.blur.gaussian", "Gaussian Blur", "blur"));
+        set_current("en");
+    }
+
+    /// Romanian names every effect and category in the registry, so none draws in English; names
+    /// draw in Romanian, keep the instance index and user renames, and search finds either name.
+    #[test]
+    fn romanian_covers_the_registry() {
+        let registry = effects::registry();
+        for spec in registry {
+            assert!(ROMANIAN.iter().any(|(id, _, _)| *id == spec.id), "{} ({}) has no Romanian row", spec.id, spec.name);
+        }
+        for source in effects::categories() {
+            assert!(ROMANIAN_CATEGORIES.iter().any(|(english, _)| *english == source), "{source} has no Romanian category row");
+        }
+        let labels = ROMANIAN.iter().map(|(_, english, translated)| (*english, *translated)).chain(ROMANIAN_CATEGORIES.iter().copied());
+        for (english, translated) in labels {
+            assert!(!translated.contains(['ş', 'ţ', 'Ş', 'Ţ']), "{english}: {translated} uses a cedilla");
+        }
+        set_current("ro");
+        let translated = name("ec.blur.gaussian", "Gaussian Blur");
+        assert_ne!(translated, "Gaussian Blur");
+        assert_eq!(group("ec.blur.gaussian", "Gaussian Blur 2"), format!("{translated} 2"));
+        assert_eq!(group("ec.blur.gaussian", "My Blur"), "My Blur");
+        assert_ne!(category("Blur & Sharpen"), "Blur & Sharpen");
+        assert!(matches("ec.blur.gaussian", "Gaussian Blur", &translated.to_lowercase()));
         assert!(matches("ec.blur.gaussian", "Gaussian Blur", "blur"));
         set_current("en");
     }

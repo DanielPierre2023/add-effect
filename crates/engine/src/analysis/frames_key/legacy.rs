@@ -2,7 +2,7 @@
 //! keyed with them. They hash derived `Debug` text, so `tests::analysis_signature` pins keys
 //! those releases saved: if a type change alters this text, write that part out here.
 
-use effectcraft_project::{Footage, GroupKind, ItemId, ItemKind, Layer, LayerSource, ParamUi, Project, PropGroup, Uid};
+use add_effect_project::{Footage, GroupKind, ItemId, ItemKind, Layer, LayerSource, ParamUi, Project, PropGroup, Uid};
 
 use super::fnv;
 

@@ -1,8 +1,8 @@
 //! WAV cue/adtl/RF64/XMP metadata is parsed by craft-audio; timeline policy remains here.
+use add_effect_color::Label;
+use add_effect_project::Marker;
+use add_effect_time::Tick;
 use craft_audio::wav_markers as shared;
-use effectcraft_color::Label;
-use effectcraft_project::Marker;
-use effectcraft_time::Tick;
 use std::collections::HashSet;
 
 pub use shared::MAX_MARKERS;

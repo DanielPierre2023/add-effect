@@ -19,8 +19,8 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
 
-use effectcraft_keyframe::Value;
-use effectcraft_project::ParamUi;
+use add_effect_keyframe::Value;
+use add_effect_project::ParamUi;
 use rayon::prelude::*;
 
 use crate::util::{Plane, gauss_plane, point_in_poly};

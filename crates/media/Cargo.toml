@@ -1,5 +1,5 @@
 [package]
-name = "effectcraft-media"
+name = "add-effect-media"
 description = "Footage import: probing, stills, image sequences, video and audio via FilmCraft's pure-Rust codecs, memory-budgeted frame cache"
 version.workspace = true
 edition.workspace = true
@@ -12,15 +12,15 @@ workspace = true
 [dependencies]
 craft-doc = { workspace = true, features = ["pcraft-pixels"] }
 craft-docpath = { workspace = true }
-effectcraft-time = { workspace = true }
-effectcraft-color = { workspace = true }
-effectcraft-project = { workspace = true }
-effectcraft-raster = { workspace = true }
-effectcraft-render = { workspace = true }
-effectcraft-psd = { workspace = true }
-effectcraft-svg = { workspace = true }
-effectcraft-pdf = { workspace = true }
-effectcraft-model = { workspace = true }
+add-effect-time = { workspace = true }
+add-effect-color = { workspace = true }
+add-effect-project = { workspace = true }
+add-effect-raster = { workspace = true }
+add-effect-render = { workspace = true }
+add-effect-psd = { workspace = true }
+add-effect-svg = { workspace = true }
+add-effect-pdf = { workspace = true }
+add-effect-model = { workspace = true }
 filmcraft-codecs = { workspace = true }
 filmcraft-media = { workspace = true }
 craft-dpx = { workspace = true }
@@ -50,8 +50,8 @@ exr = { workspace = true }
 # Writes the animated GIFs of the tests.
 gif = { workspace = true }
 tempfile = { workspace = true }
-# (tests render comps that read layers through effects; already a dependency of effectcraft-render)
-effectcraft-effects = { workspace = true }
+# (tests render comps that read layers through effects; already a dependency of add-effect-render)
+add-effect-effects = { workspace = true }
 # Pure-Rust AAC and FLAC fixture encoding.
 craft-audio = { workspace = true, features = ["aac-encode", "flac-encode"] }
 # APV import parity fixtures use the existing shared encoder.

@@ -9,11 +9,11 @@
 //! 100 % at 1 s. `Off` holds `Off` and the Source Text expression `"X"`, disabled. Nothing After
 //! Effects wrote was changed.
 
-use effectcraft_aep::import::{ImportOptions, ImportResult, LossCategory, import};
-use effectcraft_aep::{AepFile, Body, Chunk, parse, write};
-use effectcraft_keyframe::Value;
-use effectcraft_project::{Expression, Layer, Project, PropGroup};
-use effectcraft_time::{TICKS_PER_SECOND, Tick};
+use add_effect_aep::import::{ImportOptions, ImportResult, LossCategory, import};
+use add_effect_aep::{AepFile, Body, Chunk, parse, write};
+use add_effect_keyframe::Value;
+use add_effect_project::{Expression, Layer, Project, PropGroup};
+use add_effect_time::{TICKS_PER_SECOND, Tick};
 
 use crate::import::helpers::comp;
 
@@ -89,9 +89,9 @@ fn visit(chunks: &mut [Chunk<'_>], f: &mut dyn FnMut(&mut Chunk<'_>)) {
 #[test]
 fn stroke_opacity_and_source_text_expressions_survive_export() {
     let (p, r0) = run(TEXT_SYNTHETIC);
-    let out = effectcraft_aep::export::export(&p, &effectcraft_aep::export::ExportOptions { allow_losses: true }).expect("export");
+    let out = add_effect_aep::export::export(&p, &add_effect_aep::export::ExportOptions { allow_losses: true }).expect("export");
     let text: Vec<String> =
-        out.report.losses.iter().filter(|l| l.category == effectcraft_aep::export::LossCategory::TextLayers).flat_map(|l| l.details.clone()).collect();
+        out.report.losses.iter().filter(|l| l.category == add_effect_aep::export::LossCategory::TextLayers).flat_map(|l| l.details.clone()).collect();
     assert!(!text.iter().any(|d| d.contains("Stroke Opacity") || d.contains("Source Text expression")), "{text:?}");
     assert_eq!(out.report.exported.expressions, 2);
     let (q, r) = run(&out.bytes);
